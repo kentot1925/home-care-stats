@@ -76,6 +76,12 @@ class FetchTests(unittest.TestCase):
         self.assertEqual(len(d["states"]), 51)
         self.assertEqual(d["national"]["annual_median"], 52000)
 
+    def test_weekly_skip(self):
+        live = {"oews": {"year": 2025}, "hvac_roles": {"year": 2025}}
+        self.assertNotIn("re_roles", fd.weekly_skip(True, 2, live))
+        self.assertIn("oews", fd.weekly_skip(True, 2, live))
+        self.assertEqual(fd.weekly_skip(False, 4, live), {"oews", "hvac_roles"})
+
     def test_series_ids_have_25_chars(self):
         self.assertEqual(len(fd.oews_series_id("S", "0600000", "01", "419022")), 25)
 

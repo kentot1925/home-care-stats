@@ -607,7 +607,7 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
         checked = now_iso()
         if key in skip:
             status[key] = {"ok": True, "checked_at": None, "changed": False, "skipped": True,
-                           "message": "Published yearly; checked every Monday"}
+                           "message": "Published yearly; checked once a week"}
             print(f"[{key}] skipped (weekly source)")
             continue
         try:
@@ -639,13 +639,27 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
     return status
 
 
-WEEKLY = {"oews", "roles", "census", "hvac_roles", "hvac_states", "re_roles", "re_states"}  # published once a year: checked on Mondays and on manual runs
+# Sources published once a year, checked once a week on the weekday given (0 = Monday).
+# They are spread over the week so no day goes over the BLS API's 25 daily
+# requests for users without a key.
+WEEKLY = {"oews": 0, "roles": 0, "census": 0,
+          "hvac_roles": 1, "hvac_states": 1,
+          "re_roles": 2, "re_states": 2}
+
+
+def weekly_skip(scheduled: bool, weekday: int, live: dict) -> set:
+    """Scheduled runs check a weekly source only on its day. Other runs (a push or the
+    Run workflow button) check only weekly sources that have no data yet."""
+    if scheduled:
+        return {k for k, day in WEEKLY.items() if day != weekday}
+    return {k for k in WEEKLY if live.get(k)}
 
 
 def main() -> int:
     key = os.environ.get("BLS_API_KEY") or None
     scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
-    skip = WEEKLY if scheduled and datetime.now(timezone.utc).weekday() != 0 else set()
+    live = json.loads(LIVE_PATH.read_text()) if LIVE_PATH.exists() else {}
+    skip = weekly_skip(scheduled, datetime.now(timezone.utc).weekday(), live)
     status = run({
         "ces": lambda: fetch_ces(key),
         "ces_elderly": lambda: fetch_ces(key, series_id=CES_ELDERLY_SERIES),

@@ -374,7 +374,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
     src_html = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(w)}</p><p><a href="{esc(u)}" target="_blank" rel="noopener">{esc(u)}</a></p></div>' for t, w, u in sources)
 
     faq = [
-        ("How often does this page update?", "Monthly jobs are checked every morning from the BLS API. Office-role pay and the state table are published once a year and are checked every Monday. Projections and the other yearly figures are copied from BLS pages; a reminder opens on GitHub when the next edition is due."),
+        ("How often does this page update?", "Monthly jobs are checked every morning from the BLS API. Office-role pay and the state table are published once a year and are checked once a week. Projections and the other yearly figures are copied from BLS pages; a reminder opens on GitHub when the next edition is due."),
         ("How do you decide a role can be done remotely?", "We use the Dingel and Neiman classification (Journal of Public Economics, 2020), which rates each U.S. occupation on whether it can be done from home, based on the Department of Labor's O*NET survey of working conditions. Only roles scored 1.0 are listed."),
         ("Does \u201ccan be done remotely\u201d mean it can be done from the Philippines or another country?", "The classification measures whether the work needs a physical presence, not where the worker lives. Whether a U.S. firm can use a worker abroad for a role can also depend on licensing, data-privacy and contract rules, which this page doesn't cover."),
         ("What does \u201c(p)\u201d mean?", "Preliminary. BLS revises each month's jobs figure twice as more survey responses come in."),
