@@ -2362,16 +2362,20 @@
     ]
   },
   "hvac_states": {
+    "schema": 2,
     "year": 2025,
     "occupation": "Heating, air conditioning, and refrigeration mechanics and installers",
     "soc": "49-9021",
     "source_url": "https://www.bls.gov/oes/current/oes499021.htm",
-    "retrieved_at": "2026-12-17T22:25:34Z",
+    "retrieved_at": "2026-12-17T23:12:56Z",
     "method": "BLS Public Data API",
     "national": {
       "employment": 409670.0,
       "annual_median": 61010.0,
-      "hourly_median": 29.33
+      "hourly_median": 29.33,
+      "annual_mean": 64780.0,
+      "annual_p10": 40050.0,
+      "annual_p90": 95210.0
     },
     "states": [
       {
@@ -2380,7 +2384,8 @@
         "state": "Alabama",
         "employment": 8260.0,
         "annual_median": 48370.0,
-        "hourly_median": 23.26
+        "annual_mean": 51320.0,
+        "location_quotient": 1.48
       },
       {
         "fips": "02",
@@ -2388,7 +2393,8 @@
         "state": "Alaska",
         "employment": 610.0,
         "annual_median": 77430.0,
-        "hourly_median": 37.23
+        "annual_mean": 80150.0,
+        "location_quotient": 0.72
       },
       {
         "fips": "04",
@@ -2396,7 +2402,8 @@
         "state": "Arizona",
         "employment": 10860.0,
         "annual_median": 59400.0,
-        "hourly_median": 28.56
+        "annual_mean": 60900.0,
+        "location_quotient": 1.27
       },
       {
         "fips": "05",
@@ -2404,7 +2411,8 @@
         "state": "Arkansas",
         "employment": 4960.0,
         "annual_median": 48110.0,
-        "hourly_median": 23.13
+        "annual_mean": 51150.0,
+        "location_quotient": 1.44
       },
       {
         "fips": "06",
@@ -2412,7 +2420,8 @@
         "state": "California",
         "employment": 35130.0,
         "annual_median": 72560.0,
-        "hourly_median": 34.88
+        "annual_mean": 75370.0,
+        "location_quotient": 0.73
       },
       {
         "fips": "08",
@@ -2420,7 +2429,8 @@
         "state": "Colorado",
         "employment": 8940.0,
         "annual_median": 65200.0,
-        "hourly_median": 31.35
+        "annual_mean": 71330.0,
+        "location_quotient": 1.18
       },
       {
         "fips": "09",
@@ -2428,7 +2438,8 @@
         "state": "Connecticut",
         "employment": 3800.0,
         "annual_median": 76610.0,
-        "hourly_median": 36.83
+        "annual_mean": 73590.0,
+        "location_quotient": 0.85
       },
       {
         "fips": "10",
@@ -2436,7 +2447,8 @@
         "state": "Delaware",
         "employment": 1730.0,
         "annual_median": 62320.0,
-        "hourly_median": 29.96
+        "annual_mean": 66140.0,
+        "location_quotient": 1.35
       },
       {
         "fips": "11",
@@ -2444,7 +2456,8 @@
         "state": "District of Columbia",
         "employment": 400.0,
         "annual_median": 84390.0,
-        "hourly_median": 40.57
+        "annual_mean": 84920.0,
+        "location_quotient": 0.21
       },
       {
         "fips": "12",
@@ -2452,7 +2465,8 @@
         "state": "Florida",
         "employment": 39160.0,
         "annual_median": 56670.0,
-        "hourly_median": 27.24
+        "annual_mean": 57310.0,
+        "location_quotient": 1.5
       },
       {
         "fips": "13",
@@ -2460,7 +2474,8 @@
         "state": "Georgia",
         "employment": 12290.0,
         "annual_median": 56390.0,
-        "hourly_median": 27.11
+        "annual_mean": 57080.0,
+        "location_quotient": 0.95
       },
       {
         "fips": "15",
@@ -2468,7 +2483,8 @@
         "state": "Hawaii",
         "employment": 1300.0,
         "annual_median": 65450.0,
-        "hourly_median": 31.47
+        "annual_mean": 67070.0,
+        "location_quotient": 0.79
       },
       {
         "fips": "16",
@@ -2476,7 +2492,8 @@
         "state": "Idaho",
         "employment": 4550.0,
         "annual_median": 56240.0,
-        "hourly_median": 27.04
+        "annual_mean": 60010.0,
+        "location_quotient": 2.02
       },
       {
         "fips": "17",
@@ -2484,7 +2501,8 @@
         "state": "Illinois",
         "employment": 9740.0,
         "annual_median": 77410.0,
-        "hourly_median": 37.21
+        "annual_mean": 77570.0,
+        "location_quotient": 0.61
       },
       {
         "fips": "18",
@@ -2492,7 +2510,8 @@
         "state": "Indiana",
         "employment": 8530.0,
         "annual_median": 60430.0,
-        "hourly_median": 29.05
+        "annual_mean": 65110.0,
+        "location_quotient": 1.01
       },
       {
         "fips": "19",
@@ -2500,7 +2519,8 @@
         "state": "Iowa",
         "employment": 3840.0,
         "annual_median": 60680.0,
-        "hourly_median": 29.17
+        "annual_mean": 63120.0,
+        "location_quotient": 0.93
       },
       {
         "fips": "20",
@@ -2508,7 +2528,8 @@
         "state": "Kansas",
         "employment": 3770.0,
         "annual_median": 60460.0,
-        "hourly_median": 29.07
+        "annual_mean": 61470.0,
+        "location_quotient": 0.99
       },
       {
         "fips": "21",
@@ -2516,7 +2537,8 @@
         "state": "Kentucky",
         "employment": 5100.0,
         "annual_median": 58620.0,
-        "hourly_median": 28.18
+        "annual_mean": 58870.0,
+        "location_quotient": 0.97
       },
       {
         "fips": "22",
@@ -2524,7 +2546,8 @@
         "state": "Louisiana",
         "employment": 5380.0,
         "annual_median": 58650.0,
-        "hourly_median": 28.2
+        "annual_mean": 56880.0,
+        "location_quotient": 1.05
       },
       {
         "fips": "23",
@@ -2532,7 +2555,8 @@
         "state": "Maine",
         "employment": 2250.0,
         "annual_median": 63170.0,
-        "hourly_median": 30.37
+        "annual_mean": 65300.0,
+        "location_quotient": 1.33
       },
       {
         "fips": "24",
@@ -2540,7 +2564,8 @@
         "state": "Maryland",
         "employment": 8560.0,
         "annual_median": 70020.0,
-        "hourly_median": 33.67
+        "annual_mean": 73820.0,
+        "location_quotient": 1.18
       },
       {
         "fips": "25",
@@ -2548,7 +2573,8 @@
         "state": "Massachusetts",
         "employment": 8200.0,
         "annual_median": 77300.0,
-        "hourly_median": 37.16
+        "annual_mean": 77760.0,
+        "location_quotient": 0.86
       },
       {
         "fips": "26",
@@ -2556,7 +2582,8 @@
         "state": "Michigan",
         "employment": 12590.0,
         "annual_median": 60850.0,
-        "hourly_median": 29.26
+        "annual_mean": 64490.0,
+        "location_quotient": 1.09
       },
       {
         "fips": "27",
@@ -2564,7 +2591,8 @@
         "state": "Minnesota",
         "employment": 4200.0,
         "annual_median": 76350.0,
-        "hourly_median": 36.71
+        "annual_mean": 73990.0,
+        "location_quotient": 0.54
       },
       {
         "fips": "28",
@@ -2572,7 +2600,8 @@
         "state": "Mississippi",
         "employment": 2700.0,
         "annual_median": 48680.0,
-        "hourly_median": 23.41
+        "annual_mean": 53020.0,
+        "location_quotient": 0.88
       },
       {
         "fips": "29",
@@ -2580,7 +2609,8 @@
         "state": "Missouri",
         "employment": 7220.0,
         "annual_median": 59950.0,
-        "hourly_median": 28.82
+        "annual_mean": 62410.0,
+        "location_quotient": 0.93
       },
       {
         "fips": "30",
@@ -2588,7 +2618,8 @@
         "state": "Montana",
         "employment": 1230.0,
         "annual_median": 60850.0,
-        "hourly_median": 29.26
+        "annual_mean": 62260.0,
+        "location_quotient": 0.91
       },
       {
         "fips": "31",
@@ -2596,7 +2627,8 @@
         "state": "Nebraska",
         "employment": 3020.0,
         "annual_median": 59850.0,
-        "hourly_median": 28.77
+        "annual_mean": 61050.0,
+        "location_quotient": 1.12
       },
       {
         "fips": "32",
@@ -2604,7 +2636,8 @@
         "state": "Nevada",
         "employment": 4170.0,
         "annual_median": 60510.0,
-        "hourly_median": 29.09
+        "annual_mean": 63350.0,
+        "location_quotient": 1.02
       },
       {
         "fips": "33",
@@ -2612,7 +2645,8 @@
         "state": "New Hampshire",
         "employment": 2560.0,
         "annual_median": 73850.0,
-        "hourly_median": 35.51
+        "annual_mean": 71490.0,
+        "location_quotient": 1.42
       },
       {
         "fips": "34",
@@ -2620,7 +2654,8 @@
         "state": "New Jersey",
         "employment": 10330.0,
         "annual_median": 74450.0,
-        "hourly_median": 35.79
+        "annual_mean": 77580.0,
+        "location_quotient": 0.92
       },
       {
         "fips": "35",
@@ -2628,7 +2663,8 @@
         "state": "New Mexico",
         "employment": 1950.0,
         "annual_median": 50270.0,
-        "hourly_median": 24.17
+        "annual_mean": 55330.0,
+        "location_quotient": 0.85
       },
       {
         "fips": "36",
@@ -2636,7 +2672,8 @@
         "state": "New York",
         "employment": 24430.0,
         "annual_median": 74430.0,
-        "hourly_median": 35.78
+        "annual_mean": 74760.0,
+        "location_quotient": 0.96
       },
       {
         "fips": "37",
@@ -2644,7 +2681,8 @@
         "state": "North Carolina",
         "employment": 15230.0,
         "annual_median": 57260.0,
-        "hourly_median": 27.53
+        "annual_mean": 57400.0,
+        "location_quotient": 1.17
       },
       {
         "fips": "38",
@@ -2652,7 +2690,8 @@
         "state": "North Dakota",
         "employment": 970.0,
         "annual_median": 74490.0,
-        "hourly_median": 35.81
+        "annual_mean": 70010.0,
+        "location_quotient": 0.85
       },
       {
         "fips": "39",
@@ -2660,7 +2699,8 @@
         "state": "Ohio",
         "employment": 14150.0,
         "annual_median": 62510.0,
-        "hourly_median": 30.06
+        "annual_mean": 66000.0,
+        "location_quotient": 0.97
       },
       {
         "fips": "40",
@@ -2668,7 +2708,8 @@
         "state": "Oklahoma",
         "employment": 5650.0,
         "annual_median": 57560.0,
-        "hourly_median": 27.67
+        "annual_mean": 57640.0,
+        "location_quotient": 1.25
       },
       {
         "fips": "41",
@@ -2676,7 +2717,8 @@
         "state": "Oregon",
         "employment": 3980.0,
         "annual_median": 62940.0,
-        "hourly_median": 30.26
+        "annual_mean": 68430.0,
+        "location_quotient": 0.77
       },
       {
         "fips": "42",
@@ -2684,7 +2726,8 @@
         "state": "Pennsylvania",
         "employment": 15880.0,
         "annual_median": 62400.0,
-        "hourly_median": 30.0
+        "annual_mean": 64880.0,
+        "location_quotient": 0.99
       },
       {
         "fips": "44",
@@ -2692,7 +2735,8 @@
         "state": "Rhode Island",
         "employment": 1450.0,
         "annual_median": 67370.0,
-        "hourly_median": 32.39
+        "annual_mean": 69780.0,
+        "location_quotient": 1.1
       },
       {
         "fips": "45",
@@ -2700,7 +2744,8 @@
         "state": "South Carolina",
         "employment": 6920.0,
         "annual_median": 56610.0,
-        "hourly_median": 27.22
+        "annual_mean": 56460.0,
+        "location_quotient": 1.14
       },
       {
         "fips": "46",
@@ -2708,7 +2753,8 @@
         "state": "South Dakota",
         "employment": 1610.0,
         "annual_median": 61390.0,
-        "hourly_median": 29.51
+        "annual_mean": 61100.0,
+        "location_quotient": 1.34
       },
       {
         "fips": "47",
@@ -2716,7 +2762,8 @@
         "state": "Tennessee",
         "employment": 9740.0,
         "annual_median": 55490.0,
-        "hourly_median": 26.68
+        "annual_mean": 57810.0,
+        "location_quotient": 1.13
       },
       {
         "fips": "48",
@@ -2724,7 +2771,8 @@
         "state": "Texas",
         "employment": 34730.0,
         "annual_median": 57760.0,
-        "hourly_median": 27.77
+        "annual_mean": 59130.0,
+        "location_quotient": 0.94
       },
       {
         "fips": "49",
@@ -2732,7 +2780,8 @@
         "state": "Utah",
         "employment": 5580.0,
         "annual_median": 58730.0,
-        "hourly_median": 28.24
+        "annual_mean": 60000.0,
+        "location_quotient": 1.22
       },
       {
         "fips": "50",
@@ -2740,7 +2789,8 @@
         "state": "Vermont",
         "employment": 970.0,
         "annual_median": 62150.0,
-        "hourly_median": 29.88
+        "annual_mean": 67070.0,
+        "location_quotient": 1.22
       },
       {
         "fips": "51",
@@ -2748,7 +2798,8 @@
         "state": "Virginia",
         "employment": 14690.0,
         "annual_median": 59730.0,
-        "hourly_median": 28.72
+        "annual_mean": 61190.0,
+        "location_quotient": 1.36
       },
       {
         "fips": "53",
@@ -2756,7 +2807,8 @@
         "state": "Washington",
         "employment": 7370.0,
         "annual_median": 75660.0,
-        "hourly_median": 36.38
+        "annual_mean": 78860.0,
+        "location_quotient": 0.79
       },
       {
         "fips": "54",
@@ -2764,7 +2816,8 @@
         "state": "West Virginia",
         "employment": 1690.0,
         "annual_median": 48850.0,
-        "hourly_median": 23.49
+        "annual_mean": 51700.0,
+        "location_quotient": 0.91
       },
       {
         "fips": "55",
@@ -2772,7 +2825,8 @@
         "state": "Wisconsin",
         "employment": 6630.0,
         "annual_median": 61710.0,
-        "hourly_median": 29.67
+        "annual_mean": 67410.0,
+        "location_quotient": 0.86
       },
       {
         "fips": "56",
@@ -2780,7 +2834,8 @@
         "state": "Wyoming",
         "employment": 690.0,
         "annual_median": 54700.0,
-        "hourly_median": 26.3
+        "annual_mean": 55760.0,
+        "location_quotient": 0.93
       }
     ]
   },
@@ -6222,6 +6277,2292 @@
         "employment": 300.0,
         "annual_median": 49990.0,
         "hourly_median": 24.03
+      }
+    ]
+  },
+  "hvac_qcew": {
+    "year": 2025,
+    "industry": "Plumbing, heating, and air-conditioning contractors (NAICS 23822)",
+    "code": "23822",
+    "source_url": "https://data.bls.gov/cew/apps/data_views/data_views.htm#tab=Tables",
+    "data_url": "https://data.bls.gov/cew/data/api/2025/a/industry/23822.csv",
+    "retrieved_at": "2026-12-17T23:12:56Z",
+    "method": "BLS QCEW open data files (private sector, annual averages)",
+    "us": {
+      "establishments": 123866.0,
+      "employment": 1315566.0,
+      "total_wages": 108077910880.0,
+      "avg_annual_pay": 82153.0,
+      "lq_employment": 1.0,
+      "estab_chg": 1540.0,
+      "estab_pct_chg": 1.3,
+      "employment_chg": 28510.0,
+      "employment_pct_chg": 2.2,
+      "wages_pct_chg": 7.3,
+      "pay_pct_chg": 4.9,
+      "year": 2025
+    },
+    "states": [
+      {
+        "establishments": 2114.0,
+        "employment": 19101.0,
+        "total_wages": 1364195629.0,
+        "avg_annual_pay": 71419.0,
+        "lq_employment": 1.07,
+        "estab_chg": 80.0,
+        "estab_pct_chg": 3.9,
+        "employment_chg": 754.0,
+        "employment_pct_chg": 4.1,
+        "wages_pct_chg": 9.1,
+        "pay_pct_chg": 4.8,
+        "fips": "01",
+        "abbr": "AL",
+        "state": "Alabama"
+      },
+      {
+        "establishments": 263.0,
+        "employment": 2092.0,
+        "total_wages": 200834884.0,
+        "avg_annual_pay": 95990.0,
+        "lq_employment": 0.74,
+        "estab_chg": 10.0,
+        "estab_pct_chg": 4.0,
+        "employment_chg": 66.0,
+        "employment_pct_chg": 3.3,
+        "wages_pct_chg": 13.3,
+        "pay_pct_chg": 9.7,
+        "fips": "02",
+        "abbr": "AK",
+        "state": "Alaska"
+      },
+      {
+        "establishments": 3011.0,
+        "employment": 36519.0,
+        "total_wages": 2971065206.0,
+        "avg_annual_pay": 81356.0,
+        "lq_employment": 1.34,
+        "estab_chg": 75.0,
+        "estab_pct_chg": 2.6,
+        "employment_chg": -870.0,
+        "employment_pct_chg": -2.3,
+        "wages_pct_chg": -1.8,
+        "pay_pct_chg": 0.6,
+        "fips": "04",
+        "abbr": "AZ",
+        "state": "Arizona"
+      },
+      {
+        "establishments": 1434.0,
+        "employment": 11396.0,
+        "total_wages": 718124851.0,
+        "avg_annual_pay": 63013.0,
+        "lq_employment": 1.03,
+        "estab_chg": 90.0,
+        "estab_pct_chg": 6.7,
+        "employment_chg": 114.0,
+        "employment_pct_chg": 1.0,
+        "wages_pct_chg": 5.0,
+        "pay_pct_chg": 3.9,
+        "fips": "05",
+        "abbr": "AR",
+        "state": "Arkansas"
+      },
+      {
+        "establishments": 13023.0,
+        "employment": 125858.0,
+        "total_wages": 11353838420.0,
+        "avg_annual_pay": 90211.0,
+        "lq_employment": 0.82,
+        "estab_chg": 556.0,
+        "estab_pct_chg": 4.5,
+        "employment_chg": -496.0,
+        "employment_pct_chg": -0.4,
+        "wages_pct_chg": 3.9,
+        "pay_pct_chg": 4.3,
+        "fips": "06",
+        "abbr": "CA",
+        "state": "California"
+      },
+      {
+        "establishments": 2781.0,
+        "employment": 28509.0,
+        "total_wages": 2391724830.0,
+        "avg_annual_pay": 83894.0,
+        "lq_employment": 1.17,
+        "estab_chg": -17.0,
+        "estab_pct_chg": -0.6,
+        "employment_chg": -370.0,
+        "employment_pct_chg": -1.3,
+        "wages_pct_chg": 4.9,
+        "pay_pct_chg": 6.3,
+        "fips": "08",
+        "abbr": "CO",
+        "state": "Colorado"
+      },
+      {
+        "establishments": 1480.0,
+        "employment": 13025.0,
+        "total_wages": 1177139706.0,
+        "avg_annual_pay": 90377.0,
+        "lq_employment": 0.91,
+        "estab_chg": 3.0,
+        "estab_pct_chg": 0.2,
+        "employment_chg": 312.0,
+        "employment_pct_chg": 2.5,
+        "wages_pct_chg": 7.5,
+        "pay_pct_chg": 5.0,
+        "fips": "09",
+        "abbr": "CT",
+        "state": "Connecticut"
+      },
+      {
+        "establishments": 482.0,
+        "employment": 5253.0,
+        "total_wages": 424829044.0,
+        "avg_annual_pay": 80870.0,
+        "lq_employment": 1.29,
+        "estab_chg": 4.0,
+        "estab_pct_chg": 0.8,
+        "employment_chg": 170.0,
+        "employment_pct_chg": 3.3,
+        "wages_pct_chg": 3.6,
+        "pay_pct_chg": 0.2,
+        "fips": "10",
+        "abbr": "DE",
+        "state": "Delaware"
+      },
+      {
+        "establishments": 88.0,
+        "employment": 1794.0,
+        "total_wages": 188011357.0,
+        "avg_annual_pay": 104776.0,
+        "lq_employment": 0.29,
+        "estab_chg": -2.0,
+        "estab_pct_chg": -2.2,
+        "employment_chg": 158.0,
+        "employment_pct_chg": 9.7,
+        "wages_pct_chg": 11.2,
+        "pay_pct_chg": 1.4,
+        "fips": "11",
+        "abbr": "DC",
+        "state": "District of Columbia"
+      },
+      {
+        "establishments": 10921.0,
+        "employment": 106398.0,
+        "total_wages": 7288522108.0,
+        "avg_annual_pay": 68502.0,
+        "lq_employment": 1.27,
+        "estab_chg": 245.0,
+        "estab_pct_chg": 2.3,
+        "employment_chg": 2564.0,
+        "employment_pct_chg": 2.5,
+        "wages_pct_chg": 6.9,
+        "pay_pct_chg": 4.3,
+        "fips": "12",
+        "abbr": "FL",
+        "state": "Florida"
+      },
+      {
+        "establishments": 3750.0,
+        "employment": 38437.0,
+        "total_wages": 3049551314.0,
+        "avg_annual_pay": 79340.0,
+        "lq_employment": 0.93,
+        "estab_chg": 93.0,
+        "estab_pct_chg": 2.5,
+        "employment_chg": 1683.0,
+        "employment_pct_chg": 4.6,
+        "wages_pct_chg": 12.1,
+        "pay_pct_chg": 7.2,
+        "fips": "13",
+        "abbr": "GA",
+        "state": "Georgia"
+      },
+      {
+        "establishments": 546.0,
+        "employment": 5060.0,
+        "total_wages": 448096189.0,
+        "avg_annual_pay": 88562.0,
+        "lq_employment": 0.93,
+        "estab_chg": 13.0,
+        "estab_pct_chg": 2.4,
+        "employment_chg": 164.0,
+        "employment_pct_chg": 3.3,
+        "wages_pct_chg": 6.4,
+        "pay_pct_chg": 2.9,
+        "fips": "15",
+        "abbr": "HI",
+        "state": "Hawaii"
+      },
+      {
+        "establishments": 1137.0,
+        "employment": 10516.0,
+        "total_wages": 779514362.0,
+        "avg_annual_pay": 74123.0,
+        "lq_employment": 1.42,
+        "estab_chg": 36.0,
+        "estab_pct_chg": 3.3,
+        "employment_chg": 755.0,
+        "employment_pct_chg": 7.7,
+        "wages_pct_chg": 18.9,
+        "pay_pct_chg": 10.3,
+        "fips": "16",
+        "abbr": "ID",
+        "state": "Idaho"
+      },
+      {
+        "establishments": 4146.0,
+        "employment": 40882.0,
+        "total_wages": 3737897267.0,
+        "avg_annual_pay": 91432.0,
+        "lq_employment": 0.8,
+        "estab_chg": -134.0,
+        "estab_pct_chg": -3.1,
+        "employment_chg": 982.0,
+        "employment_pct_chg": 2.5,
+        "wages_pct_chg": 7.0,
+        "pay_pct_chg": 4.4,
+        "fips": "17",
+        "abbr": "IL",
+        "state": "Illinois"
+      },
+      {
+        "establishments": 2244.0,
+        "employment": 30984.0,
+        "total_wages": 2563279115.0,
+        "avg_annual_pay": 82730.0,
+        "lq_employment": 1.15,
+        "estab_chg": 42.0,
+        "estab_pct_chg": 1.9,
+        "employment_chg": 1043.0,
+        "employment_pct_chg": 3.5,
+        "wages_pct_chg": 9.8,
+        "pay_pct_chg": 6.1,
+        "fips": "18",
+        "abbr": "IN",
+        "state": "Indiana"
+      },
+      {
+        "establishments": 1142.0,
+        "employment": 16044.0,
+        "total_wages": 1285303853.0,
+        "avg_annual_pay": 80112.0,
+        "lq_employment": 1.22,
+        "estab_chg": -8.0,
+        "estab_pct_chg": -0.7,
+        "employment_chg": 279.0,
+        "employment_pct_chg": 1.8,
+        "wages_pct_chg": 7.3,
+        "pay_pct_chg": 5.4,
+        "fips": "19",
+        "abbr": "IA",
+        "state": "Iowa"
+      },
+      {
+        "establishments": 1047.0,
+        "employment": 13255.0,
+        "total_wages": 1081200392.0,
+        "avg_annual_pay": 81570.0,
+        "lq_employment": 1.1,
+        "estab_chg": 1.0,
+        "estab_pct_chg": 0.1,
+        "employment_chg": 604.0,
+        "employment_pct_chg": 4.8,
+        "wages_pct_chg": 9.9,
+        "pay_pct_chg": 4.9,
+        "fips": "20",
+        "abbr": "KS",
+        "state": "Kansas"
+      },
+      {
+        "establishments": 1776.0,
+        "employment": 17889.0,
+        "total_wages": 1307233753.0,
+        "avg_annual_pay": 73074.0,
+        "lq_employment": 1.06,
+        "estab_chg": 29.0,
+        "estab_pct_chg": 1.7,
+        "employment_chg": -106.0,
+        "employment_pct_chg": -0.6,
+        "wages_pct_chg": -0.6,
+        "pay_pct_chg": 0.0,
+        "fips": "21",
+        "abbr": "KY",
+        "state": "Kentucky"
+      },
+      {
+        "establishments": 1974.0,
+        "employment": 15439.0,
+        "total_wages": 1115554202.0,
+        "avg_annual_pay": 72255.0,
+        "lq_employment": 0.95,
+        "estab_chg": 42.0,
+        "estab_pct_chg": 2.2,
+        "employment_chg": 599.0,
+        "employment_pct_chg": 4.0,
+        "wages_pct_chg": 19.4,
+        "pay_pct_chg": 14.7,
+        "fips": "22",
+        "abbr": "LA",
+        "state": "Louisiana"
+      },
+      {
+        "establishments": 876.0,
+        "employment": 5604.0,
+        "total_wages": 436327611.0,
+        "avg_annual_pay": 77855.0,
+        "lq_employment": 1.02,
+        "estab_chg": 16.0,
+        "estab_pct_chg": 1.9,
+        "employment_chg": 212.0,
+        "employment_pct_chg": 3.9,
+        "wages_pct_chg": 14.4,
+        "pay_pct_chg": 10.1,
+        "fips": "23",
+        "abbr": "ME",
+        "state": "Maine"
+      },
+      {
+        "establishments": 1945.0,
+        "employment": 31020.0,
+        "total_wages": 2795706853.0,
+        "avg_annual_pay": 90127.0,
+        "lq_employment": 1.33,
+        "estab_chg": -18.0,
+        "estab_pct_chg": -0.9,
+        "employment_chg": 251.0,
+        "employment_pct_chg": 0.8,
+        "wages_pct_chg": 5.7,
+        "pay_pct_chg": 4.9,
+        "fips": "24",
+        "abbr": "MD",
+        "state": "Maryland"
+      },
+      {
+        "establishments": 3144.0,
+        "employment": 31954.0,
+        "total_wages": 3267999630.0,
+        "avg_annual_pay": 102272.0,
+        "lq_employment": 1.04,
+        "estab_chg": 96.0,
+        "estab_pct_chg": 3.1,
+        "employment_chg": -326.0,
+        "employment_pct_chg": -1.0,
+        "wages_pct_chg": 2.8,
+        "pay_pct_chg": 3.9,
+        "fips": "25",
+        "abbr": "MA",
+        "state": "Massachusetts"
+      },
+      {
+        "establishments": 2854.0,
+        "employment": 33446.0,
+        "total_wages": 2937300239.0,
+        "avg_annual_pay": 87822.0,
+        "lq_employment": 0.9,
+        "estab_chg": 134.0,
+        "estab_pct_chg": 4.9,
+        "employment_chg": 1317.0,
+        "employment_pct_chg": 4.1,
+        "wages_pct_chg": 12.4,
+        "pay_pct_chg": 8.0,
+        "fips": "26",
+        "abbr": "MI",
+        "state": "Michigan"
+      },
+      {
+        "establishments": 1848.0,
+        "employment": 22629.0,
+        "total_wages": 2074697174.0,
+        "avg_annual_pay": 91684.0,
+        "lq_employment": 0.91,
+        "estab_chg": -24.0,
+        "estab_pct_chg": -1.3,
+        "employment_chg": 776.0,
+        "employment_pct_chg": 3.6,
+        "wages_pct_chg": 10.8,
+        "pay_pct_chg": 7.0,
+        "fips": "27",
+        "abbr": "MN",
+        "state": "Minnesota"
+      },
+      {
+        "establishments": 1039.0,
+        "employment": 8612.0,
+        "total_wages": 568761081.0,
+        "avg_annual_pay": 66045.0,
+        "lq_employment": 0.87,
+        "estab_chg": 34.0,
+        "estab_pct_chg": 3.4,
+        "employment_chg": 574.0,
+        "employment_pct_chg": 7.1,
+        "wages_pct_chg": 14.2,
+        "pay_pct_chg": 6.6,
+        "fips": "28",
+        "abbr": "MS",
+        "state": "Mississippi"
+      },
+      {
+        "establishments": 2199.0,
+        "employment": 23800.0,
+        "total_wages": 1985974812.0,
+        "avg_annual_pay": 83445.0,
+        "lq_employment": 0.97,
+        "estab_chg": 56.0,
+        "estab_pct_chg": 2.6,
+        "employment_chg": 354.0,
+        "employment_pct_chg": 1.5,
+        "wages_pct_chg": 5.1,
+        "pay_pct_chg": 3.5,
+        "fips": "29",
+        "abbr": "MO",
+        "state": "Missouri"
+      },
+      {
+        "establishments": 789.0,
+        "employment": 5452.0,
+        "total_wages": 406304629.0,
+        "avg_annual_pay": 74530.0,
+        "lq_employment": 1.26,
+        "estab_chg": -19.0,
+        "estab_pct_chg": -2.4,
+        "employment_chg": 182.0,
+        "employment_pct_chg": 3.5,
+        "wages_pct_chg": 9.0,
+        "pay_pct_chg": 5.4,
+        "fips": "30",
+        "abbr": "MT",
+        "state": "Montana"
+      },
+      {
+        "establishments": 920.0,
+        "employment": 11160.0,
+        "total_wages": 819583706.0,
+        "avg_annual_pay": 73442.0,
+        "lq_employment": 1.29,
+        "estab_chg": 15.0,
+        "estab_pct_chg": 1.7,
+        "employment_chg": 450.0,
+        "employment_pct_chg": 4.2,
+        "wages_pct_chg": 8.9,
+        "pay_pct_chg": 4.6,
+        "fips": "31",
+        "abbr": "NE",
+        "state": "Nebraska"
+      },
+      {
+        "establishments": 1058.0,
+        "employment": 16394.0,
+        "total_wages": 1411359904.0,
+        "avg_annual_pay": 86090.0,
+        "lq_employment": 1.24,
+        "estab_chg": 66.0,
+        "estab_pct_chg": 6.7,
+        "employment_chg": 945.0,
+        "employment_pct_chg": 6.1,
+        "wages_pct_chg": 15.8,
+        "pay_pct_chg": 9.1,
+        "fips": "32",
+        "abbr": "NV",
+        "state": "Nevada"
+      },
+      {
+        "establishments": 838.0,
+        "employment": 5981.0,
+        "total_wages": 510677485.0,
+        "avg_annual_pay": 85388.0,
+        "lq_employment": 1.03,
+        "estab_chg": 10.0,
+        "estab_pct_chg": 1.2,
+        "employment_chg": 164.0,
+        "employment_pct_chg": 2.8,
+        "wages_pct_chg": 6.3,
+        "pay_pct_chg": 3.4,
+        "fips": "33",
+        "abbr": "NH",
+        "state": "New Hampshire"
+      },
+      {
+        "establishments": 3488.0,
+        "employment": 31058.0,
+        "total_wages": 2780633143.0,
+        "avg_annual_pay": 89531.0,
+        "lq_employment": 0.86,
+        "estab_chg": -13.0,
+        "estab_pct_chg": -0.4,
+        "employment_chg": 768.0,
+        "employment_pct_chg": 2.5,
+        "wages_pct_chg": 4.4,
+        "pay_pct_chg": 1.8,
+        "fips": "34",
+        "abbr": "NJ",
+        "state": "New Jersey"
+      },
+      {
+        "establishments": 737.0,
+        "employment": 7150.0,
+        "total_wages": 475596095.0,
+        "avg_annual_pay": 66518.0,
+        "lq_employment": 0.97,
+        "estab_chg": 15.0,
+        "estab_pct_chg": 2.1,
+        "employment_chg": 307.0,
+        "employment_pct_chg": 4.5,
+        "wages_pct_chg": 10.4,
+        "pay_pct_chg": 5.6,
+        "fips": "35",
+        "abbr": "NM",
+        "state": "New Mexico"
+      },
+      {
+        "establishments": 7059.0,
+        "employment": 68210.0,
+        "total_wages": 6025751679.0,
+        "avg_annual_pay": 88341.0,
+        "lq_employment": 0.82,
+        "estab_chg": -265.0,
+        "estab_pct_chg": -3.6,
+        "employment_chg": -133.0,
+        "employment_pct_chg": -0.2,
+        "wages_pct_chg": 4.6,
+        "pay_pct_chg": 4.8,
+        "fips": "36",
+        "abbr": "NY",
+        "state": "New York"
+      },
+      {
+        "establishments": 4630.0,
+        "employment": 50010.0,
+        "total_wages": 3613274916.0,
+        "avg_annual_pay": 72251.0,
+        "lq_employment": 1.2,
+        "estab_chg": -167.0,
+        "estab_pct_chg": -3.5,
+        "employment_chg": 1569.0,
+        "employment_pct_chg": 3.2,
+        "wages_pct_chg": 8.2,
+        "pay_pct_chg": 4.8,
+        "fips": "37",
+        "abbr": "NC",
+        "state": "North Carolina"
+      },
+      {
+        "establishments": 401.0,
+        "employment": 3889.0,
+        "total_wages": 307209125.0,
+        "avg_annual_pay": 78991.0,
+        "lq_employment": 1.07,
+        "estab_chg": -3.0,
+        "estab_pct_chg": -0.7,
+        "employment_chg": 178.0,
+        "employment_pct_chg": 4.8,
+        "wages_pct_chg": 14.7,
+        "pay_pct_chg": 9.5,
+        "fips": "38",
+        "abbr": "ND",
+        "state": "North Dakota"
+      },
+      {
+        "establishments": 3479.0,
+        "employment": 45951.0,
+        "total_wages": 3725147421.0,
+        "avg_annual_pay": 81068.0,
+        "lq_employment": 0.98,
+        "estab_chg": -7.0,
+        "estab_pct_chg": -0.2,
+        "employment_chg": 2163.0,
+        "employment_pct_chg": 4.9,
+        "wages_pct_chg": 11.2,
+        "pay_pct_chg": 6.0,
+        "fips": "39",
+        "abbr": "OH",
+        "state": "Ohio"
+      },
+      {
+        "establishments": 1874.0,
+        "employment": 16229.0,
+        "total_wages": 1081206162.0,
+        "avg_annual_pay": 66620.0,
+        "lq_employment": 1.13,
+        "estab_chg": 30.0,
+        "estab_pct_chg": 1.6,
+        "employment_chg": 563.0,
+        "employment_pct_chg": 3.6,
+        "wages_pct_chg": 9.4,
+        "pay_pct_chg": 5.6,
+        "fips": "40",
+        "abbr": "OK",
+        "state": "Oklahoma"
+      },
+      {
+        "establishments": 1577.0,
+        "employment": 16083.0,
+        "total_wages": 1450747339.0,
+        "avg_annual_pay": 90206.0,
+        "lq_employment": 0.96,
+        "estab_chg": -43.0,
+        "estab_pct_chg": -2.7,
+        "employment_chg": -518.0,
+        "employment_pct_chg": -3.1,
+        "wages_pct_chg": -1.3,
+        "pay_pct_chg": 1.9,
+        "fips": "41",
+        "abbr": "OR",
+        "state": "Oregon"
+      },
+      {
+        "establishments": 4294.0,
+        "employment": 46317.0,
+        "total_wages": 4053479977.0,
+        "avg_annual_pay": 87516.0,
+        "lq_employment": 0.91,
+        "estab_chg": 40.0,
+        "estab_pct_chg": 0.9,
+        "employment_chg": 832.0,
+        "employment_pct_chg": 1.8,
+        "wages_pct_chg": 6.6,
+        "pay_pct_chg": 4.7,
+        "fips": "42",
+        "abbr": "PA",
+        "state": "Pennsylvania"
+      },
+      {
+        "establishments": 549.0,
+        "employment": 4655.0,
+        "total_wages": 397675676.0,
+        "avg_annual_pay": 85427.0,
+        "lq_employment": 1.1,
+        "estab_chg": 17.0,
+        "estab_pct_chg": 3.2,
+        "employment_chg": 428.0,
+        "employment_pct_chg": 10.1,
+        "wages_pct_chg": 21.7,
+        "pay_pct_chg": 10.5,
+        "fips": "44",
+        "abbr": "RI",
+        "state": "Rhode Island"
+      },
+      {
+        "establishments": 1831.0,
+        "employment": 18374.0,
+        "total_wages": 1313071721.0,
+        "avg_annual_pay": 71465.0,
+        "lq_employment": 0.94,
+        "estab_chg": 5.0,
+        "estab_pct_chg": 0.3,
+        "employment_chg": 648.0,
+        "employment_pct_chg": 3.7,
+        "wages_pct_chg": 9.9,
+        "pay_pct_chg": 6.0,
+        "fips": "45",
+        "abbr": "SC",
+        "state": "South Carolina"
+      },
+      {
+        "establishments": 462.0,
+        "employment": 4567.0,
+        "total_wages": 317237136.0,
+        "avg_annual_pay": 69467.0,
+        "lq_employment": 1.17,
+        "estab_chg": 6.0,
+        "estab_pct_chg": 1.3,
+        "employment_chg": 130.0,
+        "employment_pct_chg": 2.9,
+        "wages_pct_chg": 6.9,
+        "pay_pct_chg": 3.9,
+        "fips": "46",
+        "abbr": "SD",
+        "state": "South Dakota"
+      },
+      {
+        "establishments": 2348.0,
+        "employment": 29228.0,
+        "total_wages": 2293151009.0,
+        "avg_annual_pay": 78458.0,
+        "lq_employment": 1.06,
+        "estab_chg": -24.0,
+        "estab_pct_chg": -1.0,
+        "employment_chg": 976.0,
+        "employment_pct_chg": 3.5,
+        "wages_pct_chg": 7.5,
+        "pay_pct_chg": 3.9,
+        "fips": "47",
+        "abbr": "TN",
+        "state": "Tennessee"
+      },
+      {
+        "establishments": 10012.0,
+        "employment": 121180.0,
+        "total_wages": 9667188658.0,
+        "avg_annual_pay": 79776.0,
+        "lq_employment": 1.02,
+        "estab_chg": 224.0,
+        "estab_pct_chg": 2.3,
+        "employment_chg": 4335.0,
+        "employment_pct_chg": 3.7,
+        "wages_pct_chg": 10.2,
+        "pay_pct_chg": 6.3,
+        "fips": "48",
+        "abbr": "TX",
+        "state": "Texas"
+      },
+      {
+        "establishments": 1758.0,
+        "employment": 17464.0,
+        "total_wages": 1284465268.0,
+        "avg_annual_pay": 73550.0,
+        "lq_employment": 1.19,
+        "estab_chg": 71.0,
+        "estab_pct_chg": 4.2,
+        "employment_chg": 563.0,
+        "employment_pct_chg": 3.3,
+        "wages_pct_chg": 7.7,
+        "pay_pct_chg": 4.3,
+        "fips": "49",
+        "abbr": "UT",
+        "state": "Utah"
+      },
+      {
+        "establishments": 332.0,
+        "employment": 2507.0,
+        "total_wages": 192851062.0,
+        "avg_annual_pay": 76930.0,
+        "lq_employment": 0.96,
+        "estab_chg": 12.0,
+        "estab_pct_chg": 3.8,
+        "employment_chg": 98.0,
+        "employment_pct_chg": 4.1,
+        "wages_pct_chg": 12.0,
+        "pay_pct_chg": 7.7,
+        "fips": "50",
+        "abbr": "VT",
+        "state": "Vermont"
+      },
+      {
+        "establishments": 2817.0,
+        "employment": 36599.0,
+        "total_wages": 2856717304.0,
+        "avg_annual_pay": 78054.0,
+        "lq_employment": 1.04,
+        "estab_chg": -14.0,
+        "estab_pct_chg": -0.5,
+        "employment_chg": 1220.0,
+        "employment_pct_chg": 3.4,
+        "wages_pct_chg": 9.1,
+        "pay_pct_chg": 5.5,
+        "fips": "51",
+        "abbr": "VA",
+        "state": "Virginia"
+      },
+      {
+        "establishments": 2305.0,
+        "employment": 29601.0,
+        "total_wages": 2899275399.0,
+        "avg_annual_pay": 97945.0,
+        "lq_employment": 0.97,
+        "estab_chg": 61.0,
+        "estab_pct_chg": 2.7,
+        "employment_chg": -231.0,
+        "employment_pct_chg": -0.8,
+        "wages_pct_chg": 4.4,
+        "pay_pct_chg": 5.2,
+        "fips": "53",
+        "abbr": "WA",
+        "state": "Washington"
+      },
+      {
+        "establishments": 549.0,
+        "employment": 4181.0,
+        "total_wages": 286060056.0,
+        "avg_annual_pay": 68423.0,
+        "lq_employment": 0.71,
+        "estab_chg": 13.0,
+        "estab_pct_chg": 2.4,
+        "employment_chg": 189.0,
+        "employment_pct_chg": 4.7,
+        "wages_pct_chg": 10.7,
+        "pay_pct_chg": 5.8,
+        "fips": "54",
+        "abbr": "WV",
+        "state": "West Virginia"
+      },
+      {
+        "establishments": 2115.0,
+        "employment": 25360.0,
+        "total_wages": 2226189750.0,
+        "avg_annual_pay": 87784.0,
+        "lq_employment": 1.02,
+        "estab_chg": 46.0,
+        "estab_pct_chg": 2.2,
+        "employment_chg": 1107.0,
+        "employment_pct_chg": 4.6,
+        "wages_pct_chg": 11.6,
+        "pay_pct_chg": 6.8,
+        "fips": "55",
+        "abbr": "WI",
+        "state": "Wisconsin"
+      },
+      {
+        "establishments": 380.0,
+        "employment": 2453.0,
+        "total_wages": 170372378.0,
+        "avg_annual_pay": 69462.0,
+        "lq_employment": 1.03,
+        "estab_chg": 11.0,
+        "estab_pct_chg": 3.0,
+        "employment_chg": 19.0,
+        "employment_pct_chg": 0.8,
+        "wages_pct_chg": 9.5,
+        "pay_pct_chg": 8.7,
+        "fips": "56",
+        "abbr": "WY",
+        "state": "Wyoming"
+      }
+    ]
+  },
+  "hvac_ppi": {
+    "series": {
+      "PCU23822X23822X": {
+        "title": "Plumbing, heating, and air-conditioning contractors, nonresidential building work",
+        "source_url": "https://data.bls.gov/timeseries/PCU23822X23822X",
+        "observations": [
+          {
+            "month": "2022-01",
+            "index": 152.089,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "index": 153.927,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "index": 154.833,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "index": 158.552,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "index": 159.419,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "index": 160.149,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "index": 165.135,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "index": 164.558,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "index": 164.696,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "index": 170.227,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "index": 170.524,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "index": 170.979,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "index": 172.536,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "index": 172.678,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "index": 173.46,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "index": 173.729,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "index": 175.048,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "index": 175.326,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "index": 175.732,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "index": 176.126,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "index": 176.171,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "index": 177.053,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "index": 176.496,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "index": 176.203,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "index": 176.92,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "index": 176.855,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "index": 177.066,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "index": 177.338,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "index": 177.315,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "index": 177.575,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "index": 177.992,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "index": 177.996,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "index": 177.888,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "index": 176.176,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "index": 176.142,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "index": 176.749,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "index": 178.524,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "index": 179.304,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "index": 182.258,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "index": 179.801,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "index": 180.385,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "index": 180.078,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "index": 180.284,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "index": 180.049,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "index": 179.997,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "index": 180.113,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "index": 180.21,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "index": 180.452,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "index": 183.095,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "index": 183.211,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "index": 183.274,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "index": 180.687,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "index": 182.01,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "index": 182.368,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "index": 187.393,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "index": 187.335,
+            "preliminary": true
+          },
+          {
+            "month": "2026-09",
+            "index": 187.375,
+            "preliminary": true
+          },
+          {
+            "month": "2026-10",
+            "index": 189.329,
+            "preliminary": true
+          },
+          {
+            "month": "2026-11",
+            "index": 189.515,
+            "preliminary": true
+          }
+        ]
+      }
+    },
+    "observations": [
+      {
+        "month": "2022-01",
+        "index": 152.089,
+        "preliminary": false
+      },
+      {
+        "month": "2022-02",
+        "index": 153.927,
+        "preliminary": false
+      },
+      {
+        "month": "2022-03",
+        "index": 154.833,
+        "preliminary": false
+      },
+      {
+        "month": "2022-04",
+        "index": 158.552,
+        "preliminary": false
+      },
+      {
+        "month": "2022-05",
+        "index": 159.419,
+        "preliminary": false
+      },
+      {
+        "month": "2022-06",
+        "index": 160.149,
+        "preliminary": false
+      },
+      {
+        "month": "2022-07",
+        "index": 165.135,
+        "preliminary": false
+      },
+      {
+        "month": "2022-08",
+        "index": 164.558,
+        "preliminary": false
+      },
+      {
+        "month": "2022-09",
+        "index": 164.696,
+        "preliminary": false
+      },
+      {
+        "month": "2022-10",
+        "index": 170.227,
+        "preliminary": false
+      },
+      {
+        "month": "2022-11",
+        "index": 170.524,
+        "preliminary": false
+      },
+      {
+        "month": "2022-12",
+        "index": 170.979,
+        "preliminary": false
+      },
+      {
+        "month": "2023-01",
+        "index": 172.536,
+        "preliminary": false
+      },
+      {
+        "month": "2023-02",
+        "index": 172.678,
+        "preliminary": false
+      },
+      {
+        "month": "2023-03",
+        "index": 173.46,
+        "preliminary": false
+      },
+      {
+        "month": "2023-04",
+        "index": 173.729,
+        "preliminary": false
+      },
+      {
+        "month": "2023-05",
+        "index": 175.048,
+        "preliminary": false
+      },
+      {
+        "month": "2023-06",
+        "index": 175.326,
+        "preliminary": false
+      },
+      {
+        "month": "2023-07",
+        "index": 175.732,
+        "preliminary": false
+      },
+      {
+        "month": "2023-08",
+        "index": 176.126,
+        "preliminary": false
+      },
+      {
+        "month": "2023-09",
+        "index": 176.171,
+        "preliminary": false
+      },
+      {
+        "month": "2023-10",
+        "index": 177.053,
+        "preliminary": false
+      },
+      {
+        "month": "2023-11",
+        "index": 176.496,
+        "preliminary": false
+      },
+      {
+        "month": "2023-12",
+        "index": 176.203,
+        "preliminary": false
+      },
+      {
+        "month": "2024-01",
+        "index": 176.92,
+        "preliminary": false
+      },
+      {
+        "month": "2024-02",
+        "index": 176.855,
+        "preliminary": false
+      },
+      {
+        "month": "2024-03",
+        "index": 177.066,
+        "preliminary": false
+      },
+      {
+        "month": "2024-04",
+        "index": 177.338,
+        "preliminary": false
+      },
+      {
+        "month": "2024-05",
+        "index": 177.315,
+        "preliminary": false
+      },
+      {
+        "month": "2024-06",
+        "index": 177.575,
+        "preliminary": false
+      },
+      {
+        "month": "2024-07",
+        "index": 177.992,
+        "preliminary": false
+      },
+      {
+        "month": "2024-08",
+        "index": 177.996,
+        "preliminary": false
+      },
+      {
+        "month": "2024-09",
+        "index": 177.888,
+        "preliminary": false
+      },
+      {
+        "month": "2024-10",
+        "index": 176.176,
+        "preliminary": false
+      },
+      {
+        "month": "2024-11",
+        "index": 176.142,
+        "preliminary": false
+      },
+      {
+        "month": "2024-12",
+        "index": 176.749,
+        "preliminary": false
+      },
+      {
+        "month": "2025-01",
+        "index": 178.524,
+        "preliminary": false
+      },
+      {
+        "month": "2025-02",
+        "index": 179.304,
+        "preliminary": false
+      },
+      {
+        "month": "2025-03",
+        "index": 182.258,
+        "preliminary": false
+      },
+      {
+        "month": "2025-04",
+        "index": 179.801,
+        "preliminary": false
+      },
+      {
+        "month": "2025-05",
+        "index": 180.385,
+        "preliminary": false
+      },
+      {
+        "month": "2025-06",
+        "index": 180.078,
+        "preliminary": false
+      },
+      {
+        "month": "2025-07",
+        "index": 180.284,
+        "preliminary": false
+      },
+      {
+        "month": "2025-08",
+        "index": 180.049,
+        "preliminary": false
+      },
+      {
+        "month": "2025-09",
+        "index": 179.997,
+        "preliminary": false
+      },
+      {
+        "month": "2025-10",
+        "index": 180.113,
+        "preliminary": false
+      },
+      {
+        "month": "2025-11",
+        "index": 180.21,
+        "preliminary": false
+      },
+      {
+        "month": "2025-12",
+        "index": 180.452,
+        "preliminary": false
+      },
+      {
+        "month": "2026-01",
+        "index": 183.095,
+        "preliminary": false
+      },
+      {
+        "month": "2026-02",
+        "index": 183.211,
+        "preliminary": false
+      },
+      {
+        "month": "2026-03",
+        "index": 183.274,
+        "preliminary": false
+      },
+      {
+        "month": "2026-04",
+        "index": 180.687,
+        "preliminary": false
+      },
+      {
+        "month": "2026-05",
+        "index": 182.01,
+        "preliminary": false
+      },
+      {
+        "month": "2026-06",
+        "index": 182.368,
+        "preliminary": false
+      },
+      {
+        "month": "2026-07",
+        "index": 187.393,
+        "preliminary": false
+      },
+      {
+        "month": "2026-08",
+        "index": 187.335,
+        "preliminary": true
+      },
+      {
+        "month": "2026-09",
+        "index": 187.375,
+        "preliminary": true
+      },
+      {
+        "month": "2026-10",
+        "index": 189.329,
+        "preliminary": true
+      },
+      {
+        "month": "2026-11",
+        "index": 189.515,
+        "preliminary": true
+      }
+    ],
+    "retrieved_at": "2026-12-17T23:12:57Z",
+    "method": "BLS Public Data API (Producer Price Index, not seasonally adjusted)"
+  },
+  "re_qcew": {
+    "year": 2025,
+    "industry": "Real estate (NAICS 531)",
+    "code": "531",
+    "source_url": "https://data.bls.gov/cew/apps/data_views/data_views.htm#tab=Tables",
+    "data_url": "https://data.bls.gov/cew/data/api/2025/a/industry/531.csv",
+    "retrieved_at": "2026-12-17T23:12:59Z",
+    "method": "BLS QCEW open data files (private sector, annual averages)",
+    "us": {
+      "establishments": 430666.0,
+      "employment": 1818150.0,
+      "total_wages": 148403452072.0,
+      "avg_annual_pay": 81623.0,
+      "lq_employment": 1.0,
+      "estab_chg": 961.0,
+      "estab_pct_chg": 0.2,
+      "employment_chg": 7064.0,
+      "employment_pct_chg": 0.4,
+      "wages_pct_chg": 4.8,
+      "pay_pct_chg": 4.4,
+      "year": 2025
+    },
+    "states": [
+      {
+        "establishments": 5538.0,
+        "employment": 18783.0,
+        "total_wages": 1209001644.0,
+        "avg_annual_pay": 64365.0,
+        "lq_employment": 0.76,
+        "estab_chg": 98.0,
+        "estab_pct_chg": 1.8,
+        "employment_chg": 316.0,
+        "employment_pct_chg": 1.7,
+        "wages_pct_chg": 8.0,
+        "pay_pct_chg": 6.2,
+        "fips": "01",
+        "abbr": "AL",
+        "state": "Alabama"
+      },
+      {
+        "establishments": 572.0,
+        "employment": 2994.0,
+        "total_wages": 169792241.0,
+        "avg_annual_pay": 56714.0,
+        "lq_employment": 0.77,
+        "estab_chg": 2.0,
+        "estab_pct_chg": 0.4,
+        "employment_chg": -9.0,
+        "employment_pct_chg": -0.3,
+        "wages_pct_chg": 0.3,
+        "pay_pct_chg": 0.6,
+        "fips": "02",
+        "abbr": "AK",
+        "state": "Alaska"
+      },
+      {
+        "establishments": 11882.0,
+        "employment": 45542.0,
+        "total_wages": 3571752575.0,
+        "avg_annual_pay": 78428.0,
+        "lq_employment": 1.21,
+        "estab_chg": -242.0,
+        "estab_pct_chg": -2.0,
+        "employment_chg": 858.0,
+        "employment_pct_chg": 1.9,
+        "wages_pct_chg": 5.5,
+        "pay_pct_chg": 3.5,
+        "fips": "04",
+        "abbr": "AZ",
+        "state": "Arizona"
+      },
+      {
+        "establishments": 3650.0,
+        "employment": 11395.0,
+        "total_wages": 613839016.0,
+        "avg_annual_pay": 53869.0,
+        "lq_employment": 0.75,
+        "estab_chg": 176.0,
+        "estab_pct_chg": 5.1,
+        "employment_chg": 120.0,
+        "employment_pct_chg": 1.1,
+        "wages_pct_chg": 7.6,
+        "pay_pct_chg": 6.5,
+        "fips": "05",
+        "abbr": "AR",
+        "state": "Arkansas"
+      },
+      {
+        "establishments": 60080.0,
+        "employment": 237346.0,
+        "total_wages": 22306292575.0,
+        "avg_annual_pay": 93982.0,
+        "lq_employment": 1.12,
+        "estab_chg": 618.0,
+        "estab_pct_chg": 1.0,
+        "employment_chg": -2858.0,
+        "employment_pct_chg": -1.2,
+        "wages_pct_chg": 2.8,
+        "pay_pct_chg": 4.1,
+        "fips": "06",
+        "abbr": "CA",
+        "state": "California"
+      },
+      {
+        "establishments": 13206.0,
+        "employment": 43524.0,
+        "total_wages": 3814168154.0,
+        "avg_annual_pay": 87635.0,
+        "lq_employment": 1.29,
+        "estab_chg": -199.0,
+        "estab_pct_chg": -1.5,
+        "employment_chg": -443.0,
+        "employment_pct_chg": -1.0,
+        "wages_pct_chg": 4.8,
+        "pay_pct_chg": 5.9,
+        "fips": "08",
+        "abbr": "CO",
+        "state": "Colorado"
+      },
+      {
+        "establishments": 3546.0,
+        "employment": 14777.0,
+        "total_wages": 1329173650.0,
+        "avg_annual_pay": 89951.0,
+        "lq_employment": 0.75,
+        "estab_chg": -26.0,
+        "estab_pct_chg": -0.7,
+        "employment_chg": -55.0,
+        "employment_pct_chg": -0.4,
+        "wages_pct_chg": 2.5,
+        "pay_pct_chg": 2.9,
+        "fips": "09",
+        "abbr": "CT",
+        "state": "Connecticut"
+      },
+      {
+        "establishments": 1127.0,
+        "employment": 4829.0,
+        "total_wages": 363857310.0,
+        "avg_annual_pay": 75352.0,
+        "lq_employment": 0.86,
+        "estab_chg": 14.0,
+        "estab_pct_chg": 1.3,
+        "employment_chg": 74.0,
+        "employment_pct_chg": 1.6,
+        "wages_pct_chg": 4.3,
+        "pay_pct_chg": 2.7,
+        "fips": "10",
+        "abbr": "DE",
+        "state": "Delaware"
+      },
+      {
+        "establishments": 1497.0,
+        "employment": 11303.0,
+        "total_wages": 1411177488.0,
+        "avg_annual_pay": 124846.0,
+        "lq_employment": 1.31,
+        "estab_chg": 48.0,
+        "estab_pct_chg": 3.3,
+        "employment_chg": -572.0,
+        "employment_pct_chg": -4.8,
+        "wages_pct_chg": -5.8,
+        "pay_pct_chg": -1.1,
+        "fips": "11",
+        "abbr": "DC",
+        "state": "District of Columbia"
+      },
+      {
+        "establishments": 44954.0,
+        "employment": 171325.0,
+        "total_wages": 12399414539.0,
+        "avg_annual_pay": 72374.0,
+        "lq_employment": 1.48,
+        "estab_chg": -12.0,
+        "estab_pct_chg": 0.0,
+        "employment_chg": 1635.0,
+        "employment_pct_chg": 1.0,
+        "wages_pct_chg": 4.5,
+        "pay_pct_chg": 3.5,
+        "fips": "12",
+        "abbr": "FL",
+        "state": "Florida"
+      },
+      {
+        "establishments": 14866.0,
+        "employment": 58366.0,
+        "total_wages": 4900257529.0,
+        "avg_annual_pay": 83958.0,
+        "lq_employment": 1.02,
+        "estab_chg": 89.0,
+        "estab_pct_chg": 0.6,
+        "employment_chg": 810.0,
+        "employment_pct_chg": 1.4,
+        "wages_pct_chg": 5.5,
+        "pay_pct_chg": 4.1,
+        "fips": "13",
+        "abbr": "GA",
+        "state": "Georgia"
+      },
+      {
+        "establishments": 1704.0,
+        "employment": 7690.0,
+        "total_wages": 628343348.0,
+        "avg_annual_pay": 81713.0,
+        "lq_employment": 1.02,
+        "estab_chg": 6.0,
+        "estab_pct_chg": 0.4,
+        "employment_chg": -120.0,
+        "employment_pct_chg": -1.5,
+        "wages_pct_chg": 4.4,
+        "pay_pct_chg": 6.0,
+        "fips": "15",
+        "abbr": "HI",
+        "state": "Hawaii"
+      },
+      {
+        "establishments": 3604.0,
+        "employment": 7991.0,
+        "total_wages": 490641759.0,
+        "avg_annual_pay": 61398.0,
+        "lq_employment": 0.78,
+        "estab_chg": -176.0,
+        "estab_pct_chg": -4.7,
+        "employment_chg": 228.0,
+        "employment_pct_chg": 2.9,
+        "wages_pct_chg": 10.8,
+        "pay_pct_chg": 7.6,
+        "fips": "16",
+        "abbr": "ID",
+        "state": "Idaho"
+      },
+      {
+        "establishments": 11670.0,
+        "employment": 56254.0,
+        "total_wages": 5565897471.0,
+        "avg_annual_pay": 98943.0,
+        "lq_employment": 0.79,
+        "estab_chg": -236.0,
+        "estab_pct_chg": -2.0,
+        "employment_chg": -56.0,
+        "employment_pct_chg": -0.1,
+        "wages_pct_chg": 5.7,
+        "pay_pct_chg": 5.8,
+        "fips": "17",
+        "abbr": "IL",
+        "state": "Illinois"
+      },
+      {
+        "establishments": 7133.0,
+        "employment": 26761.0,
+        "total_wages": 1705094530.0,
+        "avg_annual_pay": 63715.0,
+        "lq_employment": 0.72,
+        "estab_chg": 157.0,
+        "estab_pct_chg": 2.3,
+        "employment_chg": 372.0,
+        "employment_pct_chg": 1.4,
+        "wages_pct_chg": 4.6,
+        "pay_pct_chg": 3.2,
+        "fips": "18",
+        "abbr": "IN",
+        "state": "Indiana"
+      },
+      {
+        "establishments": 3215.0,
+        "employment": 10457.0,
+        "total_wages": 630892073.0,
+        "avg_annual_pay": 60330.0,
+        "lq_employment": 0.57,
+        "estab_chg": -88.0,
+        "estab_pct_chg": -2.7,
+        "employment_chg": 39.0,
+        "employment_pct_chg": 0.4,
+        "wages_pct_chg": 5.1,
+        "pay_pct_chg": 4.7,
+        "fips": "19",
+        "abbr": "IA",
+        "state": "Iowa"
+      },
+      {
+        "establishments": 2554.0,
+        "employment": 12279.0,
+        "total_wages": 715817087.0,
+        "avg_annual_pay": 58294.0,
+        "lq_employment": 0.73,
+        "estab_chg": -57.0,
+        "estab_pct_chg": -2.2,
+        "employment_chg": 239.0,
+        "employment_pct_chg": 2.0,
+        "wages_pct_chg": 6.4,
+        "pay_pct_chg": 4.3,
+        "fips": "20",
+        "abbr": "KS",
+        "state": "Kansas"
+      },
+      {
+        "establishments": 4860.0,
+        "employment": 15117.0,
+        "total_wages": 889943700.0,
+        "avg_annual_pay": 58871.0,
+        "lq_employment": 0.65,
+        "estab_chg": 69.0,
+        "estab_pct_chg": 1.4,
+        "employment_chg": 266.0,
+        "employment_pct_chg": 1.8,
+        "wages_pct_chg": 6.2,
+        "pay_pct_chg": 4.3,
+        "fips": "21",
+        "abbr": "KY",
+        "state": "Kentucky"
+      },
+      {
+        "establishments": 4781.0,
+        "employment": 15201.0,
+        "total_wages": 820082930.0,
+        "avg_annual_pay": 53949.0,
+        "lq_employment": 0.68,
+        "estab_chg": -7.0,
+        "estab_pct_chg": -0.1,
+        "employment_chg": 129.0,
+        "employment_pct_chg": 0.9,
+        "wages_pct_chg": 5.9,
+        "pay_pct_chg": 5.0,
+        "fips": "22",
+        "abbr": "LA",
+        "state": "Louisiana"
+      },
+      {
+        "establishments": 1871.0,
+        "employment": 5549.0,
+        "total_wages": 350220072.0,
+        "avg_annual_pay": 63115.0,
+        "lq_employment": 0.73,
+        "estab_chg": -17.0,
+        "estab_pct_chg": -0.9,
+        "employment_chg": 32.0,
+        "employment_pct_chg": 0.6,
+        "wages_pct_chg": 6.2,
+        "pay_pct_chg": 5.6,
+        "fips": "23",
+        "abbr": "ME",
+        "state": "Maine"
+      },
+      {
+        "establishments": 6950.0,
+        "employment": 33224.0,
+        "total_wages": 3103234744.0,
+        "avg_annual_pay": 93404.0,
+        "lq_employment": 1.03,
+        "estab_chg": 28.0,
+        "estab_pct_chg": 0.4,
+        "employment_chg": 268.0,
+        "employment_pct_chg": 0.8,
+        "wages_pct_chg": 5.2,
+        "pay_pct_chg": 4.4,
+        "fips": "24",
+        "abbr": "MD",
+        "state": "Maryland"
+      },
+      {
+        "establishments": 7218.0,
+        "employment": 37977.0,
+        "total_wages": 4435096719.0,
+        "avg_annual_pay": 116785.0,
+        "lq_employment": 0.9,
+        "estab_chg": 136.0,
+        "estab_pct_chg": 1.9,
+        "employment_chg": -21.0,
+        "employment_pct_chg": -0.1,
+        "wages_pct_chg": 2.9,
+        "pay_pct_chg": 2.9,
+        "fips": "25",
+        "abbr": "MA",
+        "state": "Massachusetts"
+      },
+      {
+        "establishments": 7680.0,
+        "employment": 44704.0,
+        "total_wages": 3018966619.0,
+        "avg_annual_pay": 67532.0,
+        "lq_employment": 0.87,
+        "estab_chg": 223.0,
+        "estab_pct_chg": 3.0,
+        "employment_chg": -39.0,
+        "employment_pct_chg": -0.1,
+        "wages_pct_chg": 4.9,
+        "pay_pct_chg": 5.0,
+        "fips": "26",
+        "abbr": "MI",
+        "state": "Michigan"
+      },
+      {
+        "establishments": 5926.0,
+        "employment": 28715.0,
+        "total_wages": 2047266205.0,
+        "avg_annual_pay": 71296.0,
+        "lq_employment": 0.84,
+        "estab_chg": -222.0,
+        "estab_pct_chg": -3.6,
+        "employment_chg": -129.0,
+        "employment_pct_chg": -0.4,
+        "wages_pct_chg": 5.9,
+        "pay_pct_chg": 6.4,
+        "fips": "27",
+        "abbr": "MN",
+        "state": "Minnesota"
+      },
+      {
+        "establishments": 2585.0,
+        "employment": 7694.0,
+        "total_wages": 383882908.0,
+        "avg_annual_pay": 49893.0,
+        "lq_employment": 0.56,
+        "estab_chg": -13.0,
+        "estab_pct_chg": -0.5,
+        "employment_chg": -66.0,
+        "employment_pct_chg": -0.9,
+        "wages_pct_chg": 3.3,
+        "pay_pct_chg": 4.2,
+        "fips": "28",
+        "abbr": "MS",
+        "state": "Mississippi"
+      },
+      {
+        "establishments": 6609.0,
+        "employment": 29902.0,
+        "total_wages": 1913581729.0,
+        "avg_annual_pay": 63996.0,
+        "lq_employment": 0.88,
+        "estab_chg": 191.0,
+        "estab_pct_chg": 3.0,
+        "employment_chg": 309.0,
+        "employment_pct_chg": 1.0,
+        "wages_pct_chg": 4.9,
+        "pay_pct_chg": 3.8,
+        "fips": "29",
+        "abbr": "MO",
+        "state": "Missouri"
+      },
+      {
+        "establishments": 1937.0,
+        "employment": 4542.0,
+        "total_wages": 269654453.0,
+        "avg_annual_pay": 59370.0,
+        "lq_employment": 0.76,
+        "estab_chg": -198.0,
+        "estab_pct_chg": -9.3,
+        "employment_chg": -78.0,
+        "employment_pct_chg": -1.7,
+        "wages_pct_chg": 5.4,
+        "pay_pct_chg": 7.2,
+        "fips": "30",
+        "abbr": "MT",
+        "state": "Montana"
+      },
+      {
+        "establishments": 2458.0,
+        "employment": 8730.0,
+        "total_wages": 499448138.0,
+        "avg_annual_pay": 57212.0,
+        "lq_employment": 0.73,
+        "estab_chg": 22.0,
+        "estab_pct_chg": 0.9,
+        "employment_chg": 40.0,
+        "employment_pct_chg": 0.5,
+        "wages_pct_chg": 4.4,
+        "pay_pct_chg": 4.0,
+        "fips": "31",
+        "abbr": "NE",
+        "state": "Nebraska"
+      },
+      {
+        "establishments": 4714.0,
+        "employment": 20563.0,
+        "total_wages": 1488020354.0,
+        "avg_annual_pay": 72364.0,
+        "lq_employment": 1.12,
+        "estab_chg": 203.0,
+        "estab_pct_chg": 4.5,
+        "employment_chg": 276.0,
+        "employment_pct_chg": 1.4,
+        "wages_pct_chg": 4.9,
+        "pay_pct_chg": 3.5,
+        "fips": "32",
+        "abbr": "NV",
+        "state": "Nevada"
+      },
+      {
+        "establishments": 1260.0,
+        "employment": 5216.0,
+        "total_wages": 395584855.0,
+        "avg_annual_pay": 75833.0,
+        "lq_employment": 0.65,
+        "estab_chg": -23.0,
+        "estab_pct_chg": -1.8,
+        "employment_chg": -33.0,
+        "employment_pct_chg": -0.6,
+        "wages_pct_chg": 3.1,
+        "pay_pct_chg": 3.8,
+        "fips": "33",
+        "abbr": "NH",
+        "state": "New Hampshire"
+      },
+      {
+        "establishments": 8008.0,
+        "employment": 45718.0,
+        "total_wages": 3950194565.0,
+        "avg_annual_pay": 86404.0,
+        "lq_employment": 0.91,
+        "estab_chg": -16.0,
+        "estab_pct_chg": -0.2,
+        "employment_chg": -702.0,
+        "employment_pct_chg": -1.5,
+        "wages_pct_chg": 5.4,
+        "pay_pct_chg": 7.0,
+        "fips": "34",
+        "abbr": "NJ",
+        "state": "New Jersey"
+      },
+      {
+        "establishments": 2240.0,
+        "employment": 6852.0,
+        "total_wages": 370041269.0,
+        "avg_annual_pay": 54009.0,
+        "lq_employment": 0.67,
+        "estab_chg": -38.0,
+        "estab_pct_chg": -1.7,
+        "employment_chg": -79.0,
+        "employment_pct_chg": -1.1,
+        "wages_pct_chg": 3.5,
+        "pay_pct_chg": 4.7,
+        "fips": "35",
+        "abbr": "NM",
+        "state": "New Mexico"
+      },
+      {
+        "establishments": 33723.0,
+        "employment": 173210.0,
+        "total_wages": 16637719546.0,
+        "avg_annual_pay": 96055.0,
+        "lq_employment": 1.52,
+        "estab_chg": 85.0,
+        "estab_pct_chg": 0.3,
+        "employment_chg": -955.0,
+        "employment_pct_chg": -0.5,
+        "wages_pct_chg": 3.6,
+        "pay_pct_chg": 4.2,
+        "fips": "36",
+        "abbr": "NY",
+        "state": "New York"
+      },
+      {
+        "establishments": 15554.0,
+        "employment": 55774.0,
+        "total_wages": 4124462137.0,
+        "avg_annual_pay": 73949.0,
+        "lq_employment": 0.97,
+        "estab_chg": -736.0,
+        "estab_pct_chg": -4.5,
+        "employment_chg": 86.0,
+        "employment_pct_chg": 0.2,
+        "wages_pct_chg": 5.0,
+        "pay_pct_chg": 4.8,
+        "fips": "37",
+        "abbr": "NC",
+        "state": "North Carolina"
+      },
+      {
+        "establishments": 905.0,
+        "employment": 3478.0,
+        "total_wages": 204432587.0,
+        "avg_annual_pay": 58780.0,
+        "lq_employment": 0.69,
+        "estab_chg": -7.0,
+        "estab_pct_chg": -0.8,
+        "employment_chg": 46.0,
+        "employment_pct_chg": 1.3,
+        "wages_pct_chg": 5.3,
+        "pay_pct_chg": 4.0,
+        "fips": "38",
+        "abbr": "ND",
+        "state": "North Dakota"
+      },
+      {
+        "establishments": 11593.0,
+        "employment": 49553.0,
+        "total_wages": 3367460188.0,
+        "avg_annual_pay": 67957.0,
+        "lq_employment": 0.77,
+        "estab_chg": 339.0,
+        "estab_pct_chg": 3.0,
+        "employment_chg": -549.0,
+        "employment_pct_chg": -1.1,
+        "wages_pct_chg": 4.5,
+        "pay_pct_chg": 5.7,
+        "fips": "39",
+        "abbr": "OH",
+        "state": "Ohio"
+      },
+      {
+        "establishments": 4214.0,
+        "employment": 13694.0,
+        "total_wages": 723129033.0,
+        "avg_annual_pay": 52808.0,
+        "lq_employment": 0.69,
+        "estab_chg": -12.0,
+        "estab_pct_chg": -0.3,
+        "employment_chg": -313.0,
+        "employment_pct_chg": -2.2,
+        "wages_pct_chg": 2.3,
+        "pay_pct_chg": 4.6,
+        "fips": "40",
+        "abbr": "OK",
+        "state": "Oklahoma"
+      },
+      {
+        "establishments": 6331.0,
+        "employment": 23231.0,
+        "total_wages": 1563640085.0,
+        "avg_annual_pay": 67308.0,
+        "lq_employment": 1.0,
+        "estab_chg": -344.0,
+        "estab_pct_chg": -5.2,
+        "employment_chg": -76.0,
+        "employment_pct_chg": -0.3,
+        "wages_pct_chg": 6.9,
+        "pay_pct_chg": 7.3,
+        "fips": "41",
+        "abbr": "OR",
+        "state": "Oregon"
+      },
+      {
+        "establishments": 10718.0,
+        "employment": 47956.0,
+        "total_wages": 3782368918.0,
+        "avg_annual_pay": 78871.0,
+        "lq_employment": 0.68,
+        "estab_chg": 93.0,
+        "estab_pct_chg": 0.9,
+        "employment_chg": 74.0,
+        "employment_pct_chg": 0.2,
+        "wages_pct_chg": 4.8,
+        "pay_pct_chg": 4.6,
+        "fips": "42",
+        "abbr": "PA",
+        "state": "Pennsylvania"
+      },
+      {
+        "establishments": 1198.0,
+        "employment": 5032.0,
+        "total_wages": 356714904.0,
+        "avg_annual_pay": 70883.0,
+        "lq_employment": 0.86,
+        "estab_chg": -23.0,
+        "estab_pct_chg": -1.9,
+        "employment_chg": -122.0,
+        "employment_pct_chg": -2.4,
+        "wages_pct_chg": 4.9,
+        "pay_pct_chg": 7.4,
+        "fips": "44",
+        "abbr": "RI",
+        "state": "Rhode Island"
+      },
+      {
+        "establishments": 7698.0,
+        "employment": 26275.0,
+        "total_wages": 1826276451.0,
+        "avg_annual_pay": 69507.0,
+        "lq_employment": 0.97,
+        "estab_chg": 151.0,
+        "estab_pct_chg": 2.0,
+        "employment_chg": 632.0,
+        "employment_pct_chg": 2.5,
+        "wages_pct_chg": 7.8,
+        "pay_pct_chg": 5.2,
+        "fips": "45",
+        "abbr": "SC",
+        "state": "South Carolina"
+      },
+      {
+        "establishments": 1220.0,
+        "employment": 3670.0,
+        "total_wages": 202796914.0,
+        "avg_annual_pay": 55262.0,
+        "lq_employment": 0.68,
+        "estab_chg": 17.0,
+        "estab_pct_chg": 1.4,
+        "employment_chg": 159.0,
+        "employment_pct_chg": 4.5,
+        "wages_pct_chg": 6.4,
+        "pay_pct_chg": 1.8,
+        "fips": "46",
+        "abbr": "SD",
+        "state": "South Dakota"
+      },
+      {
+        "establishments": 6542.0,
+        "employment": 31435.0,
+        "total_wages": 2438299818.0,
+        "avg_annual_pay": 77566.0,
+        "lq_employment": 0.82,
+        "estab_chg": -328.0,
+        "estab_pct_chg": -4.8,
+        "employment_chg": 270.0,
+        "employment_pct_chg": 0.9,
+        "wages_pct_chg": 8.1,
+        "pay_pct_chg": 7.1,
+        "fips": "47",
+        "abbr": "TN",
+        "state": "Tennessee"
+      },
+      {
+        "establishments": 37918.0,
+        "employment": 185169.0,
+        "total_wages": 15915854553.0,
+        "avg_annual_pay": 85953.0,
+        "lq_employment": 1.12,
+        "estab_chg": 954.0,
+        "estab_pct_chg": 2.6,
+        "employment_chg": 4402.0,
+        "employment_pct_chg": 2.4,
+        "wages_pct_chg": 7.3,
+        "pay_pct_chg": 4.8,
+        "fips": "48",
+        "abbr": "TX",
+        "state": "Texas"
+      },
+      {
+        "establishments": 6082.0,
+        "employment": 19448.0,
+        "total_wages": 1426503955.0,
+        "avg_annual_pay": 73349.0,
+        "lq_employment": 0.96,
+        "estab_chg": 180.0,
+        "estab_pct_chg": 3.0,
+        "employment_chg": 755.0,
+        "employment_pct_chg": 4.0,
+        "wages_pct_chg": 9.4,
+        "pay_pct_chg": 5.1,
+        "fips": "49",
+        "abbr": "UT",
+        "state": "Utah"
+      },
+      {
+        "establishments": 643.0,
+        "employment": 2327.0,
+        "total_wages": 147429838.0,
+        "avg_annual_pay": 63356.0,
+        "lq_employment": 0.65,
+        "estab_chg": -2.0,
+        "estab_pct_chg": -0.3,
+        "employment_chg": -31.0,
+        "employment_pct_chg": -1.3,
+        "wages_pct_chg": 3.8,
+        "pay_pct_chg": 5.1,
+        "fips": "50",
+        "abbr": "VT",
+        "state": "Vermont"
+      },
+      {
+        "establishments": 11142.0,
+        "employment": 49687.0,
+        "total_wages": 4275879877.0,
+        "avg_annual_pay": 86057.0,
+        "lq_employment": 1.03,
+        "estab_chg": -40.0,
+        "estab_pct_chg": -0.4,
+        "employment_chg": 1539.0,
+        "employment_pct_chg": 3.2,
+        "wages_pct_chg": 9.4,
+        "pay_pct_chg": 6.0,
+        "fips": "51",
+        "abbr": "VA",
+        "state": "Virginia"
+      },
+      {
+        "establishments": 7287.0,
+        "employment": 47147.0,
+        "total_wages": 3878059753.0,
+        "avg_annual_pay": 82255.0,
+        "lq_employment": 1.12,
+        "estab_chg": -81.0,
+        "estab_pct_chg": -1.1,
+        "employment_chg": 279.0,
+        "employment_pct_chg": 0.6,
+        "wages_pct_chg": 4.3,
+        "pay_pct_chg": 3.7,
+        "fips": "53",
+        "abbr": "WA",
+        "state": "Washington"
+      },
+      {
+        "establishments": 1522.0,
+        "employment": 4668.0,
+        "total_wages": 229794044.0,
+        "avg_annual_pay": 49227.0,
+        "lq_employment": 0.57,
+        "estab_chg": 23.0,
+        "estab_pct_chg": 1.5,
+        "employment_chg": -111.0,
+        "employment_pct_chg": -2.3,
+        "wages_pct_chg": 0.8,
+        "pay_pct_chg": 3.2,
+        "fips": "54",
+        "abbr": "WV",
+        "state": "West Virginia"
+      },
+      {
+        "establishments": 5590.0,
+        "employment": 22620.0,
+        "total_wages": 1397171224.0,
+        "avg_annual_pay": 61766.0,
+        "lq_employment": 0.66,
+        "estab_chg": 206.0,
+        "estab_pct_chg": 3.8,
+        "employment_chg": 264.0,
+        "employment_pct_chg": 1.2,
+        "wages_pct_chg": 3.9,
+        "pay_pct_chg": 2.7,
+        "fips": "55",
+        "abbr": "WI",
+        "state": "Wisconsin"
+      },
+      {
+        "establishments": 892.0,
+        "employment": 2458.0,
+        "total_wages": 144825998.0,
+        "avg_annual_pay": 58926.0,
+        "lq_employment": 0.75,
+        "estab_chg": -27.0,
+        "estab_pct_chg": -2.9,
+        "employment_chg": -38.0,
+        "employment_pct_chg": -1.5,
+        "wages_pct_chg": 3.5,
+        "pay_pct_chg": 5.1,
+        "fips": "56",
+        "abbr": "WY",
+        "state": "Wyoming"
       }
     ]
   }
