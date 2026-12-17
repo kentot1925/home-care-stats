@@ -106,6 +106,18 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
 .legend i.l2 { background: var(--accent2); }
 .role-table { min-width: 620px; }
 .overdue { color: var(--warn); font-weight: 600; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: .02em; border-radius: 999px; padding: 1px 8px; vertical-align: 2px; }
+.tag.data { background: var(--accent-soft); color: var(--fg); }
+.tag.view { border: 1px dashed var(--muted); color: var(--muted); }
+.opp-lead { font-size: 1.06rem; max-width: 72ch; margin: 0 0 18px; }
+.opp-lead b { font-variant-numeric: tabular-nums; }
+.fit { font-weight: 600; white-space: nowrap; }
+.fit.High { color: var(--ok); } .fit.Partial { color: var(--warn); }
+.tasks { margin: 0; padding-left: 16px; font-size: 0.88rem; }
+.calc { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; margin: 0 0 12px; }
+.calc label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 600; }
+.calc input { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 150px; }
+td.save { font-weight: 600; }
 @media print { .statusbar .btn, nav.toc, .table-tools { display: none; } }
 </style>
 </head>
@@ -128,7 +140,7 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   </div>
   <nav class="toc" aria-label="On this page">
     <a href="#numbers">By the numbers</a><a href="#spending">Spending</a><a href="#workforce">Workforce</a>
-    <a href="#states">By state</a><a href="#roles">Office roles</a><a href="#outlook">Job outlook</a><a href="#medicare">Medicare</a>
+    <a href="#states">By state</a><a href="#roles">Office roles</a><a href="#opportunities">VA opportunities</a><a href="#outlook">Job outlook</a><a href="#medicare">Medicare</a>
     <a href="#demographics">Demographics</a><a href="#updates">Updates</a><a href="#faq">Questions</a><a href="#sources">Sources</a>
   </nav>
 </header>
@@ -217,6 +229,53 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
     </table>
   </div>
   <p class="note">Wages are what home health care services firms pay these employees in the U.S., before benefits and other employer costs. A blank cell means BLS did not publish that estimate, usually because too few workers were surveyed.</p>
+</section>
+
+<section id="opportunities">
+  <h2>Where ClearDesk VAs can help</h2>
+  <p class="opp-lead" id="opp-lead"></p>
+  <p class="note" style="margin:0 0 18px"><span class="tag data">BLS data</span> figures come straight from BLS or are simple arithmetic on them. <span class="tag view">ClearDesk assessment</span> marks our own judgment of what a remote VA can take on.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Biggest pools of office work <span class="tag data">BLS data</span></h3>
+      <p class="note" style="margin:0 0 12px">Total yearly wages home health agencies pay for each role: jobs × mean annual wage.</p>
+      <div class="bars" id="opp-bars"></div>
+    </div>
+    <div class="card">
+      <h3>Why demand for back-office help is growing <span class="tag data">BLS data</span></h3>
+      <div class="bars" id="opp-demand" style="gap:16px"></div>
+      <p class="note" id="opp-demand-note"></p>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">Tasks a VA can take on <span class="tag view">ClearDesk assessment</span></h3>
+  <div class="table-wrap">
+    <table class="role-table" id="opp-table">
+      <thead><tr><th scope="col">Role</th><th scope="col">Remote fit</th><th scope="col">Work a ClearDesk VA can take on</th><th scope="col" class="n">U.S. jobs <span class="tag data">BLS</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:26px 0 10px">Savings calculator</h3>
+  <p class="note" style="margin:0 0 12px">Enter ClearDesk's hourly rate to compare it with what U.S. home health agencies pay each role. Nothing you type is saved or sent.</p>
+  <div class="calc">
+    <label>ClearDesk hourly rate (USD)<input type="number" id="calc-rate" min="0" step="0.5" inputmode="decimal" placeholder="e.g. your rate"></label>
+    <label>Full-time VAs<input type="number" id="calc-vas" min="1" step="1" value="1"></label>
+  </div>
+  <div class="table-wrap">
+    <table class="role-table" id="calc-table">
+      <thead><tr><th scope="col">Role</th><th scope="col" class="n">U.S. median hourly wage</th><th scope="col" class="n">Difference per hour</th><th scope="col" class="n">Yearly difference</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note" id="calc-note"></p>
+
+  <h3 style="margin:26px 0 10px">Where home care is biggest <span class="tag data">BLS data</span></h3>
+  <p class="note" style="margin:0 0 12px">States with the most home health and personal care aides, a sign of where agencies, and their back offices, are concentrated.</p>
+  <div class="grid" id="opp-states" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+
+  <div class="callout"><p><strong>Before selling into this market:</strong> VAs who see patient records need HIPAA training, and agencies will ask ClearDesk to sign a business associate agreement. The figures above cover home health care firms (medical care at home) only; non-medical home care agencies (personal care, companionship) employ office staff too and could be added.</p></div>
 </section>
 
 <section id="outlook">
@@ -568,6 +627,72 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
         el("td", { cls: "n", text: isNum(r.hourly_median) ? F.usd2(r.hourly_median) : "" }),
         el("td", { cls: "n", text: isNum(r.annual_median) ? F.usd(r.annual_median) : "" }),
         el("td", { cls: "n", text: isNum(r.annual_mean) ? F.usd(r.annual_mean) : "" })]));
+    });
+  })();
+
+  // ---------- VA opportunities
+  (function () {
+    var va = D.va || {}, fitMap = va.roles || {}, hours = va.full_time_hours || 2080;
+    var sec = document.getElementById("opportunities");
+    if (!roles.length) { sec.hidden = true; return; }
+    var y = (L.roles || {}).year;
+    var list = roles.map(function (r) { return Object.assign({ pay: isNum(r.employment) && isNum(r.annual_mean) ? r.employment * r.annual_mean : null, fit: (fitMap[r.soc] || {}) }, r); })
+      .sort(function (a, b) { return (b.pay || 0) - (a.pay || 0); });
+    var jobs = list.reduce(function (t, r) { return t + (r.employment || 0); }, 0);
+    var pay = list.reduce(function (t, r) { return t + (r.pay || 0); }, 0);
+    var high = list.filter(function (r) { return r.fit.fit === "High"; });
+    var highJobs = high.reduce(function (t, r) { return t + (r.employment || 0); }, 0);
+    var lead = document.getElementById("opp-lead");
+    lead.append("U.S. home health agencies employ ", el("b", { text: comma(jobs) }), " people in these seven office roles and pay them about ",
+      el("b", { text: "$" + (pay / 1e9).toFixed(2) + " billion" }), " a year in wages (May " + y + "). By ClearDesk’s assessment, ",
+      el("b", { text: high.length + " of the 7 roles" }), ", covering " + comma(highJobs) + " jobs, can be done fully remotely.");
+
+    var bars = document.getElementById("opp-bars"), max = Math.max.apply(null, list.map(function (r) { return r.pay || 0; }));
+    list.forEach(function (r) {
+      var f = el("div", { cls: "fill" }); f.style.width = ((r.pay || 0) / max * 100) + "%";
+      if (r.fit.fit !== "High") f.style.background = "var(--muted)";
+      bars.appendChild(el("div", { cls: "bar-row" }, [el("span", { text: r.role }),
+        el("span", { cls: "bar-val", text: r.pay ? (r.pay >= 1e9 ? "$" + (r.pay / 1e9).toFixed(2) + "B" : "$" + Math.round(r.pay / 1e6) + "M") : DASH }),
+        el("div", { cls: "track" }, [f]),
+        el("div", { cls: "bar-sub", text: comma(r.employment) + " jobs × " + F.usd(r.annual_mean) + " mean wage" + (r.fit.fit === "High" ? "" : " (grey: partly on-site)") })]));
+    });
+
+    var dem = document.getElementById("opp-demand");
+    function stat(value, label) { return el("div", { cls: "stat" }, [el("div", { cls: "num sm", text: value }), el("div", { cls: "src", text: label })]); }
+    dem.append(
+      stat(fmt(yoyPct, "spct"), "Growth in home health care jobs over the past year, to " + fmt(jobsNow, "int") + " (" + monthName(last && last.month) + ")"),
+      stat(fmt(eYoyPct, "spct"), "Growth in non-medical home care jobs over the past year, to " + fmt(eLast ? eLast.jobs_thousands * 1000 : null, "int") + " (" + monthName(eLast && eLast.month) + ")"),
+      stat(fmt(bp.openings_per_year, "int"), "Aide job openings expected each year, " + bp.base_year + "–" + String(bp.end_year).slice(2)));
+    document.getElementById("opp-demand-note").textContent = "Every new hire and every new patient creates scheduling, intake, payroll and billing work in the back office.";
+
+    var tb = document.querySelector("#opp-table tbody");
+    list.forEach(function (r) {
+      var tasks = el("ul", { cls: "tasks" }, (r.fit.tasks || []).map(function (t) { return el("li", { text: t }); }));
+      if (r.fit.note) tasks.appendChild(el("li", { text: r.fit.note, style: "color:var(--muted)" }));
+      tb.appendChild(el("tr", null, [el("td", { text: r.role }), el("td", null, [el("span", { cls: "fit " + (r.fit.fit || ""), text: r.fit.fit || DASH })]),
+        el("td", null, [tasks]), el("td", { cls: "n", text: isNum(r.employment) ? comma(r.employment) : "" })]));
+    });
+
+    var rateIn = document.getElementById("calc-rate"), vasIn = document.getElementById("calc-vas"), ctb = document.querySelector("#calc-table tbody"), note = document.getElementById("calc-note");
+    function calc() {
+      var rate = parseFloat(rateIn.value), n = Math.max(1, Math.round(parseFloat(vasIn.value) || 1));
+      ctb.textContent = "";
+      list.filter(function (r) { return isNum(r.hourly_median); }).sort(function (a, b) { return b.hourly_median - a.hourly_median; }).forEach(function (r) {
+        var diff = isNum(rate) ? r.hourly_median - rate : null;
+        ctb.appendChild(el("tr", null, [el("td", { text: r.role }), el("td", { cls: "n", text: F.usd2(r.hourly_median) }),
+          el("td", { cls: "n", text: diff === null ? "" : (diff >= 0 ? F.usd2(diff) : "\u2212" + F.usd2(-diff)) }),
+          el("td", { cls: "n save", text: diff === null ? "" : (diff >= 0 ? F.usd(diff * hours * n) : "No saving") })]));
+      });
+      note.textContent = isNum(rate)
+        ? "Yearly difference = (U.S. median hourly wage − ClearDesk rate) × " + comma(hours) + " full-time hours × " + n + " VA" + (n > 1 ? "s" : "") + ". U.S. wages here exclude benefits and payroll taxes, so an agency’s full cost of a local hire is higher than shown."
+        : "Enter a rate to see the difference for each role.";
+    }
+    rateIn.addEventListener("input", calc); vasIn.addEventListener("input", calc); calc();
+
+    var st = (oews.states || []).filter(function (s) { return isNum(s.employment); }).sort(function (a, b) { return b.employment - a.employment; }).slice(0, 5);
+    var g = document.getElementById("opp-states");
+    st.forEach(function (s, i) {
+      g.appendChild(statCard(comma(s.employment), (i + 1) + ". " + s.state, "aides · concentration " + F.lq(s.location_quotient) + "× the U.S. share", true));
     });
   })();
 

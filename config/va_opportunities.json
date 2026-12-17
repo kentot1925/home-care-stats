@@ -1,0 +1,13 @@
+{
+  "_note": "ClearDesk's own assessment of which office roles at home health agencies a remote VA can take on. This is judgment, not BLS data; edit freely.",
+  "full_time_hours": 2080,
+  "roles": {
+    "43-6013": {"fit": "High", "tasks": ["Schedule patient visits and caregiver shifts", "Process intake paperwork and physician orders", "Follow up on electronic visit verification (EVV) exceptions"]},
+    "43-9061": {"fit": "High", "tasks": ["Enter data into the agency's EMR", "Handle records requests and e-faxes", "Keep personnel and patient files complete"]},
+    "43-4051": {"fit": "High", "tasks": ["Answer patient and family calls", "Take new referrals", "Cover after-hours and overflow lines"]},
+    "43-3021": {"fit": "High", "tasks": ["Check insurance eligibility and authorizations", "Submit claims and post payments", "Work denials and aging reports"]},
+    "29-2072": {"fit": "High", "tasks": ["Code diagnoses (ICD-10)", "Review charts for completeness", "Prepare records for audits"], "note": "Usually needs a coding credential"},
+    "43-4171": {"fit": "Partial", "tasks": ["Answer and route phone calls", "Confirm appointments", "Manage the shared inbox"], "note": "Front-desk duties stay on site"},
+    "43-1011": {"fit": "Partial", "tasks": ["Lead a remote back-office team", "Track work queues and quality"], "note": "On-site supervision stays local"}
+  }
+}

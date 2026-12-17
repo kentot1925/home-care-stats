@@ -38,12 +38,14 @@ def build(out: Path = SITE) -> Path:
     status = load(ROOT / "data" / "status.json", {})
     yearly = load(ROOT / "config" / "yearly_data.json", {})
     changes = load(ROOT / "data" / "changes.json", [])
+    va = load(ROOT / "config" / "va_opportunities.json", {})
 
     payload = {
         "live": live,
         "status": status,
         "yearly": yearly,
         "changes": changes,
+        "va": va,
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     # Safe to embed inside <script>: escape the characters HTML could act on.
