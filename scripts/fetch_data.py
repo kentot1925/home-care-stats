@@ -742,11 +742,13 @@ WEEKLY = {"oews": 0, "roles": 0, "census": 0,
 
 
 def weekly_skip(scheduled: bool, weekday: int, live: dict) -> set:
-    """Scheduled runs check a weekly source only on its day. Other runs (a push or the
-    Run workflow button) check only weekly sources that have no data yet."""
+    """Scheduled runs check a weekly source on its day. Every run also fetches a weekly
+    source that has no data yet or whose fields have changed (SCHEMA)."""
+    current = {k for k in WEEKLY if live.get(k) and (live[k].get("schema") or 1) >= SCHEMA.get(k, 1)}
     if scheduled:
-        return {k for k, day in WEEKLY.items() if day != weekday}
-    return {k for k in WEEKLY if live.get(k) and (live[k].get("schema") or 1) >= SCHEMA.get(k, 1)}
+        # Missing or outdated sources are fetched on the next run, not just on their weekday.
+        return {k for k, day in WEEKLY.items() if day != weekday and k in current}
+    return current
 
 
 def main() -> int:
