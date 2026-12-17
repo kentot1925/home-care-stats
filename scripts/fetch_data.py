@@ -473,7 +473,11 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
     status_path.write_text(json.dumps({"run_at": now_iso(), "sources": status}, indent=2) + "\n")
     if notes:
         log = json.loads(changes_path.read_text()) if changes_path.exists() else []
-        log.insert(0, {"date": now_iso()[:10], "notes": notes})
+        today = now_iso()[:10]
+        if log and log[0].get("date") == today:
+            log[0]["notes"] = notes + log[0]["notes"]  # one entry per day
+        else:
+            log.insert(0, {"date": today, "notes": notes})
         changes_path.write_text(json.dumps(log[:24], indent=2) + "\n")
     return status
 

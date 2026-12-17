@@ -178,6 +178,11 @@ class TestNewSources(unittest.TestCase):
             st = fd.run({"ces": lambda: {"observations": [{"month": "2026-11", "jobs_thousands": 1906.8}]}},
                         live_path=live, status_path=status, changes_path=changes)
             self.assertEqual(len(json.loads(changes.read_text())), 1)  # no change, no new entry
+            st = fd.run({"ces": lambda: {"observations": [{"month": "2026-12", "jobs_thousands": 1910.0}]}},
+                        live_path=live, status_path=status, changes_path=changes)
+            log = json.loads(changes.read_text())
+            self.assertEqual(len(log), 1)  # same day: merged into one entry
+            self.assertEqual(len(log[0]["notes"]), 2)
 
 
 if __name__ == "__main__":
