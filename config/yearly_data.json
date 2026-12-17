@@ -1,5 +1,5 @@
 {
-  "_how_to_update": "These figures have no free API. Once a year, when a source publishes a new edition (see release_calendar), replace the numbers, the edition and verified_on. Copy numbers exactly from the source; do not estimate.",
+  "_how_to_update": "These figures have no free API. When a source publishes a new edition, replace the numbers, the edition and verified_on, then set next_edition and next_due to the following year's edition. A reminder issue opens on GitHub when next_due passes and closes itself once next_due is moved forward. Copy numbers exactly from the source; do not estimate.",
   "nhe": {
     "source": "CMS National Health Expenditure Accounts",
     "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
@@ -16,7 +16,9 @@
         "year": 2024,
         "pct": 10.2
       }
-    ]
+    ],
+    "next_edition": "2025 data",
+    "next_due": "2027-01-15"
   },
   "nhe_projections": {
     "source": "CMS Office of the Actuary, NHE projections (Health Affairs)",
@@ -36,7 +38,9 @@
     "end_year": 2034,
     "end_year_spending_billions": 367.8,
     "avg_growth_pct": 8.1,
-    "avg_growth_period": "2025–34"
+    "avg_growth_period": "2025–34",
+    "next_edition": "2026–35 projections",
+    "next_due": "2027-06-30"
   },
   "bls_projections": {
     "source": "BLS Employment Projections / Occupational Outlook Handbook",
@@ -50,7 +54,9 @@
     "change": 847300,
     "growth_pct": 18,
     "all_occupations_growth_pct": 3,
-    "openings_per_year": 760500
+    "openings_per_year": 760500,
+    "next_edition": "2026–36 projections",
+    "next_due": "2027-09-15"
   },
   "industries": {
     "source": "BLS Occupational Outlook Handbook",
@@ -90,7 +96,9 @@
     "aggregate_change_millions": 415,
     "payment_update_pct": 2.1,
     "outlier_effect_pct": 0.3,
-    "effective": "January 1, 2027"
+    "effective": "January 1, 2027",
+    "next_edition": "CY 2028 final rule",
+    "next_due": "2027-11-10"
   },
   "medpac": {
     "source": "MedPAC Report to the Congress, March 2026 (chapter 8) and Dec 2025/Jan 2026 meeting analyses",
@@ -106,18 +114,20 @@
     "projected_margin_year": 2026,
     "projected_margin_pct": 19,
     "recommended_change_pct": -7,
-    "recommendation_year": 2027
+    "recommendation_year": 2027,
+    "next_edition": "March 2027 report",
+    "next_due": "2027-03-20"
   },
   "release_calendar": [
     {
       "source": "BLS Current Employment Statistics",
-      "covers": "Monthly jobs in home health care services",
+      "covers": "Monthly jobs in home health care and in non-medical home care services",
       "cadence": "Monthly (Employment Situation release)",
       "automatic": true
     },
     {
       "source": "BLS Occupational Employment and Wage Statistics",
-      "covers": "Aide pay and headcount, national and by state",
+      "covers": "Aide pay and headcount (national and by state); office-role pay at home health agencies",
       "cadence": "Yearly, in spring",
       "automatic": true
     },
@@ -132,35 +142,35 @@
       "covers": "10-year job growth and openings",
       "cadence": "Yearly, late summer",
       "automatic": false,
-      "next": "2026–36 projections, late summer 2027"
+      "section": "bls_projections"
     },
     {
       "source": "CMS National Health Expenditure Accounts",
       "covers": "Home health care spending",
       "cadence": "Yearly, usually December",
       "automatic": false,
-      "next": "2025 data, around December 2026"
+      "section": "nhe"
     },
     {
       "source": "CMS NHE projections",
       "covers": "Projected home health spending",
       "cadence": "Yearly, usually June",
       "automatic": false,
-      "next": "2026–35 projections, around June 2027"
+      "section": "nhe_projections"
     },
     {
       "source": "CMS Home Health PPS rule",
       "covers": "Medicare payment update",
       "cadence": "Proposed each summer, final each fall",
       "automatic": false,
-      "next": "CY 2028 proposed rule, around July 2027"
+      "section": "medicare_rule"
     },
     {
       "source": "MedPAC Report to the Congress",
       "covers": "Medicare use, spending, margins",
       "cadence": "Yearly, March",
       "automatic": false,
-      "next": "March 2027 report"
+      "section": "medpac"
     }
   ]
 }

@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,14 +37,14 @@ def build(out: Path = SITE) -> Path:
     live = load(ROOT / "data" / "live_data.json", {})
     status = load(ROOT / "data" / "status.json", {})
     yearly = load(ROOT / "config" / "yearly_data.json", {})
+    changes = load(ROOT / "data" / "changes.json", [])
 
-    repo = os.environ.get("GITHUB_REPOSITORY", "")
     payload = {
         "live": live,
         "status": status,
         "yearly": yearly,
+        "changes": changes,
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "refresh_url": f"https://github.com/{repo}/actions/workflows/update.yml" if repo else "",
     }
     # Safe to embed inside <script>: escape the characters HTML could act on.
     blob = (json.dumps(payload, ensure_ascii=False)
@@ -63,6 +62,12 @@ def build(out: Path = SITE) -> Path:
     ces = (live.get("ces") or {}).get("observations", [])
     write_csv(out / "data" / "bls_home_health_jobs_monthly.csv", ces,
               ["month", "jobs_thousands", "preliminary"])
+    elderly = (live.get("ces_elderly") or {}).get("observations", [])
+    write_csv(out / "data" / "bls_nonmedical_home_care_jobs_monthly.csv", elderly,
+              ["month", "jobs_thousands", "preliminary"])
+    roles = (live.get("roles") or {}).get("roles", [])
+    write_csv(out / "data" / "bls_office_roles_home_health.csv", roles,
+              ["role", "soc", "employment", "hourly_median", "annual_median", "annual_mean"])
     states = (live.get("oews") or {}).get("states", [])
     write_csv(out / "data" / "bls_aide_wages_by_state.csv", states,
               ["state", "abbr", "fips", "employment", "annual_mean", "annual_median",

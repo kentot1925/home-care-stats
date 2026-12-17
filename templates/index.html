@@ -7,6 +7,7 @@
 <meta name="description" content="U.S. home care spending, workforce, wages by state, Medicare payment and demographics, from free official sources (BLS, CMS, MedPAC, Census), updated automatically.">
 <style>
 :root {
+  --accent2: #b8691f;
   --bg: #ffffff; --panel: #f5f7f7; --fg: #172322; --muted: #56676a; --line: #dbe2e2;
   --accent: #2f8f8a; --accent-soft: #9fcfcb; --grid: #e6ecec; --ok: #2e7d4f; --warn: #a15c00; --bad: #b3261e;
   --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
@@ -15,7 +16,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #111819; --panel: #182223; --fg: #e8eeee; --muted: #9aabad; --line: #2a3738;
-    --accent: #5bb8b1; --accent-soft: #2c5d5a; --grid: #223031; --ok: #6cc28f; --warn: #e0a24a; --bad: #f08a80; }
+    --accent: #5bb8b1; --accent2: #e0a24a; --accent-soft: #2c5d5a; --grid: #223031; --ok: #6cc28f; --warn: #e0a24a; --bad: #f08a80; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.55; }
@@ -95,6 +96,16 @@ details p { margin: 8px 0 0; max-width: 75ch; color: var(--muted); }
 .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 .sources p { margin: 0 0 6px; font-size: 0.92rem; color: var(--muted); }
 footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
+.changes { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 0 0 18px; max-width: 86ch; }
+.changes h3 { font-size: 0.95rem; margin: 0 0 6px; }
+.changes ul { margin: 0; padding-left: 18px; }
+.changes li { margin: 2px 0; font-variant-numeric: tabular-nums; }
+.changes details { border: 0; padding: 6px 0 0; }
+.changes details summary { font-weight: 500; font-size: 0.88rem; color: var(--muted); }
+.changes .older h4 { font-size: 0.85rem; margin: 10px 0 2px; color: var(--muted); }
+.legend i.l2 { background: var(--accent2); }
+.role-table { min-width: 620px; }
+.overdue { color: var(--warn); font-weight: 600; }
 @media print { .statusbar .btn, nav.toc, .table-tools { display: none; } }
 </style>
 </head>
@@ -106,13 +117,18 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   <h1>U.S. Home Care Industry Statistics</h1>
   <p class="lede">Spending, workforce, wages by state, Medicare payment and demographics for the U.S. home care industry, from free official sources only: the Bureau of Labor Statistics, CMS, MedPAC and the Census Bureau.</p>
   <p class="summary" id="summary"></p>
+  <div class="changes" id="changes" hidden>
+    <h3 id="changes-title">What changed</h3>
+    <ul id="changes-list"></ul>
+    <details id="changes-older" hidden><summary>Earlier changes</summary><div class="older" id="changes-older-list"></div></details>
+  </div>
   <div class="statusbar" id="statusbar">
     <span id="status-line"><span class="dot" id="status-dot"></span><span id="status-text">Loading data status…</span></span>
     <p id="status-help">Updates automatically every morning from BLS and the Census Bureau. No action needed.</p>
   </div>
   <nav class="toc" aria-label="On this page">
     <a href="#numbers">By the numbers</a><a href="#spending">Spending</a><a href="#workforce">Workforce</a>
-    <a href="#states">By state</a><a href="#outlook">Job outlook</a><a href="#medicare">Medicare</a>
+    <a href="#states">By state</a><a href="#roles">Office roles</a><a href="#outlook">Job outlook</a><a href="#medicare">Medicare</a>
     <a href="#demographics">Demographics</a><a href="#updates">Updates</a><a href="#faq">Questions</a><a href="#sources">Sources</a>
   </nav>
 </header>
@@ -139,13 +155,15 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
 
 <section id="workforce">
   <h2>Workforce</h2>
-  <p class="intro">Two BLS measures describe the workforce. The monthly jobs count covers everyone employed by home health care businesses, not only aides. The occupation figures cover home health and personal care aides wherever they work, including non-medical care agencies.</p>
+  <p class="intro">BLS counts jobs two ways. The monthly counts cover everyone employed by two kinds of businesses: home health care services (medical care at home) and services for the elderly and persons with disabilities (non-medical home care such as personal care and companionship). The occupation figures cover home health and personal care aides wherever they work.</p>
   <div class="card">
-    <h3>Jobs in home health care services, monthly</h3>
+    <h3>Jobs in home care businesses, monthly</h3>
+    <div class="legend" id="jobs-legend"><span><i></i>Home health care services</span><span id="legend-elderly" hidden><i class="l2"></i>Services for the elderly and persons with disabilities</span></div>
     <div class="chart" id="jobs-chart" style="min-height:280px"></div>
-    <p class="note">Seasonally adjusted. The newest months are preliminary and BLS revises them. The series shows a sharp one-month drop in April 2025; check the BLS notes before comparing across that month.</p>
+    <p class="note">Seasonally adjusted. The newest months are preliminary and BLS revises them. The home health series shows a sharp one-month drop in April 2025; check the BLS notes before comparing across that month.</p>
   </div>
   <div class="grid" style="margin-top:14px" id="jobs-cards"></div>
+  <div class="callout" id="aide-counts"><p id="aide-counts-text"></p></div>
   <div class="grid2" style="margin-top:14px">
     <div class="card">
       <h3>Where aides work, and what they earn there</h3>
@@ -188,6 +206,19 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   <p class="note">“Concentration vs U.S.” is the BLS location quotient: aides’ share of all jobs in the state divided by their share nationally. Above 1.0 means aides make up a larger share of jobs than average. A blank cell means BLS did not publish that estimate.</p>
 </section>
 
+<section id="roles">
+  <h2>Office roles at home health agencies</h2>
+  <p class="intro" id="roles-intro">U.S. employment and pay for office and administrative roles inside home health care services firms, from BLS Occupational Employment and Wage Statistics.</p>
+  <div class="table-tools"><a class="btn" href="data/bls_office_roles_home_health.csv" download>Download CSV</a></div>
+  <div class="table-wrap">
+    <table class="role-table" id="role-table">
+      <thead><tr><th scope="col">Role</th><th scope="col" class="n">Employed at home health agencies</th><th scope="col" class="n">Median hourly wage</th><th scope="col" class="n">Median annual wage</th><th scope="col" class="n">Mean annual wage</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">Wages are what home health care services firms pay these employees in the U.S., before benefits and other employer costs. A blank cell means BLS did not publish that estimate, usually because too few workers were surveyed.</p>
+</section>
+
 <section id="outlook">
   <h2 id="outlook-title">Job outlook</h2>
   <p class="intro">BLS projects employment ten years ahead and updates the projections every year.</p>
@@ -225,6 +256,7 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   <details><summary>How do I get the latest numbers?</summary><p>You don’t need to do anything: the page checks BLS and the Census Bureau every day and rebuilds itself when they publish something new.</p></details>
   <details><summary>Why are there two different counts of home care workers?</summary><p>The monthly count covers every job at home health care businesses, including nurses, therapists and office staff, but leaves out aides who work for non-medical care agencies or for families. The aide count covers that one occupation in every industry. They measure different things, so neither is wrong.</p></details>
   <details><summary>What does this page leave out, and why?</summary><p>Anything without a free, official source: private market-size estimates, caregiver turnover rates and agency revenue benchmarks, which come from paid industry surveys.</p></details>
+  <details><summary>How do the yearly figures stay current?</summary><p>CMS, MedPAC and the BLS projections publish once a year as reports with no automatic feed. When one is due, GitHub opens a reminder on the repository and emails the owner. The reminder closes itself once the new figures are entered.</p></details>
   <details><summary>What happens if a source is down?</summary><p>The page keeps the last good data for that source and says so in the status at the top and in the table above. It never replaces real figures with estimates.</p></details>
 </section>
 
@@ -232,7 +264,7 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   <h2>Sources and methods</h2>
   <p class="intro">Every figure is copied exactly from the agency that publishes it. Nothing is estimated or filled in. The few derived numbers, such as year-over-year job change and the 65+ head count, are simple arithmetic on the published figures.</p>
   <div class="sources" id="source-cards"></div>
-  <p class="note">Download the data behind this page: <a href="data/bls_home_health_jobs_monthly.csv" download>monthly jobs (CSV)</a>, <a href="data/bls_aide_wages_by_state.csv" download>state wages (CSV)</a>, <a href="data/live_data.json">automatic data (JSON)</a>, <a href="data/yearly_data.json">yearly data (JSON)</a>.</p>
+  <p class="note">Download the data behind this page: <a href="data/bls_home_health_jobs_monthly.csv" download>monthly jobs (CSV)</a>, <a href="data/bls_nonmedical_home_care_jobs_monthly.csv" download>non-medical home care jobs (CSV)</a>, <a href="data/bls_aide_wages_by_state.csv" download>state wages (CSV)</a>, <a href="data/bls_office_roles_home_health.csv" download>office roles (CSV)</a>, <a href="data/live_data.json">automatic data (JSON)</a>, <a href="data/yearly_data.json">yearly data (JSON)</a>.</p>
 </section>
 
 <footer id="footer"></footer>
@@ -245,6 +277,7 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   var D = JSON.parse(document.getElementById("app-data").textContent);
   var L = D.live || {}, Y = D.yearly || {}, S = (D.status || {}).sources || {};
   var ces = (L.ces || {}).observations || [];
+  var eld = (L.ces_elderly || {}).observations || [], roles = (L.roles || {}).roles || [];
   var oews = L.oews || {}, nat = oews.national || {}, census = L.census || {};
   var DASH = "—";
 
@@ -302,6 +335,9 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   var sincePct = last && feb2020 ? Math.round((last.jobs_thousands / feb2020.jobs_thousands - 1) * 1000) / 10 : null;
   var pop65 = isNum(census.population_65_plus) ? census.population_65_plus
             : (isNum(census.total_population) && isNum(census.share_65_plus_pct) ? census.total_population * census.share_65_plus_pct / 100 : null);
+  var eLast = eld[eld.length - 1] || null, eYearAgo = null;
+  if (eLast) eld.forEach(function (r) { if (r.month === (Number(eLast.month.slice(0, 4)) - 1) + eLast.month.slice(4)) eYearAgo = r; });
+  var eYoyPct = eLast && eYearAgo ? Math.round((eLast.jobs_thousands / eYearAgo.jobs_thousands - 1) * 1000) / 10 : null;
   var nhe = Y.nhe || {}, proj = Y.nhe_projections || {}, bp = Y.bls_projections || {}, rule = Y.medicare_rule || {}, mp = Y.medpac || {};
   var oewsYear = oews.year ? "May " + oews.year : "";
 
@@ -312,6 +348,25 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
       " in " + (nhe.spending_year || DASH) + ". Home health care services employed ",
       el("b", { text: fmt(jobsNow, "int") }), " people in " + monthName(last && last.month) + ", a change of ",
       el("b", { text: fmt(yoyPct, "spct") }), " from a year earlier.");
+  })();
+
+  // ---------- what changed
+  (function () {
+    var log = D.changes || [];
+    if (!log.length) return;
+    function dayName(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); }
+    document.getElementById("changes").hidden = false;
+    document.getElementById("changes-title").textContent = "What changed on " + dayName(log[0].date);
+    var ul = document.getElementById("changes-list");
+    log[0].notes.forEach(function (n) { ul.appendChild(el("li", { text: n })); });
+    if (log.length > 1) {
+      var older = document.getElementById("changes-older-list");
+      log.slice(1).forEach(function (e) {
+        older.appendChild(el("h4", { text: dayName(e.date) }));
+        older.appendChild(el("ul", null, e.notes.map(function (n) { return el("li", { text: n }); })));
+      });
+      document.getElementById("changes-older").hidden = false;
+    }
   })();
 
   // ---------- status bar
@@ -381,14 +436,20 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   function drawJobs() {
     var box = document.getElementById("jobs-chart"); box.textContent = "";
     if (ces.length < 2) { box.textContent = "No monthly jobs data yet."; return; }
+    var byMonth = {}; eld.forEach(function (r) { byMonth[r.month] = r; });
+    var hasE = eld.length > 1;
+    document.getElementById("legend-elderly").hidden = !hasE;
+    var series = [{ get: function (i) { return ces[i]; }, color: "var(--accent)" }];
+    if (hasE) series.push({ get: function (i) { return byMonth[ces[i].month] || null; }, color: "var(--accent2)" });
     var W = Math.max(280, box.clientWidth || 700), H = Math.round(Math.max(240, Math.min(330, W * .42))), top = 10, bottom = 26;
     var vals = ces.map(function (r) { return r.jobs_thousands; });
+    if (hasE) ces.forEach(function (r) { if (byMonth[r.month]) vals.push(byMonth[r.month].jobs_thousands); });
     var lo = Math.floor((Math.min.apply(null, vals) - 40) / 100) * 100, hi = Math.ceil((Math.max.apply(null, vals) + 20) / 100) * 100;
     var ticks = niceTicks(lo, hi, W < 420 ? 4 : 6);
     var left = 14 + 8 * (comma(hi) + "K").length, right = 14;
     function x(i) { return left + (W - left - right) * i / (ces.length - 1); }
     function y(v) { return H - bottom - (H - bottom - top) * (v - lo) / (hi - lo); }
-    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": "Line chart of monthly jobs in home health care services since " + monthName(ces[0].month) });
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": "Line chart of monthly jobs in home care businesses since " + monthName(ces[0].month) });
     ticks.forEach(function (t) {
       svg.appendChild(svgEl("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), stroke: "var(--grid)" }));
       var tl = svgEl("text", { x: left - 8, y: y(t) + 4, "text-anchor": "end" }); tl.textContent = comma(t) + "K"; svg.appendChild(tl);
@@ -399,22 +460,31 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
         var xl = svgEl("text", { x: x(i), y: H - 6, "text-anchor": "middle" }); xl.textContent = r.month.slice(0, 4); svg.appendChild(xl);
       }
     });
-    var d = ces.map(function (r, i) { return (i ? "L" : "M") + x(i).toFixed(1) + "," + y(r.jobs_thousands).toFixed(1); }).join("");
-    svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: "var(--accent)", "stroke-width": 2.25 }));
-    svg.appendChild(svgEl("circle", { cx: x(ces.length - 1), cy: y(last.jobs_thousands), r: 4, fill: "var(--accent)" }));
-    var hover = svgEl("circle", { r: 4.5, fill: "var(--accent)", stroke: "var(--bg)", "stroke-width": 2, opacity: 0 });
-    svg.appendChild(hover);
-    var tip = el("div", { cls: "tip" }); tip.hidden = true; var tv = el("strong"), td = el("span"); tip.append(tv, td);
+    var dots = series.map(function (s) {
+      var d = "", pen = false, lastI = -1;
+      ces.forEach(function (_, i) { var r = s.get(i); if (!r) { pen = false; return; } d += (pen ? "L" : "M") + x(i).toFixed(1) + "," + y(r.jobs_thousands).toFixed(1); pen = true; lastI = i; });
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2.25 }));
+      if (lastI >= 0) svg.appendChild(svgEl("circle", { cx: x(lastI), cy: y(s.get(lastI).jobs_thousands), r: 4, fill: s.color }));
+      var h = svgEl("circle", { r: 4.5, fill: s.color, stroke: "var(--bg)", "stroke-width": 2, opacity: 0 }); svg.appendChild(h); return h;
+    });
+    var tip = el("div", { cls: "tip" }); tip.hidden = true;
     var hit = svgEl("rect", { x: left, y: 0, width: W - left - right, height: H - bottom, fill: "transparent" });
     hit.addEventListener("pointermove", function (ev) {
       var rect = svg.getBoundingClientRect(), scale = rect.width / W, mx = (ev.clientX - rect.left) / scale;
       var i = Math.max(0, Math.min(ces.length - 1, Math.round((mx - left) / (W - left - right) * (ces.length - 1))));
-      var r = ces[i]; hover.setAttribute("cx", x(i)); hover.setAttribute("cy", y(r.jobs_thousands)); hover.setAttribute("opacity", 1);
-      tv.textContent = comma(r.jobs_thousands * 1000) + " jobs"; td.textContent = monthName(r.month) + (r.preliminary ? " (preliminary)" : "");
-      tip.hidden = false; var tw = tip.offsetWidth, px = x(i) * scale;
-      tip.style.left = Math.min(Math.max(0, px - tw / 2), box.clientWidth - tw) + "px"; tip.style.top = Math.max(0, y(r.jobs_thousands) * scale - 52) + "px";
+      var lines = [el("span", { text: monthName(ces[i].month) + (ces[i].preliminary ? " (preliminary)" : "") })], topY = H;
+      series.forEach(function (s, k) {
+        var r = s.get(i);
+        if (!r) { dots[k].setAttribute("opacity", 0); return; }
+        dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(r.jobs_thousands)); dots[k].setAttribute("opacity", 1);
+        topY = Math.min(topY, y(r.jobs_thousands));
+        lines.push(el("strong", { text: comma(r.jobs_thousands * 1000) + (k ? " non-medical home care" : " home health care") }));
+      });
+      tip.replaceChildren.apply(tip, lines); tip.hidden = false;
+      var tw = tip.offsetWidth, px = x(i) * scale;
+      tip.style.left = Math.min(Math.max(0, px - tw / 2), box.clientWidth - tw) + "px"; tip.style.top = Math.max(0, topY * scale - 14 - tip.offsetHeight) + "px";
     });
-    hit.addEventListener("pointerleave", function () { tip.hidden = true; hover.setAttribute("opacity", 0); });
+    hit.addEventListener("pointerleave", function () { tip.hidden = true; dots.forEach(function (d) { d.setAttribute("opacity", 0); }); });
     svg.appendChild(hit); box.append(svg, tip);
   }
 
@@ -423,8 +493,20 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
     var g = document.getElementById("jobs-cards");
     var a = statCard(fmt(yoyChange, "sint"), "Jobs added in the past 12 months", null, true); a.append(el("div", { cls: "src", text: fmt(yoyPct, "spct") + " year over year" }));
     var b = statCard(fmt(sincePct, "spct"), "Change since February 2020", "The last month before the pandemic", true);
-    var c = statCard(fmt(isNum(nat.employment) ? nat.employment : bp.jobs_base, "int"), "Aide jobs, " + (isNum(nat.employment) ? oewsYear : bp.base_year || ""), isNum(nat.employment) ? "Wage and salary workers" : "Includes self-employed aides", true);
-    g.append(a, b, c);
+    var c = statCard(fmt(isNum(nat.employment) ? nat.employment : bp.jobs_base, "int"), "Aide jobs, " + (isNum(nat.employment) ? oewsYear : bp.base_year || ""), isNum(nat.employment) ? "Employees only" : "Includes self-employed aides", true);
+    g.append(a, b);
+    if (eLast) {
+      var e = statCard(fmt(eLast.jobs_thousands * 1000, "int"), "Jobs in non-medical home care services, " + monthName(eLast.month, true), null, true);
+      e.append(el("div", { cls: "src", text: fmt(eYoyPct, "spct") + " year over year" + (eLast.preliminary ? " (preliminary)" : "") }));
+      g.append(e);
+    }
+    g.append(c);
+    var note = document.getElementById("aide-counts-text");
+    if (isNum(nat.employment) && isNum(bp.jobs_base)) {
+      note.append(el("strong", { text: "Why two aide counts? " }),
+        fmt(nat.employment, "int") + " is from BLS’s " + oewsYear + " wage survey, which counts employees only. " +
+        fmt(bp.jobs_base, "int") + " is the " + bp.base_year + " starting point of BLS’s job projections, which also counts self-employed aides, such as those hired directly by families. Both are correct; they measure different things.");
+    } else { document.getElementById("aide-counts").hidden = true; }
 
     var ind = (Y.industries || {}).rows || [], bars = document.getElementById("industry-bars");
     var max = Math.max.apply(null, ind.map(function (r) { return r.share_pct; }).concat([1]));
@@ -472,6 +554,21 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
     });
     q.addEventListener("input", render);
     render();
+  })();
+
+  // ---------- office roles
+  (function () {
+    var tb = document.querySelector("#role-table tbody");
+    var y = (L.roles || {}).year;
+    if (y) document.getElementById("roles-intro").textContent = "U.S. employment and pay for office and administrative roles inside home health care services firms, May " + y + ", from BLS Occupational Employment and Wage Statistics. Sorted by number employed.";
+    if (!roles.length) { tb.appendChild(el("tr", null, [el("td", { colspan: 5, text: "Office-role data appears after the next automatic update." })])); return; }
+    roles.slice().sort(function (a, b) { return (b.employment || 0) - (a.employment || 0); }).forEach(function (r) {
+      tb.appendChild(el("tr", null, [el("td", { text: r.role + " (" + r.soc + ")" }),
+        el("td", { cls: "n", text: isNum(r.employment) ? comma(r.employment) : "" }),
+        el("td", { cls: "n", text: isNum(r.hourly_median) ? F.usd2(r.hourly_median) : "" }),
+        el("td", { cls: "n", text: isNum(r.annual_median) ? F.usd(r.annual_median) : "" }),
+        el("td", { cls: "n", text: isNum(r.annual_mean) ? F.usd(r.annual_mean) : "" })]));
+    });
   })();
 
   // ---------- outlook
@@ -524,24 +621,32 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   // ---------- update table
   (function () {
     var tb = document.querySelector("#cal-table tbody");
-    var autoMap = { "BLS Current Employment Statistics": ["ces", last ? "Through " + monthName(last.month) : ""],
-      "BLS Occupational Employment and Wage Statistics": ["oews", oews.year ? "May " + oews.year : ""],
-      "Census Bureau population estimates": ["census", census.vintage ? "Vintage " + census.vintage : ""] };
-    var editions = { "BLS Employment Projections": bp.edition, "CMS National Health Expenditure Accounts": nhe.edition, "CMS NHE projections": proj.edition,
-      "CMS Home Health PPS rule": rule.edition, "MedPAC Report to the Congress": mp.edition };
+    var autoMap = {
+      "BLS Current Employment Statistics": [["ces", "ces_elderly"], last ? "Through " + monthName(last.month) : ""],
+      "BLS Occupational Employment and Wage Statistics": [["oews", "roles"], oews.year ? "May " + oews.year : ""],
+      "Census Bureau population estimates": [["census"], census.vintage ? "Vintage " + census.vintage : ""] };
+    var today = new Date().toISOString().slice(0, 10);
+    function longDate(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
     (Y.release_calendar || []).forEach(function (r) {
       var edition, statusCell;
       if (r.automatic) {
-        var a = autoMap[r.source] || [], st = S[a[0]];
+        var a = autoMap[r.source] || [[], ""], sts = a[0].map(function (k) { return S[k]; }).filter(Boolean);
+        var bad = sts.filter(function (st) { return !st.ok; })[0], st = sts[0];
         edition = a[1] || DASH;
-        statusCell = st ? (st.ok ? "Checked " + dateTime(st.checked_at) + ": " + st.message.toLowerCase() : st.message) : "Waiting for the first automatic check";
+        if (bad) statusCell = bad.message;
+        else if (!st) statusCell = "Waiting for the first automatic check";
+        else if (st.skipped) statusCell = st.message;
+        else statusCell = "Checked " + dateTime(st.checked_at) + ": " + (sts.some(function (x) { return x.changed; }) ? "updated with new data" : "no new data");
+        statusCell = el("span", { text: statusCell });
       } else {
-        edition = editions[r.source] || DASH;
-        statusCell = r.next ? "Next expected: " + r.next : "";
+        var sec = Y[r.section] || {};
+        edition = sec.edition || DASH;
+        if (sec.next_due && sec.next_due <= today) statusCell = el("span", { cls: "overdue", text: "Due now: " + (sec.next_edition || "new edition") + " (expected by " + longDate(sec.next_due) + "). A reminder is open on GitHub." });
+        else statusCell = el("span", { text: sec.next_due ? "Next: " + (sec.next_edition || "new edition") + ", expected by " + longDate(sec.next_due) : "" });
       }
       tb.appendChild(el("tr", null, [el("td", { text: r.source }), el("td", { text: r.covers }),
         el("td", null, [el("span", { cls: "pill" + (r.automatic ? " auto" : ""), text: r.automatic ? "Automatic" : "Yearly, by hand" }), " " + r.cadence]),
-        el("td", { text: edition }), el("td", { text: statusCell })]));
+        el("td", { text: edition }), el("td", null, [statusCell])]));
     });
   })();
 
@@ -550,7 +655,9 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
     var g = document.getElementById("source-cards");
     function card(title, desc, url, linkText) { g.appendChild(el("div", { cls: "card" }, [el("h3", { text: title }), el("p", { text: desc }), link(url, linkText)])); }
     card("BLS Current Employment Statistics", "Monthly jobs in home health care services (NAICS 6216), series " + ((L.ces || {}).series_id || "CES6562160001") + ", from the BLS Public Data API.", (L.ces || {}).source_url, "View the series");
+    card("BLS Current Employment Statistics", "Monthly jobs in services for the elderly and persons with disabilities (NAICS 62412), series " + ((L.ces_elderly || {}).series_id || "CES6562412001") + ", from the BLS Public Data API.", (L.ces_elderly || {}).source_url || "https://data.bls.gov/timeseries/CES6562412001", "View the series");
     card("BLS Occupational Employment and Wage Statistics", "Employment and wages for home health and personal care aides (SOC 31-1120), national and by state, from the BLS Public Data API.", oews.source_url, "View the BLS profile");
+    card("BLS OEWS, home health care services industry", "Employment and wages for office roles at home health care services firms (NAICS 6216), from the BLS Public Data API.", (L.roles || {}).source_url || "https://www.bls.gov/oes/current/naics4_621600.htm", "View the industry profile");
     card("Census Bureau population estimates", census.method || "", census.source_url, "View the Census file");
     card(bp.source || "BLS Employment Projections", "Ten-year job projections and openings. " + (bp.edition || ""), bp.url, "View the BLS profile");
     card(nhe.source || "CMS National Health Expenditure Accounts", "Home health care spending. " + (nhe.edition || ""), nhe.url, "View CMS data");

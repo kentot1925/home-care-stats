@@ -7,6 +7,9 @@ Sources fetched automatically:
   * BLS Occupational Employment and Wage Statistics, SOC 31-1120
     (home health and personal care aides: employment and wages,
     national and every state plus DC)
+  * BLS Current Employment Statistics, series CES6562412001
+    (jobs in services for the elderly and persons with disabilities)
+  * BLS OEWS for office roles at home health care services firms (NAICS 621600)
   * Census Bureau population estimates (national population and 65+)
 
 Rules this script follows:
@@ -39,13 +42,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIVE_PATH = ROOT / "data" / "live_data.json"
 STATUS_PATH = ROOT / "data" / "status.json"
+CHANGES_PATH = ROOT / "data" / "changes.json"
 
 USER_AGENT = "ClearDesk-HomeCareStats/1.0 (+https://github.com)"
 BLS_V1 = "https://api.bls.gov/publicAPI/v1/timeseries/data/"
 BLS_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
-CES_SERIES = "CES6562160001"
+CES_SERIES = "CES6562160001"            # Home health care services (NAICS 6216)
+CES_ELDERLY_SERIES = "CES6562412001"    # Services for the elderly and persons with disabilities (NAICS 62412)
+CES_TITLES = {
+    CES_SERIES: "All employees, home health care services (thousands, seasonally adjusted)",
+    CES_ELDERLY_SERIES: "All employees, services for the elderly and persons with disabilities (thousands, seasonally adjusted)",
+}
 CES_START_YEAR = 2020
+
+# Office roles at home health care services firms (OEWS industry 621600).
+ROLE_INDUSTRY = "621600"
+ROLES = [
+    ("436013", "Medical secretaries and administrative assistants"),
+    ("433021", "Billing and posting clerks"),
+    ("434051", "Customer service representatives"),
+    ("434171", "Receptionists and information clerks"),
+    ("292072", "Medical records specialists"),
+    ("439061", "Office clerks, general"),
+    ("431011", "First-line supervisors of office and administrative support workers"),
+]
+ROLE_TYPES = ["employment", "hourly_median", "annual_median", "annual_mean"]
 OEWS_OCC = "311120"  # Home health and personal care aides
 
 # OEWS data type codes (BLS series ID positions 24-25)
@@ -161,9 +183,10 @@ def _num(value) -> float | None:
         return None
 
 
-def fetch_ces(api_key: str | None, post=http_post_json, today: datetime | None = None) -> dict:
+def fetch_ces(api_key: str | None, post=http_post_json, today: datetime | None = None,
+              series_id: str = CES_SERIES) -> dict:
     today = today or datetime.now(timezone.utc)
-    raw = bls_query([CES_SERIES], CES_START_YEAR, today.year, api_key, post=post)[CES_SERIES]
+    raw = bls_query([series_id], CES_START_YEAR, today.year, api_key, post=post).get(series_id, [])
     obs = {}
     for p in raw:
         period = p.get("period", "")
@@ -179,14 +202,14 @@ def fetch_ces(api_key: str | None, post=http_post_json, today: datetime | None =
 
     # Sanity checks: enough history, plausible values.
     if len(rows) < 24:
-        raise SourceError(f"BLS returned only {len(rows)} months for {CES_SERIES}")
-    bad = [r for r in rows if not (500 <= r["jobs_thousands"] <= 6000)]
+        raise SourceError(f"BLS returned only {len(rows)} months for {series_id}")
+    bad = [r for r in rows if not (500 <= r["jobs_thousands"] <= 8000)]
     if bad:
-        raise SourceError(f"implausible values in {CES_SERIES}: {bad[:3]}")
+        raise SourceError(f"implausible values in {series_id}: {bad[:3]}")
     return {
-        "series_id": CES_SERIES,
-        "title": "All employees, home health care services (thousands, seasonally adjusted)",
-        "source_url": f"https://data.bls.gov/timeseries/{CES_SERIES}",
+        "series_id": series_id,
+        "title": CES_TITLES.get(series_id, series_id),
+        "source_url": f"https://data.bls.gov/timeseries/{series_id}",
         "retrieved_at": now_iso(),
         "method": "BLS Public Data API",
         "observations": rows,
@@ -252,6 +275,38 @@ def fetch_oews(api_key: str | None, post=http_post_json, today: datetime | None 
         "method": "BLS Public Data API",
         "national": national,
         "states": states,
+    }
+
+
+def fetch_roles(api_key: str | None, post=http_post_json, today: datetime | None = None) -> dict:
+    """Employment and pay for office roles at home health care services firms (OEWS, NAICS 621600)."""
+    today = today or datetime.now(timezone.utc)
+    ids = {(soc, k): f"OEUN0000000{ROLE_INDUSTRY}{soc}{OEWS_TYPES[k]}" for soc, _ in ROLES for k in ROLE_TYPES}
+    for sid in ids.values():
+        assert len(sid) == 25, sid
+    raw = bls_query(list(ids.values()), today.year - 3, today.year, api_key, post=post)
+    years, rows = set(), []
+    for soc, name in ROLES:
+        row = {"soc": f"{soc[:2]}-{soc[2:]}", "role": name}
+        for k in ROLE_TYPES:
+            pts = [p for p in raw.get(ids[(soc, k)], []) if str(p.get("period", "")).startswith("A")]
+            p = max(pts, key=lambda x: int(x["year"])) if pts else None
+            row[k] = _num(p["value"]) if p else None
+            if p:
+                years.add(int(p["year"]))
+        rows.append(row)
+    if not years:
+        raise SourceError("BLS returned no OEWS estimates for office roles in home health care services")
+    medians = [r["hourly_median"] for r in rows if r["hourly_median"] is not None]
+    if len(medians) < 3 or not all(8 <= m <= 100 for m in medians):
+        raise SourceError(f"implausible or missing office-role wages: {medians}")
+    return {
+        "year": max(years),
+        "industry": "Home health care services (NAICS 6216)",
+        "source_url": "https://www.bls.gov/oes/current/naics4_621600.htm",
+        "retrieved_at": now_iso(),
+        "method": "BLS Public Data API, OEWS industry-specific estimates",
+        "roles": rows,
     }
 
 
@@ -321,11 +376,11 @@ def _is_newer(new: dict, old: dict | None, key: str) -> bool:
     """Never replace data with an older edition."""
     if not old:
         return True
-    if key == "ces":
+    if key.startswith("ces"):
         old_last = (old.get("observations") or [{}])[-1].get("month", "")
         new_last = (new.get("observations") or [{}])[-1].get("month", "")
         return new_last >= old_last
-    if key == "oews":
+    if key in ("oews", "roles"):
         return int(new.get("year") or 0) >= int(old.get("year") or 0)
     if key == "census":
         return int(new.get("vintage") or 0) >= int(old.get("vintage") or 0)
@@ -338,17 +393,73 @@ def _comparable(d: dict | None) -> str:
     return json.dumps(d, sort_keys=True)
 
 
-def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_PATH) -> dict:
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+LABELS = {"ces": "Home health care jobs", "ces_elderly": "Non-medical home care jobs",
+          "oews": "Aide pay and headcount", "roles": "Office-role pay", "census": "Population"}
+
+
+def _month(ym: str) -> str:
+    y, m = ym.split("-")
+    return f"{MONTHS[int(m) - 1]} {y}"
+
+
+def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
+    """Plain-English notes on what changed, using only the published numbers."""
+    label = LABELS.get(key, key)
+    if not old:
+        if key.startswith("ces") and new.get("observations"):
+            r = new["observations"][-1]
+            return [f"{label}: series added; {_month(r['month'])} stands at {round(r['jobs_thousands'] * 1000):,}"]
+        if key in ("oews", "roles") and new.get("year"):
+            return [f"{label}: May {new['year']} estimates added"]
+        return [f"{label}: data added"]
+    notes = []
+    if key.startswith("ces"):
+        o = {r["month"]: r["jobs_thousands"] for r in old.get("observations", [])}
+        n = {r["month"]: r["jobs_thousands"] for r in new.get("observations", [])}
+        for m in sorted(set(n) - set(o)):
+            prev = n.get(sorted(k for k in n if k < m)[-1]) if any(k < m for k in n) else None
+            delta = ""
+            if prev is not None:
+                sign = "+" if n[m] >= prev else "\u2212"
+                delta = f" ({sign}{abs(round((n[m] - prev) * 1000)):,} from the month before)"
+            notes.append(f"{label}: {_month(m)} added, {round(n[m] * 1000):,}{delta}")
+        for m in sorted(set(n) & set(o), reverse=True):
+            if n[m] != o[m]:
+                notes.append(f"{label}: {_month(m)} revised from {round(o[m] * 1000):,} to {round(n[m] * 1000):,}")
+    elif key in ("oews", "roles"):
+        if new.get("year") != old.get("year"):
+            notes.append(f"{label}: May {new.get('year')} estimates replace May {old.get('year')}")
+        else:
+            notes.append(f"{label}: BLS updated its May {new.get('year')} estimates")
+    elif key == "census":
+        if new.get("vintage") != old.get("vintage"):
+            notes.append(f"{label}: Vintage {new.get('vintage')} estimates replace Vintage {old.get('vintage')}")
+        else:
+            notes.append(f"{label}: Census updated its Vintage {new.get('vintage')} estimates")
+    return notes or [f"{label}: updated"]
+
+
+def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_PATH,
+        changes_path: Path = CHANGES_PATH, skip: set | None = None) -> dict:
     live = json.loads(live_path.read_text()) if live_path.exists() else {}
-    status = {}
+    status, notes = {}, []
+    skip = skip or set()
     for key, fn in fetchers.items():
         checked = now_iso()
+        if key in skip:
+            status[key] = {"ok": True, "checked_at": None, "changed": False, "skipped": True,
+                           "message": "Published yearly; checked every Monday"}
+            print(f"[{key}] skipped (weekly source)")
+            continue
         try:
             new = fn()
             if not _is_newer(new, live.get(key), key):
                 raise SourceError("source returned an older edition than the one on the page")
             changed = _comparable(new) != _comparable(live.get(key))
             if changed:
+                notes += describe_changes(key, live.get(key), new)
                 live[key] = new
             status[key] = {"ok": True, "checked_at": checked, "changed": changed,
                            "message": "Updated with new data" if changed else "No new data"}
@@ -360,16 +471,27 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
     live.pop("status", None)
     live_path.write_text(json.dumps(live, indent=2) + "\n")
     status_path.write_text(json.dumps({"run_at": now_iso(), "sources": status}, indent=2) + "\n")
+    if notes:
+        log = json.loads(changes_path.read_text()) if changes_path.exists() else []
+        log.insert(0, {"date": now_iso()[:10], "notes": notes})
+        changes_path.write_text(json.dumps(log[:24], indent=2) + "\n")
     return status
+
+
+WEEKLY = {"oews", "roles", "census"}  # published once a year: checked on Mondays and on manual runs
 
 
 def main() -> int:
     key = os.environ.get("BLS_API_KEY") or None
+    scheduled = os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    skip = WEEKLY if scheduled and datetime.now(timezone.utc).weekday() != 0 else set()
     status = run({
         "ces": lambda: fetch_ces(key),
+        "ces_elderly": lambda: fetch_ces(key, series_id=CES_ELDERLY_SERIES),
         "oews": lambda: fetch_oews(key),
+        "roles": lambda: fetch_roles(key),
         "census": fetch_census,
-    })
+    }, skip=skip)
     # Fail the job only if every source failed, so the site still deploys otherwise.
     return 0 if any(s["ok"] for s in status.values()) else 1
 

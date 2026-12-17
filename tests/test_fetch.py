@@ -18,6 +18,7 @@ def bls_ok(series):
 
 
 def fake_ces_post(url, payload):
+    sid = payload["seriesid"][0]
     data = []
     for year in range(int(payload["startyear"]), int(payload["endyear"]) + 1):
         for m in range(1, 13):
@@ -27,7 +28,7 @@ def fake_ces_post(url, payload):
             if (year, m) >= (2026, 10):
                 pt["footnotes"] = [{"code": "P", "text": "preliminary"}]
             data.append(pt)
-    return bls_ok([{"seriesID": "CES6562160001", "data": data}])
+    return bls_ok([{"seriesID": sid, "data": data}])
 
 
 def fake_oews_post(url, payload):
@@ -127,6 +128,56 @@ class TestFetch(unittest.TestCase):
             st = fd.run({"oews": lambda: {"year": 2024, "national": {}}}, live_path=live, status_path=status)
             self.assertFalse(st["oews"]["ok"])
             self.assertEqual(json.loads(live.read_text())["oews"]["year"], 2025)
+
+
+def fake_roles_post(url, payload):
+    series = []
+    for sid in payload["seriesid"]:
+        dt = sid[-2:]
+        value = {"01": "12000", "08": "19.50", "13": "40560", "04": "41200"}[dt]
+        if sid[17:23] == "431011" and dt == "08":
+            value = "*"  # suppressed
+        series.append({"seriesID": sid, "data": [{"year": "2025", "period": "A01", "value": value, "footnotes": [{}]}]})
+    return bls_ok(series)
+
+
+class TestNewSources(unittest.TestCase):
+    def test_second_ces_series(self):
+        out = fd.fetch_ces(None, post=fake_ces_post, today=TODAY, series_id=fd.CES_ELDERLY_SERIES)
+        self.assertEqual(out["series_id"], "CES6562412001")
+        self.assertIn("elderly", out["title"])
+
+    def test_roles_series_ids_and_parsing(self):
+        seen = []
+        def post(url, payload):
+            seen.extend(payload["seriesid"])
+            return fake_roles_post(url, payload)
+        out = fd.fetch_roles(None, post=post, today=TODAY)
+        self.assertIn("OEUN000000062160043601308", seen)  # medical secretaries, hourly median
+        self.assertEqual(len(out["roles"]), len(fd.ROLES))
+        sup = next(r for r in out["roles"] if r["soc"] == "43-1011")
+        self.assertIsNone(sup["hourly_median"])
+        self.assertEqual(out["roles"][0]["annual_median"], 40560)
+
+    def test_change_notes(self):
+        old = {"observations": [{"month": "2026-09", "jobs_thousands": 1893.1}, {"month": "2026-10", "jobs_thousands": 1903.6}]}
+        new = {"observations": [{"month": "2026-09", "jobs_thousands": 1892.1}, {"month": "2026-10", "jobs_thousands": 1903.2},
+                                {"month": "2026-11", "jobs_thousands": 1906.8}]}
+        notes = fd.describe_changes("ces", old, new)
+        self.assertEqual(notes[0], "Home health care jobs: November 2026 added, 1,906,800 (+3,600 from the month before)")
+        self.assertEqual(notes[1], "Home health care jobs: October 2026 revised from 1,903,600 to 1,903,200")
+
+    def test_run_logs_changes_and_skips_weekly(self):
+        with tempfile.TemporaryDirectory() as d:
+            live, status, changes = Path(d) / "l.json", Path(d) / "s.json", Path(d) / "c.json"
+            live.write_text(json.dumps({"census": {"vintage": 2025}}))
+            st = fd.run({"ces": lambda: {"observations": [{"month": "2026-11", "jobs_thousands": 1906.8}]},
+                         "census": lambda: 1 / 0}, live_path=live, status_path=status, changes_path=changes, skip={"census"})
+            self.assertTrue(st["census"]["skipped"])
+            self.assertEqual(json.loads(changes.read_text())[0]["notes"], ["Home health care jobs: series added; November 2026 stands at 1,906,800"])
+            st = fd.run({"ces": lambda: {"observations": [{"month": "2026-11", "jobs_thousands": 1906.8}]}},
+                        live_path=live, status_path=status, changes_path=changes)
+            self.assertEqual(len(json.loads(changes.read_text())), 1)  # no change, no new entry
 
 
 if __name__ == "__main__":
