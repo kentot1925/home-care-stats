@@ -11,6 +11,9 @@ Sources fetched automatically:
     (jobs in services for the elderly and persons with disabilities)
   * BLS OEWS for office roles at home health care services firms (NAICS 621600)
   * Census Bureau population estimates (national population and 65+)
+  * For the HVAC and real estate pages: CES jobs, OEWS office-role pay by
+    industry, and OEWS pay for HVAC technicians and real estate sales agents
+    by state (see INDUSTRIES)
 
 Rules this script follows:
   * Numbers are copied exactly as the agency publishes them. Nothing is
@@ -216,8 +219,8 @@ def fetch_ces(api_key: str | None, post=http_post_json, today: datetime | None =
     }
 
 
-def oews_series_id(area_type: str, area_code: str, datatype: str) -> str:
-    sid = f"OEU{area_type}{area_code}000000{OEWS_OCC}{datatype}"
+def oews_series_id(area_type: str, area_code: str, datatype: str, occ: str = OEWS_OCC) -> str:
+    sid = f"OEU{area_type}{area_code}000000{occ}{datatype}"
     assert len(sid) == 25, sid
     return sid
 
@@ -310,6 +313,157 @@ def fetch_roles(api_key: str | None, post=http_post_json, today: datetime | None
     }
 
 
+
+# ---------------------------------------------------------------- other industries (HVAC, real estate)
+
+INDUSTRIES = {
+    "hvac": {
+        "ces": [
+            ("CES2023822001", "Plumbing, heating, and air-conditioning contractors"),
+            ("CES2023820001", "Building equipment contractors"),
+            ("CES2023800001", "Specialty trade contractors"),
+        ],
+        "naics": "238220",
+        "naics_title": "Plumbing, heating, and air-conditioning contractors (NAICS 238220)",
+        "roles": ["439061", "433031", "436014", "131051", "434051", "435032", "431011",
+                  "434171", "433021", "433051", "439021", "434161"],
+        "state_occ": ("499021", "Heating, air conditioning, and refrigeration mechanics and installers"),
+    },
+    "re": {
+        "ces": [
+            ("CES5553100001", "Real estate"),
+            ("CES5553110001", "Lessors of real estate"),
+            ("CES5553120001", "Offices of real estate agents and brokers"),
+            ("CES5553130001", "Activities related to real estate"),
+            ("CES5553131101", "Residential property managers"),
+            ("CES5553131201", "Nonresidential property managers"),
+        ],
+        "naics": "531000",
+        "naics_title": "Real estate (NAICS 531)",
+        "roles": ["439061", "436014", "433031", "434051", "434171", "431011", "436011",
+                  "434131", "433021", "433051", "439021", "119141", "419022", "419021"],
+        "state_occ": ("419022", "Real estate sales agents"),
+    },
+}
+STATE_TYPES_SHORT = ["employment", "annual_median", "hourly_median"]
+
+
+def _parse_ces_points(raw: list[dict]) -> list[dict]:
+    obs = {}
+    for p in raw:
+        period = p.get("period", "")
+        if not period.startswith("M") or period == "M13":
+            continue
+        v = _num(p.get("value"))
+        if v is None:
+            continue
+        month = f"{p['year']}-{period[1:]}"
+        codes = {f.get("code") for f in (p.get("footnotes") or []) if f}
+        obs[month] = {"month": month, "jobs_thousands": v, "preliminary": "P" in codes}
+    return [obs[k] for k in sorted(obs)]
+
+
+def fetch_ces_group(series: list[tuple[str, str]], api_key: str | None, post=http_post_json,
+                    today: datetime | None = None) -> dict:
+    """Several CES series in one request. The first series is required; the rest are optional."""
+    today = today or datetime.now(timezone.utc)
+    raw = bls_query([sid for sid, _ in series], CES_START_YEAR, today.year, api_key, post=post)
+    out = {}
+    for i, (sid, title) in enumerate(series):
+        rows = _parse_ces_points(raw.get(sid, []))
+        ok = len(rows) >= 24 and all(10 <= r["jobs_thousands"] <= 20000 for r in rows)
+        if not ok:
+            if i == 0:
+                raise SourceError(f"BLS returned no usable data for {sid}")
+            continue
+        out[sid] = {"title": title, "source_url": f"https://data.bls.gov/timeseries/{sid}", "observations": rows}
+    main = series[0][0]
+    return {"main": main, "series": out, "observations": out[main]["observations"],
+            "retrieved_at": now_iso(), "method": "BLS Public Data API (CES, seasonally adjusted)"}
+
+
+ROLE_TYPES_SHORT = ["employment", "hourly_median", "annual_mean"]
+
+
+def fetch_industry_roles(naics: str, socs: list[str], naics_title: str, api_key: str | None,
+                         post=http_post_json, today: datetime | None = None) -> dict:
+    """OEWS employment and pay for chosen occupations inside one industry (national)."""
+    today = today or datetime.now(timezone.utc)
+    ids = {(soc, k): f"OEUN0000000{naics}{soc}{OEWS_TYPES[k]}" for soc in socs for k in ROLE_TYPES_SHORT}
+    for sid in ids.values():
+        assert len(sid) == 25, sid
+    raw = bls_query(list(ids.values()), today.year - 3, today.year, api_key, post=post)
+    years, rows = set(), []
+    for soc in socs:
+        row = {"soc": f"{soc[:2]}-{soc[2:]}"}
+        for k in ROLE_TYPES_SHORT:
+            pts = [p for p in raw.get(ids[(soc, k)], []) if str(p.get("period", "")).startswith("A")]
+            p = max(pts, key=lambda x: int(x["year"])) if pts else None
+            row[k] = _num(p["value"]) if p else None
+            if p:
+                years.add(int(p["year"]))
+        rows.append(row)
+    if not years:
+        raise SourceError(f"BLS returned no OEWS estimates for industry {naics}")
+    medians = [r["hourly_median"] for r in rows if r["hourly_median"] is not None]
+    if len(medians) < 3 or not all(8 <= m <= 150 for m in medians):
+        raise SourceError(f"implausible or missing wages for industry {naics}: {medians}")
+    return {"year": max(years), "industry": naics_title,
+            "source_url": f"https://data.bls.gov/oes/#/industry/{naics}",
+            "retrieved_at": now_iso(), "method": "BLS Public Data API, OEWS industry-specific estimates",
+            "roles": rows}
+
+
+def fetch_occ_states(occ: str, occ_title: str, api_key: str | None, post=http_post_json,
+                     today: datetime | None = None) -> dict:
+    """OEWS employment and pay for one occupation, national and every state (all industries)."""
+    today = today or datetime.now(timezone.utc)
+    nat = {k: oews_series_id("N", "0000000", OEWS_TYPES[k], occ) for k in STATE_TYPES_SHORT}
+    st = {(fips, k): oews_series_id("S", f"{fips}00000", OEWS_TYPES[k], occ)
+          for fips, _, _ in STATES for k in STATE_TYPES_SHORT}
+    raw = bls_query(list(nat.values()) + list(st.values()), today.year - 3, today.year, api_key, post=post)
+
+    def latest(points):
+        pts = [p for p in points if str(p.get("period", "")).startswith("A")]
+        return max(pts, key=lambda x: int(x["year"])) if pts else None
+
+    years = set()
+    national = {}
+    for k, sid in nat.items():
+        p = latest(raw.get(sid, []))
+        national[k] = _num(p["value"]) if p else None
+        if p:
+            years.add(int(p["year"]))
+    states = []
+    for fips, abbr, name in STATES:
+        row = {"fips": fips, "abbr": abbr, "state": name}
+        for k in STATE_TYPES_SHORT:
+            p = latest(raw.get(st[(fips, k)], []))
+            row[k] = _num(p["value"]) if p else None
+            if p:
+                years.add(int(p["year"]))
+        states.append(row)
+    if not years:
+        raise SourceError(f"BLS returned no OEWS estimates for SOC {occ}")
+    med = national.get("annual_median")
+    if med is None or not (15000 <= med <= 250000):
+        raise SourceError(f"implausible national median wage for {occ}: {med}")
+    if sum(1 for s in states if s["employment"]) < 40:
+        raise SourceError(f"fewer than 40 states returned employment for {occ}")
+    return {"year": max(years), "occupation": occ_title, "soc": f"{occ[:2]}-{occ[2:]}",
+            "source_url": f"https://www.bls.gov/oes/current/oes{occ}.htm",
+            "retrieved_at": now_iso(), "method": "BLS Public Data API", "national": national, "states": states}
+
+
+def industry_fetchers(key: str | None) -> dict:
+    f = {}
+    for ind, cfg in INDUSTRIES.items():
+        f[f"{ind}_jobs"] = (lambda c=cfg: fetch_ces_group(c["ces"], key))
+        f[f"{ind}_roles"] = (lambda c=cfg: fetch_industry_roles(c["naics"], c["roles"], c["naics_title"], key))
+        f[f"{ind}_states"] = (lambda c=cfg: fetch_occ_states(c["state_occ"][0], c["state_occ"][1], key))
+    return f
+
+
 # ---------------------------------------------------------------- Census
 
 CENSUS_URL = ("https://www2.census.gov/programs-surveys/popest/datasets/"
@@ -376,11 +530,11 @@ def _is_newer(new: dict, old: dict | None, key: str) -> bool:
     """Never replace data with an older edition."""
     if not old:
         return True
-    if key.startswith("ces"):
+    if key.startswith("ces") or key.endswith("_jobs"):
         old_last = (old.get("observations") or [{}])[-1].get("month", "")
         new_last = (new.get("observations") or [{}])[-1].get("month", "")
         return new_last >= old_last
-    if key in ("oews", "roles"):
+    if key in ("oews", "roles") or key.endswith(("_roles", "_states")):
         return int(new.get("year") or 0) >= int(old.get("year") or 0)
     if key == "census":
         return int(new.get("vintage") or 0) >= int(old.get("vintage") or 0)
@@ -396,7 +550,10 @@ def _comparable(d: dict | None) -> str:
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 LABELS = {"ces": "Home health care jobs", "ces_elderly": "Non-medical home care jobs",
-          "oews": "Aide pay and headcount", "roles": "Office-role pay", "census": "Population"}
+          "oews": "Aide pay and headcount", "roles": "Office-role pay", "census": "Population",
+          "hvac_jobs": "HVAC: plumbing, heating and A/C contractor jobs", "hvac_roles": "HVAC: office-role pay",
+          "hvac_states": "HVAC: technicians by state", "re_jobs": "Real estate: jobs",
+          "re_roles": "Real estate: office-role pay", "re_states": "Real estate: sales agents by state"}
 
 
 def _month(ym: str) -> str:
@@ -408,14 +565,14 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
     """Plain-English notes on what changed, using only the published numbers."""
     label = LABELS.get(key, key)
     if not old:
-        if key.startswith("ces") and new.get("observations"):
+        if (key.startswith("ces") or key.endswith("_jobs")) and new.get("observations"):
             r = new["observations"][-1]
             return [f"{label}: series added; {_month(r['month'])} stands at {round(r['jobs_thousands'] * 1000):,}"]
-        if key in ("oews", "roles") and new.get("year"):
+        if (key in ("oews", "roles") or key.endswith(("_roles", "_states"))) and new.get("year"):
             return [f"{label}: May {new['year']} estimates added"]
         return [f"{label}: data added"]
     notes = []
-    if key.startswith("ces"):
+    if key.startswith("ces") or key.endswith("_jobs"):
         o = {r["month"]: r["jobs_thousands"] for r in old.get("observations", [])}
         n = {r["month"]: r["jobs_thousands"] for r in new.get("observations", [])}
         for m in sorted(set(n) - set(o)):
@@ -428,7 +585,7 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
         for m in sorted(set(n) & set(o), reverse=True):
             if n[m] != o[m]:
                 notes.append(f"{label}: {_month(m)} revised from {round(o[m] * 1000):,} to {round(n[m] * 1000):,}")
-    elif key in ("oews", "roles"):
+    elif key in ("oews", "roles") or key.endswith(("_roles", "_states")):
         if new.get("year") != old.get("year"):
             notes.append(f"{label}: May {new.get('year')} estimates replace May {old.get('year')}")
         else:
@@ -482,7 +639,7 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
     return status
 
 
-WEEKLY = {"oews", "roles", "census"}  # published once a year: checked on Mondays and on manual runs
+WEEKLY = {"oews", "roles", "census", "hvac_roles", "hvac_states", "re_roles", "re_states"}  # published once a year: checked on Mondays and on manual runs
 
 
 def main() -> int:
@@ -495,6 +652,7 @@ def main() -> int:
         "oews": lambda: fetch_oews(key),
         "roles": lambda: fetch_roles(key),
         "census": fetch_census,
+        **industry_fetchers(key),
     }, skip=skip)
     # Fail the job only if every source failed, so the site still deploys otherwise.
     return 0 if any(s["ok"] for s in status.values()) else 1

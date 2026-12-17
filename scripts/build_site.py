@@ -4,7 +4,7 @@
 Reads:  data/live_data.json   (written by fetch_data.py)
         data/status.json      (optional, written by fetch_data.py)
         config/yearly_data.json (edited by hand once a year)
-Writes: site/index.html, site/data/*.csv, site/data/*.json
+Writes: site/index.html, site/hvac/index.html, site/real-estate/index.html, site/data/*.csv, site/data/*.json
 
 The page is one self-contained HTML file with no external scripts or fonts,
 so it opens the same way from GitHub Pages, a web server or a laptop.
@@ -15,6 +15,8 @@ from __future__ import annotations
 import csv
 import json
 import shutil
+
+import build_industry
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -76,6 +78,18 @@ def build(out: Path = SITE) -> Path:
                "hourly_median", "location_quotient"])
     shutil.copy(ROOT / "data" / "live_data.json", out / "data" / "live_data.json")
     shutil.copy(ROOT / "config" / "yearly_data.json", out / "data" / "yearly_data.json")
+
+    # HVAC and real estate pages (site/hvac/, site/real-estate/)
+    build_industry.build_all(out, live, yearly, status, changes, payload["built_at"])
+    for ind, name in (("hvac", "hvac"), ("re", "real_estate")):
+        jobs = live.get(f"{ind}_jobs") or {}
+        for sid, s in (jobs.get("series") or {}).items():
+            write_csv(out / "data" / f"bls_{name}_jobs_{sid}.csv", s.get("observations", []),
+                      ["month", "jobs_thousands", "preliminary"])
+        write_csv(out / "data" / f"bls_{name}_office_roles.csv", (live.get(f"{ind}_roles") or {}).get("roles", []),
+                  ["soc", "employment", "hourly_median", "annual_mean"])
+        write_csv(out / "data" / f"bls_{name}_by_state.csv", (live.get(f"{ind}_states") or {}).get("states", []),
+                  ["state", "abbr", "fips", "employment", "annual_median", "hourly_median"])
     return out / "index.html"
 
 

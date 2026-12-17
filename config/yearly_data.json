@@ -118,6 +118,104 @@
     "next_edition": "March 2027 report",
     "next_due": "2027-03-20"
   },
+  "hvac_outlook": {
+    "source": "BLS Occupational Outlook Handbook: HVAC mechanics and installers",
+    "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/heating-air-conditioning-and-refrigeration-mechanics-and-installers.htm",
+    "edition": "2025–35 projections; May 2025 pay (page updated Oct 29, 2026)",
+    "verified_on": "2026-12-17",
+    "median_pay_annual": 61010,
+    "median_pay_hourly": 29.33,
+    "pay_year": "May 2025",
+    "jobs_base": 440900,
+    "base_year": 2025,
+    "end_year": 2035,
+    "growth_pct": 11,
+    "change": 48200,
+    "openings_per_year": 40600,
+    "all_occupations_growth_pct": 3,
+    "employers": [
+      [
+        "Plumbing, heating, and air-conditioning contractors",
+        68
+      ],
+      [
+        "Self-employed workers",
+        6
+      ],
+      [
+        "Wholesale trade",
+        3
+      ]
+    ],
+    "median_pay_by_industry": [
+      [
+        "Wholesale trade",
+        71190
+      ],
+      [
+        "Plumbing, heating, and air-conditioning contractors",
+        60030
+      ]
+    ],
+    "next_edition": "2026–36 projections",
+    "next_due": "2027-09-15"
+  },
+  "re_outlook": {
+    "source": "BLS Occupational Outlook Handbook: Real estate brokers and sales agents",
+    "url": "https://www.bls.gov/ooh/sales/real-estate-brokers-and-sales-agents.htm",
+    "edition": "2025–35 projections; May 2025 pay (page updated Aug 27, 2026)",
+    "verified_on": "2026-12-17",
+    "median_pay_annual": 57400,
+    "median_pay_hourly": 27.59,
+    "pay_year": "May 2025",
+    "median_pay_brokers": 73220,
+    "median_pay_agents": 52830,
+    "jobs_base": 530600,
+    "base_year": 2025,
+    "end_year": 2035,
+    "growth_pct": 2,
+    "change": 8300,
+    "openings_per_year": 40400,
+    "self_employed_brokers_pct": 55,
+    "self_employed_agents_pct": 54,
+    "employers_agents": [
+      [
+        "Self-employed workers",
+        54
+      ],
+      [
+        "Real estate and rental and leasing",
+        37
+      ],
+      [
+        "Construction",
+        3
+      ]
+    ],
+    "employers_brokers": [
+      [
+        "Self-employed workers",
+        55
+      ],
+      [
+        "Real estate and rental and leasing",
+        40
+      ]
+    ],
+    "next_edition": "2026–36 projections",
+    "next_due": "2027-09-15"
+  },
+  "re_establishments": {
+    "source": "BLS Quarterly Census of Employment and Wages (via Industries at a Glance, NAICS 531)",
+    "url": "https://www.bls.gov/iag/tgs/iag531.htm",
+    "edition": "2nd quarter 2026 (preliminary)",
+    "verified_on": "2026-12-17",
+    "private_establishments": 434561,
+    "quarter": "2nd quarter 2026",
+    "preliminary": true,
+    "next_edition": "3rd quarter 2026",
+    "next_due": "2027-03-15"
+  },
   "release_calendar": [
     {
       "source": "BLS Current Employment Statistics",
