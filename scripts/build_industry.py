@@ -21,6 +21,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July",
 CONTEXT_ROLES = {"11-9141", "41-9021", "41-9022"}   # fetched for the pay table, not office roles
 
 DASH = "\u2014"
+CUR = ' aria-current="page"'
 CES_TABLE = "https://www.bls.gov/web/empsit/ceseeb1a.htm"
 
 INDUSTRY_TEXT = {
@@ -115,7 +116,6 @@ CSS_EXTRA = """
 .mini .m { font-size:.7rem; color: var(--muted); margin-top:5px; text-align:center; }
 @media (max-width: 640px) { .mini .v { display:none; } .mini .col:nth-child(even) .m { visibility:hidden; } }
 .sources a { overflow-wrap: anywhere; }
-.industries { font-size: .88rem; color: var(--muted); margin: 0 0 12px; }
 """
 
 
@@ -366,8 +366,9 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
     if recent:
         ch_html = '<div class="changes"><h3>What changed</h3><ul>' + "".join(f"<li>{esc(d)}: {esc(n[len(label):].strip())}</li>" for d, n in recent[:6]) + "</ul></div>"
 
-    other = [(k, v) for k, v in INDUSTRY_TEXT.items() if k != ind]
-    nav_other = " \u00b7 ".join([f'<a href="../">Home care</a>'] + [f'<a href="../{v["slug"]}/">{esc(v["crumb"].replace(" statistics", ""))}</a>' for k, v in other])
+    links = [("../", "Home care", False)] + [(f'../{v["slug"]}/', v["crumb"].replace(" statistics", ""), k == ind) for k, v in INDUSTRY_TEXT.items()]
+    switch = ('<nav class="ind-switch" aria-label="Choose an industry"><div class="ind-inner"><span class="ind-label">Industry</span>'
+              + "".join(f'<a href="{u}"{CUR if cur else ""}>{esc(n)}</a>' for u, n, cur in links) + "</div></nav>")
 
     yearly_src = [out_y] + ([yearly["re_establishments"]] if ind == "re" and yearly.get("re_establishments") else [])
     sources = [("BLS Current Employment Statistics", "Monthly payroll jobs by industry, via the BLS API, checked every morning.", CES_TABLE),
@@ -399,10 +400,10 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
 <style>{base_css()}</style>
 </head>
 <body>
+{switch}
 <div class="wrap">
 <header class="hero" id="top">
   <p class="crumbs">ClearDesk / Business Insights / {esc(T["crumb"])}</p>
-  <p class="industries">Other industries: {nav_other}</p>
   <h1>{esc(T["title"])}</h1>
   <p class="lede">{T["lede"]}</p>
   <p class="summary">{" ".join(summ)}</p>

@@ -41,7 +41,7 @@ h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 8px; }
 nav.toc { display: flex; flex-wrap: wrap; gap: 8px; }
 nav.toc a { font-size: 0.84rem; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
 nav.toc a:hover { border-color: var(--accent); }
-section { padding: 36px 0 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+section { padding: 36px 0 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
 section:last-of-type { border-bottom: 0; }
 .intro { color: var(--muted); max-width: 72ch; margin: 0 0 20px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
@@ -119,14 +119,23 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
 .calc input { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); width: 150px; }
 td.save { font-weight: 600; }
 @media print { .statusbar .btn, nav.toc, .table-tools { display: none; } }
+.ind-switch { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,.06); }
+.ind-inner { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 8px; align-items: center; overflow-x: auto; }
+.ind-label { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; white-space: nowrap; }
+.ind-switch a { font-size: .95rem; font-weight: 600; text-decoration: none; white-space: nowrap; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); }
+.ind-switch a:hover { border-color: var(--accent); }
+.ind-switch a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .ind-switch a[aria-current="page"] { color: #0b1414; } }
+@media (max-width: 480px) { .ind-label { display: none; } .ind-inner { padding: 10px 14px; gap: 6px; } .ind-switch a { padding: 7px 12px; font-size: .9rem; } }
+@media print { .ind-switch { display: none; } }
 </style>
 </head>
 <body>
+<nav class="ind-switch" aria-label="Choose an industry"><div class="ind-inner"><span class="ind-label">Industry</span><a href="./" aria-current="page">Home care</a><a href="hvac/">HVAC</a><a href="real-estate/">Real estate</a></div></nav>
 <div class="wrap">
 
 <header class="hero" id="top">
   <p class="crumbs">ClearDesk / Business Insights / Home care statistics</p>
-  <p class="industries" style="font-size:.88rem;color:var(--muted);margin:0 0 12px">Other industries: <a href="hvac/">HVAC</a> · <a href="real-estate/">Real estate</a></p>
   <h1>U.S. Home Care Industry Statistics</h1>
   <p class="lede">Spending, workforce, wages by state, Medicare payment and demographics for the U.S. home care industry, from free official sources only: the Bureau of Labor Statistics, CMS, MedPAC and the Census Bureau.</p>
   <p class="summary" id="summary"></p>
