@@ -122,3 +122,24 @@ class PageTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SeparationTests(unittest.TestCase):
+    def test_each_page_carries_only_its_own_data(self):
+        import build_site
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "site"
+            build_site.build(out)
+            hc = (out / "index.html").read_text()
+            for word in ("\"hvac_jobs\"", "\"re_jobs\"", "hvac_outlook", "re_outlook", "HVAC: ", "Real estate: "):
+                self.assertNotIn(word, hc)
+            self.assertNotIn("hvac", json.loads((out / "data" / "live_data.json").read_text()))
+            for slug, own, other in (("hvac", "hvac_", "re_"), ("real-estate", "re_", "hvac_")):
+                d = json.loads((out / slug / "data" / "data.json").read_text())
+                keys = list(d["live"]) + list(d["yearly"])
+                self.assertTrue(all(k.startswith(own) for k in keys), keys)
+                page = (out / slug / "index.html").read_text()
+                self.assertNotIn("Home health", page)
+                self.assertNotIn(other + "jobs", page)
+            self.assertNotIn("Specialty trade contractors", (out / "hvac" / "index.html").read_text())
+            self.assertNotIn("all jobs", (out / "hvac" / "index.html").read_text())

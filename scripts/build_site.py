@@ -42,11 +42,23 @@ def build(out: Path = SITE) -> Path:
     changes = load(ROOT / "data" / "changes.json", [])
     va = load(ROOT / "config" / "va_opportunities.json", {})
 
+    # The home care page and its downloads carry only home care data; HVAC and real
+    # estate data go to their own folders (see build_industry.py).
+    other = ("hvac_", "re_")
+    hc_live = {k: v for k, v in live.items() if not k.startswith(other)}
+    hc_yearly = {k: v for k, v in yearly.items() if not k.startswith(other)}
+    hc_changes = [{"date": e["date"], "notes": [n for n in e.get("notes", []) if not n.startswith(("HVAC:", "Real estate:"))]}
+                  for e in changes]
+    hc_changes = [e for e in hc_changes if e["notes"]]
+    hc_status = dict(status)
+    if "sources" in hc_status:
+        hc_status["sources"] = {k: v for k, v in status["sources"].items() if not k.startswith(other)}
+
     payload = {
-        "live": live,
-        "status": status,
-        "yearly": yearly,
-        "changes": changes,
+        "live": hc_live,
+        "status": hc_status,
+        "yearly": hc_yearly,
+        "changes": hc_changes,
         "va": va,
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
@@ -76,20 +88,11 @@ def build(out: Path = SITE) -> Path:
     write_csv(out / "data" / "bls_aide_wages_by_state.csv", states,
               ["state", "abbr", "fips", "employment", "annual_mean", "annual_median",
                "hourly_median", "location_quotient"])
-    shutil.copy(ROOT / "data" / "live_data.json", out / "data" / "live_data.json")
-    shutil.copy(ROOT / "config" / "yearly_data.json", out / "data" / "yearly_data.json")
+    (out / "data" / "live_data.json").write_text(json.dumps(hc_live, indent=2) + "\n")
+    (out / "data" / "yearly_data.json").write_text(json.dumps(hc_yearly, indent=2, ensure_ascii=False) + "\n")
 
     # HVAC and real estate pages (site/hvac/, site/real-estate/)
     build_industry.build_all(out, live, yearly, status, changes, payload["built_at"])
-    for ind, name in (("hvac", "hvac"), ("re", "real_estate")):
-        jobs = live.get(f"{ind}_jobs") or {}
-        for sid, s in (jobs.get("series") or {}).items():
-            write_csv(out / "data" / f"bls_{name}_jobs_{sid}.csv", s.get("observations", []),
-                      ["month", "jobs_thousands", "preliminary"])
-        write_csv(out / "data" / f"bls_{name}_office_roles.csv", (live.get(f"{ind}_roles") or {}).get("roles", []),
-                  ["soc", "employment", "hourly_median", "annual_mean"])
-        write_csv(out / "data" / f"bls_{name}_by_state.csv", (live.get(f"{ind}_states") or {}).get("states", []),
-                  ["state", "abbr", "fips", "employment", "annual_median", "hourly_median"])
     return out / "index.html"
 
 

@@ -33,12 +33,12 @@ INDUSTRY_TEXT = {
         "lede": "Jobs, pay, outlook and remote office roles at U.S. heating, ventilation and air-conditioning businesses, from free official sources only: the Bureau of Labor Statistics. BLS counts HVAC businesses inside <i>plumbing, heating, and air-conditioning contractors</i> (NAICS 238220) and doesn't publish them separately from plumbing.",
         "jobs_label": "Plumbing, heating, and air-conditioning contractors",
         "firms": "plumbing, heating and air-conditioning contractors",
-        "jobs_intro": "Monthly payroll jobs at plumbing, heating and air-conditioning contractors, where 68% of HVAC technicians work (BLS).",
+        "jobs_intro": "Monthly payroll jobs at plumbing, heating and air-conditioning contractors, where 68% of HVAC technicians work (BLS). This is the most detailed industry BLS publishes that covers HVAC businesses; it also includes plumbing contractors, which BLS does not count separately.",
         "occ_nav": "HVAC technicians",
         "outlook": "hvac_outlook",
         "state_title": "HVAC technicians by state",
         "state_intro": "Heating, air conditioning, and refrigeration mechanics and installers (SOC 49-9021) in every industry, by state. OEWS counts wage and salary workers; the self-employed are not included.",
-        "remote_intro": "Office roles at plumbing, heating and air-conditioning contractors (NAICS 238220) that can be done fully remotely.",
+        "remote_intro": "Office roles at plumbing, heating and air-conditioning contractors (NAICS 238220) that can be done fully remotely. BLS publishes these for HVAC and plumbing contractors together.",
     },
     "re": {
         "slug": "real-estate",
@@ -190,10 +190,10 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
                       (f"+{out_y['growth_pct']}%", f"Projected job growth, brokers and agents, {out_y['base_year']}\u2013{str(out_y['end_year'])[2:]}", f'<a href="{esc(out_y["url"])}">BLS Employment Projections</a>')]
     else:
         if out_y:
-            summ.append(f"BLS projects HVAC technician jobs to grow <b>{out_y['growth_pct']}%</b> from {out_y['base_year']} to {out_y['end_year']}, against <b>{out_y['all_occupations_growth_pct']}%</b> for all jobs, with about <b>{comma(out_y['openings_per_year'])}</b> openings a year.")
+            summ.append(f"BLS projects HVAC technician jobs to grow <b>{out_y['growth_pct']}%</b> from {out_y['base_year']} to {out_y['end_year']}, with about <b>{comma(out_y['openings_per_year'])}</b> openings a year.")
             stats += [(comma(out_y["jobs_base"]), f"HVAC mechanics and installers, {out_y['base_year']}", f'<a href="{esc(out_y["url"])}">BLS OOH</a>'),
                       (money(out_y["median_pay_annual"]), f"Median yearly pay, HVAC technicians, {out_y['pay_year']}", f'<a href="{esc(out_y["url"])}">BLS OOH</a>'),
-                      (f"+{out_y['growth_pct']}%", f"Projected job growth, HVAC technicians, {out_y['base_year']}\u2013{str(out_y['end_year'])[2:]} (all jobs: {out_y['all_occupations_growth_pct']}%)", f'<a href="{esc(out_y["url"])}">BLS Employment Projections</a>'),
+                      (f"+{out_y['growth_pct']}%", f"Projected job growth, HVAC technicians, {out_y['base_year']}\u2013{str(out_y['end_year'])[2:]}", f'<a href="{esc(out_y["url"])}">BLS Employment Projections</a>'),
                       (comma(out_y["openings_per_year"]), "Projected openings a year, HVAC technicians", f'<a href="{esc(out_y["url"])}">BLS Employment Projections</a>')]
     stat_html = "".join(f'<div class="card stat"><span class="num{" sm" if len(a) > 9 else ""}">{esc(a)}</span><span class="label">{esc(b)}</span><span class="src">{c}</span></div>' for a, b, c in stats)
 
@@ -301,7 +301,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
                 if c and "change" in c:
                     trend += f"<li>{esc(series[sid]['title'])}: <b>{signed(c['change'])}</b> jobs over the 12 months to {month_name(c['month'])}{' (p)' if c['prelim'] else ''}.</li>"
         elif out_y:
-            trend += f"<li>HVAC technician jobs projected to grow <b>{out_y['growth_pct']}%</b> from {out_y['base_year']} to {out_y['end_year']}; all jobs: <b>{out_y['all_occupations_growth_pct']}%</b>.</li><li>About <b>{comma(out_y['openings_per_year'])}</b> HVAC technician openings a year.</li>"
+            trend += f"<li>HVAC technician jobs projected to grow <b>{out_y['growth_pct']}%</b> from {out_y['base_year']} to {out_y['end_year']}.</li><li>About <b>{comma(out_y['openings_per_year'])}</b> HVAC technician openings a year.</li>"
         calc_data = json.dumps([{"t": occs[r["soc"]]["title"], "h": r["hourly_median"]} for r in remote if r.get("hourly_median")]).replace("<", "\\u003c")
         opp_html = f'''<section id="opportunities">
   <h2>VA opportunities: the numbers</h2>
@@ -420,7 +420,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
 {opp_html}
 <section id="states"><h2>{esc(T["state_title"])}</h2><p class="intro">{esc(T["state_intro"])}</p>{st_html}</section>
 <section id="faq"><h2>Questions</h2>{faq_html}</section>
-<section id="sources"><h2>Sources</h2><p class="intro">Free, official sources only. Figures we calculated are marked as such.</p><div class="sources">{src_html}</div></section>
+<section id="sources"><h2>Sources</h2><p class="intro">Free, official sources only. Figures we calculated are marked as such.</p><div class="sources">{src_html}</div><p class="note">Download the data behind this page: <a href="data/jobs_monthly.csv" download>monthly jobs (CSV)</a>, <a href="data/office_roles.csv" download>office roles (CSV)</a>, <a href="data/by_state.csv" download>by state (CSV)</a>, <a href="data/data.json">all data on this page (JSON)</a>.</p></section>
 <footer>Built {esc(built_at[:10])}. ClearDesk Business Insights.</footer>
 </div>
 <script>{sort_script()}</script>
@@ -428,12 +428,39 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
 </html>"""
 
 
+YEARLY_KEYS = {"hvac": ["hvac_outlook"], "re": ["re_outlook", "re_establishments"]}
+
+
+def page_data(ind: str, live: dict, yearly: dict) -> dict:
+    """Only this industry's data: no other industry's figures are written to its folder."""
+    return {"live": {k: v for k, v in live.items() if k.startswith(ind + "_")},
+            "yearly": {k: yearly[k] for k in YEARLY_KEYS[ind] if k in yearly}}
+
+
+def _csv(path: Path, rows: list[dict], fields: list[str]) -> None:
+    import csv
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
 def build_all(out: Path, live: dict, yearly: dict, status: dict, changes: list, built_at: str) -> list[Path]:
     cfg = json.loads((ROOT / "config" / "industry_pages.json").read_text())
     paths = []
     for ind, T in INDUSTRY_TEXT.items():
         d = out / T["slug"]
-        d.mkdir(parents=True, exist_ok=True)
+        (d / "data").mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(ind, live, yearly, cfg, status, changes, built_at))
+        (d / "data" / "data.json").write_text(json.dumps(page_data(ind, live, yearly), indent=2, ensure_ascii=False))
+        rows = []
+        for sid, s in ((live.get(f"{ind}_jobs") or {}).get("series") or {}).items():
+            rows += [dict(o, series_id=sid, industry=s["title"]) for o in s.get("observations", [])]
+        _csv(d / "data" / "jobs_monthly.csv", rows, ["series_id", "industry", "month", "jobs_thousands", "preliminary"])
+        office = [dict(r, title=cfg["occupations"].get(r["soc"], {}).get("title", ""), remote_score=cfg["occupations"].get(r["soc"], {}).get("remote_score"))
+                  for r in (live.get(f"{ind}_roles") or {}).get("roles", [])]
+        _csv(d / "data" / "office_roles.csv", office, ["soc", "title", "employment", "hourly_median", "annual_mean", "remote_score"])
+        _csv(d / "data" / "by_state.csv", (live.get(f"{ind}_states") or {}).get("states", []),
+             ["state", "abbr", "fips", "employment", "annual_median", "hourly_median"])
         paths.append(d / "index.html")
     return paths

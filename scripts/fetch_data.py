@@ -320,8 +320,6 @@ INDUSTRIES = {
     "hvac": {
         "ces": [
             ("CES2023822001", "Plumbing, heating, and air-conditioning contractors"),
-            ("CES2023820001", "Building equipment contractors"),
-            ("CES2023800001", "Specialty trade contractors"),
         ],
         "naics": "238220",
         "naics_title": "Plumbing, heating, and air-conditioning contractors (NAICS 238220)",
