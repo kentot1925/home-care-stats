@@ -98,6 +98,10 @@ def jobs_change(series: dict) -> dict | None:
     return out
 
 
+def spct(x: float) -> str:
+    return ("+" if x >= 0 else "\u2212") + f"{abs(x):.1f}%"
+
+
 def p_tag(prelim: bool) -> str:
     return " (preliminary)" if prelim else ""
 
@@ -165,11 +169,11 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
     if mc:
         s = f"{T['jobs_label'].split(' (')[0]} employed <b>{comma(mc['value'])}</b> people in {month_name(mc['month'])}{p_tag(mc['prelim'])}"
         if "change" in mc:
-            s += f", {signed(mc['change'])} (<b>{mc['pct']:+.1f}%</b>) from {month_name(mc['prev_month'])}"
+            s += f", a change of {signed(mc['change'])} (<b>{spct(mc['pct'])}</b>) from {month_name(mc['prev_month'])}"
         summ.append(s + ".")
         stats.append((comma(mc["value"]), f"Jobs, {month_name(mc['month'], True)}{' (p)' if mc['prelim'] else ''}", f'<a href="{CES_TABLE}">BLS CES</a>'))
         if "change" in mc:
-            stats.append((f"{mc['pct']:+.1f}%", f"Change in jobs over 12 months (calculated)", f'<a href="{CES_TABLE}">BLS CES</a>'))
+            stats.append((spct(mc['pct']), f"Change in jobs over 12 months (calculated)", f'<a href="{CES_TABLE}">BLS CES</a>'))
     if ind == "re":
         sub = {sid: jobs_change(s) for sid, s in series.items()}
         rpm, off = sub.get("CES5553131101"), sub.get("CES5553120001")
@@ -290,7 +294,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
             for r in pay)
         trend = ""
         if mc and "change" in mc:
-            trend += f"<li>{esc(T['jobs_label'])}: <b>{signed(mc['change'])}</b> jobs ({mc['pct']:+.1f}%) over the 12 months to {month_name(mc['month'])}{' (p)' if mc['prelim'] else ''}.</li>"
+            trend += f"<li>{esc(T['jobs_label'])}: <b>{signed(mc['change'])}</b> jobs ({spct(mc['pct'])}) over the 12 months to {month_name(mc['month'])}{' (p)' if mc['prelim'] else ''}.</li>"
         if ind == "re":
             for sid in ("CES5553131101", "CES5553120001"):
                 c = jobs_change(series.get(sid))
