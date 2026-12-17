@@ -1444,5 +1444,5106 @@
         "annual_mean": 70290.0
       }
     ]
+  },
+  "hvac_jobs": {
+    "main": "CES2023822001",
+    "series": {
+      "CES2023822001": {
+        "title": "Plumbing, heating, and air-conditioning contractors",
+        "source_url": "https://data.bls.gov/timeseries/CES2023822001",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 1159.2,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 1162.9,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 1155.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 1007.5,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 1078.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 1108.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 1114.9,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 1122.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 1128.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 1134.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 1139.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 1141.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 1142.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 1146.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 1155.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 1158.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 1158.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 1162.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 1167.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 1171.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 1176.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 1183.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 1184.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 1190.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 1187.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 1202.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 1204.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 1203.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 1206.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 1210.1,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 1215.1,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 1220.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 1227.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 1228.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 1234.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 1238.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 1243.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 1242.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 1245.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 1249.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 1253.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 1256.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 1257.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 1258.8,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 1263.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 1269.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 1272.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 1275.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 1277.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 1280.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 1285.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 1288.1,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 1291.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 1293.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 1300.7,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 1305.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 1306.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 1306.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 1308.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 1310.9,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 1313.7,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 1315.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 1314.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 1317.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 1316.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 1317.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 1315.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 1315.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 1317.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 1319.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 1321.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 1321.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 1324.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 1327.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 1326.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 1328.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 1333.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 1334.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 1338.5,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 1339.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 1340.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 1344.3,
+            "preliminary": true
+          }
+        ]
+      },
+      "CES2023820001": {
+        "title": "Building equipment contractors",
+        "source_url": "https://data.bls.gov/timeseries/CES2023820001",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 2290.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 2298.8,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 2289.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 1986.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 2125.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 2182.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 2192.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 2209.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 2220.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 2232.8,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 2234.8,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 2241.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 2245.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 2243.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 2263.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 2270.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 2272.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 2274.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 2276.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 2284.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 2298.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 2314.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 2327.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 2333.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 2340.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 2351.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 2362.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 2366.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 2374.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 2382.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 2390.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 2403.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 2419.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 2423.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 2430.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 2441.0,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 2453.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 2451.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 2452.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 2459.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 2463.0,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 2474.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 2479.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 2486.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 2494.0,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 2499.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 2507.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 2516.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 2523.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 2527.1,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 2532.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 2537.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 2545.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 2550.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 2563.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 2569.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 2570.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 2571.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 2577.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 2580.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 2587.9,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 2594.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 2597.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 2608.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 2602.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 2599.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 2599.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 2600.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 2602.9,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 2603.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 2611.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 2609.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 2619.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 2620.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 2624.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 2634.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 2650.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 2658.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 2661.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 2669.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 2678.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 2685.0,
+            "preliminary": true
+          }
+        ]
+      },
+      "CES2023800001": {
+        "title": "Specialty trade contractors",
+        "source_url": "https://data.bls.gov/timeseries/CES2023800001",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 4794.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 4819.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 4774.9,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 4075.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 4421.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 4552.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 4579.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 4601.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 4621.5,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 4653.8,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 4668.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 4693.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 4696.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 4639.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 4716.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 4717.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 4705.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 4706.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 4728.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 4735.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 4760.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 4786.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 4811.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 4829.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 4828.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 4868.1,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 4892.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 4887.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 4913.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 4933.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 4956.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 4965.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 4989.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 4998.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 5001.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 5012.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 5036.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 5041.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 5027.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 5058.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 5069.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 5086.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 5094.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 5107.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 5107.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 5124.0,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 5129.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 5135.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 5151.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 5153.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 5173.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 5175.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 5184.1,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 5191.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 5209.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 5221.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 5233.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 5235.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 5238.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 5239.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 5230.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 5234.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 5232.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 5233.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 5229.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 5232.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 5224.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 5211.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 5224.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 5215.7,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 5234.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 5222.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 5251.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 5235.2,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 5244.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 5245.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 5249.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 5253.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 5266.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 5277.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 5288.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 5281.9,
+            "preliminary": true
+          },
+          {
+            "month": "2026-11",
+            "jobs_thousands": 5287.3,
+            "preliminary": true
+          }
+        ]
+      }
+    },
+    "observations": [
+      {
+        "month": "2020-01",
+        "jobs_thousands": 1159.2,
+        "preliminary": false
+      },
+      {
+        "month": "2020-02",
+        "jobs_thousands": 1162.9,
+        "preliminary": false
+      },
+      {
+        "month": "2020-03",
+        "jobs_thousands": 1155.7,
+        "preliminary": false
+      },
+      {
+        "month": "2020-04",
+        "jobs_thousands": 1007.5,
+        "preliminary": false
+      },
+      {
+        "month": "2020-05",
+        "jobs_thousands": 1078.7,
+        "preliminary": false
+      },
+      {
+        "month": "2020-06",
+        "jobs_thousands": 1108.6,
+        "preliminary": false
+      },
+      {
+        "month": "2020-07",
+        "jobs_thousands": 1114.9,
+        "preliminary": false
+      },
+      {
+        "month": "2020-08",
+        "jobs_thousands": 1122.7,
+        "preliminary": false
+      },
+      {
+        "month": "2020-09",
+        "jobs_thousands": 1128.7,
+        "preliminary": false
+      },
+      {
+        "month": "2020-10",
+        "jobs_thousands": 1134.6,
+        "preliminary": false
+      },
+      {
+        "month": "2020-11",
+        "jobs_thousands": 1139.1,
+        "preliminary": false
+      },
+      {
+        "month": "2020-12",
+        "jobs_thousands": 1141.8,
+        "preliminary": false
+      },
+      {
+        "month": "2021-01",
+        "jobs_thousands": 1142.3,
+        "preliminary": false
+      },
+      {
+        "month": "2021-02",
+        "jobs_thousands": 1146.7,
+        "preliminary": false
+      },
+      {
+        "month": "2021-03",
+        "jobs_thousands": 1155.3,
+        "preliminary": false
+      },
+      {
+        "month": "2021-04",
+        "jobs_thousands": 1158.4,
+        "preliminary": false
+      },
+      {
+        "month": "2021-05",
+        "jobs_thousands": 1158.2,
+        "preliminary": false
+      },
+      {
+        "month": "2021-06",
+        "jobs_thousands": 1162.8,
+        "preliminary": false
+      },
+      {
+        "month": "2021-07",
+        "jobs_thousands": 1167.0,
+        "preliminary": false
+      },
+      {
+        "month": "2021-08",
+        "jobs_thousands": 1171.8,
+        "preliminary": false
+      },
+      {
+        "month": "2021-09",
+        "jobs_thousands": 1176.0,
+        "preliminary": false
+      },
+      {
+        "month": "2021-10",
+        "jobs_thousands": 1183.2,
+        "preliminary": false
+      },
+      {
+        "month": "2021-11",
+        "jobs_thousands": 1184.9,
+        "preliminary": false
+      },
+      {
+        "month": "2021-12",
+        "jobs_thousands": 1190.5,
+        "preliminary": false
+      },
+      {
+        "month": "2022-01",
+        "jobs_thousands": 1187.2,
+        "preliminary": false
+      },
+      {
+        "month": "2022-02",
+        "jobs_thousands": 1202.4,
+        "preliminary": false
+      },
+      {
+        "month": "2022-03",
+        "jobs_thousands": 1204.7,
+        "preliminary": false
+      },
+      {
+        "month": "2022-04",
+        "jobs_thousands": 1203.6,
+        "preliminary": false
+      },
+      {
+        "month": "2022-05",
+        "jobs_thousands": 1206.4,
+        "preliminary": false
+      },
+      {
+        "month": "2022-06",
+        "jobs_thousands": 1210.1,
+        "preliminary": false
+      },
+      {
+        "month": "2022-07",
+        "jobs_thousands": 1215.1,
+        "preliminary": false
+      },
+      {
+        "month": "2022-08",
+        "jobs_thousands": 1220.5,
+        "preliminary": false
+      },
+      {
+        "month": "2022-09",
+        "jobs_thousands": 1227.0,
+        "preliminary": false
+      },
+      {
+        "month": "2022-10",
+        "jobs_thousands": 1228.6,
+        "preliminary": false
+      },
+      {
+        "month": "2022-11",
+        "jobs_thousands": 1234.5,
+        "preliminary": false
+      },
+      {
+        "month": "2022-12",
+        "jobs_thousands": 1238.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-01",
+        "jobs_thousands": 1243.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-02",
+        "jobs_thousands": 1242.6,
+        "preliminary": false
+      },
+      {
+        "month": "2023-03",
+        "jobs_thousands": 1245.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-04",
+        "jobs_thousands": 1249.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-05",
+        "jobs_thousands": 1253.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-06",
+        "jobs_thousands": 1256.2,
+        "preliminary": false
+      },
+      {
+        "month": "2023-07",
+        "jobs_thousands": 1257.5,
+        "preliminary": false
+      },
+      {
+        "month": "2023-08",
+        "jobs_thousands": 1258.8,
+        "preliminary": false
+      },
+      {
+        "month": "2023-09",
+        "jobs_thousands": 1263.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-10",
+        "jobs_thousands": 1269.2,
+        "preliminary": false
+      },
+      {
+        "month": "2023-11",
+        "jobs_thousands": 1272.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-12",
+        "jobs_thousands": 1275.2,
+        "preliminary": false
+      },
+      {
+        "month": "2024-01",
+        "jobs_thousands": 1277.8,
+        "preliminary": false
+      },
+      {
+        "month": "2024-02",
+        "jobs_thousands": 1280.9,
+        "preliminary": false
+      },
+      {
+        "month": "2024-03",
+        "jobs_thousands": 1285.6,
+        "preliminary": false
+      },
+      {
+        "month": "2024-04",
+        "jobs_thousands": 1288.1,
+        "preliminary": false
+      },
+      {
+        "month": "2024-05",
+        "jobs_thousands": 1291.9,
+        "preliminary": false
+      },
+      {
+        "month": "2024-06",
+        "jobs_thousands": 1293.9,
+        "preliminary": false
+      },
+      {
+        "month": "2024-07",
+        "jobs_thousands": 1300.7,
+        "preliminary": false
+      },
+      {
+        "month": "2024-08",
+        "jobs_thousands": 1305.0,
+        "preliminary": false
+      },
+      {
+        "month": "2024-09",
+        "jobs_thousands": 1306.5,
+        "preliminary": false
+      },
+      {
+        "month": "2024-10",
+        "jobs_thousands": 1306.9,
+        "preliminary": false
+      },
+      {
+        "month": "2024-11",
+        "jobs_thousands": 1308.5,
+        "preliminary": false
+      },
+      {
+        "month": "2024-12",
+        "jobs_thousands": 1310.9,
+        "preliminary": false
+      },
+      {
+        "month": "2025-01",
+        "jobs_thousands": 1313.7,
+        "preliminary": false
+      },
+      {
+        "month": "2025-02",
+        "jobs_thousands": 1315.1,
+        "preliminary": false
+      },
+      {
+        "month": "2025-03",
+        "jobs_thousands": 1314.6,
+        "preliminary": false
+      },
+      {
+        "month": "2025-04",
+        "jobs_thousands": 1317.8,
+        "preliminary": false
+      },
+      {
+        "month": "2025-05",
+        "jobs_thousands": 1316.4,
+        "preliminary": false
+      },
+      {
+        "month": "2025-06",
+        "jobs_thousands": 1317.0,
+        "preliminary": false
+      },
+      {
+        "month": "2025-07",
+        "jobs_thousands": 1315.0,
+        "preliminary": false
+      },
+      {
+        "month": "2025-08",
+        "jobs_thousands": 1315.2,
+        "preliminary": false
+      },
+      {
+        "month": "2025-09",
+        "jobs_thousands": 1317.1,
+        "preliminary": false
+      },
+      {
+        "month": "2025-10",
+        "jobs_thousands": 1319.2,
+        "preliminary": false
+      },
+      {
+        "month": "2025-11",
+        "jobs_thousands": 1321.8,
+        "preliminary": false
+      },
+      {
+        "month": "2025-12",
+        "jobs_thousands": 1321.0,
+        "preliminary": false
+      },
+      {
+        "month": "2026-01",
+        "jobs_thousands": 1324.3,
+        "preliminary": false
+      },
+      {
+        "month": "2026-02",
+        "jobs_thousands": 1327.1,
+        "preliminary": false
+      },
+      {
+        "month": "2026-03",
+        "jobs_thousands": 1326.4,
+        "preliminary": false
+      },
+      {
+        "month": "2026-04",
+        "jobs_thousands": 1328.7,
+        "preliminary": false
+      },
+      {
+        "month": "2026-05",
+        "jobs_thousands": 1333.9,
+        "preliminary": false
+      },
+      {
+        "month": "2026-06",
+        "jobs_thousands": 1334.7,
+        "preliminary": false
+      },
+      {
+        "month": "2026-07",
+        "jobs_thousands": 1338.5,
+        "preliminary": false
+      },
+      {
+        "month": "2026-08",
+        "jobs_thousands": 1339.4,
+        "preliminary": false
+      },
+      {
+        "month": "2026-09",
+        "jobs_thousands": 1340.8,
+        "preliminary": false
+      },
+      {
+        "month": "2026-10",
+        "jobs_thousands": 1344.3,
+        "preliminary": true
+      }
+    ],
+    "retrieved_at": "2026-12-17T22:25:30Z",
+    "method": "BLS Public Data API (CES, seasonally adjusted)"
+  },
+  "hvac_roles": {
+    "year": 2025,
+    "industry": "Plumbing, heating, and air-conditioning contractors (NAICS 238220)",
+    "source_url": "https://data.bls.gov/oes/#/industry/238220",
+    "retrieved_at": "2026-12-17T22:25:30Z",
+    "method": "BLS Public Data API, OEWS industry-specific estimates",
+    "roles": [
+      {
+        "soc": "43-9061",
+        "employment": 54740.0,
+        "hourly_median": 22.6,
+        "annual_mean": 49020.0
+      },
+      {
+        "soc": "43-3031",
+        "employment": 20690.0,
+        "hourly_median": 26.25,
+        "annual_mean": 55340.0
+      },
+      {
+        "soc": "43-6014",
+        "employment": 24780.0,
+        "hourly_median": 22.43,
+        "annual_mean": 47420.0
+      },
+      {
+        "soc": "13-1051",
+        "employment": 13650.0,
+        "hourly_median": 39.34,
+        "annual_mean": 88240.0
+      },
+      {
+        "soc": "43-4051",
+        "employment": 16240.0,
+        "hourly_median": 22.22,
+        "annual_mean": 48270.0
+      },
+      {
+        "soc": "43-5032",
+        "employment": 12070.0,
+        "hourly_median": 22.83,
+        "annual_mean": 49720.0
+      },
+      {
+        "soc": "43-1011",
+        "employment": 11910.0,
+        "hourly_median": 34.07,
+        "annual_mean": 74320.0
+      },
+      {
+        "soc": "43-4171",
+        "employment": 3500.0,
+        "hourly_median": 20.35,
+        "annual_mean": 42790.0
+      },
+      {
+        "soc": "43-3021",
+        "employment": 2660.0,
+        "hourly_median": 24.54,
+        "annual_mean": 53290.0
+      },
+      {
+        "soc": "43-3051",
+        "employment": 2630.0,
+        "hourly_median": 27.13,
+        "annual_mean": 56310.0
+      },
+      {
+        "soc": "43-9021",
+        "employment": 390.0,
+        "hourly_median": 21.5,
+        "annual_mean": 49060.0
+      },
+      {
+        "soc": "43-4161",
+        "employment": 170.0,
+        "hourly_median": 24.42,
+        "annual_mean": 51470.0
+      }
+    ]
+  },
+  "hvac_states": {
+    "year": 2025,
+    "occupation": "Heating, air conditioning, and refrigeration mechanics and installers",
+    "soc": "49-9021",
+    "source_url": "https://www.bls.gov/oes/current/oes499021.htm",
+    "retrieved_at": "2026-12-17T22:25:34Z",
+    "method": "BLS Public Data API",
+    "national": {
+      "employment": 409670.0,
+      "annual_median": 61010.0,
+      "hourly_median": 29.33
+    },
+    "states": [
+      {
+        "fips": "01",
+        "abbr": "AL",
+        "state": "Alabama",
+        "employment": 8260.0,
+        "annual_median": 48370.0,
+        "hourly_median": 23.26
+      },
+      {
+        "fips": "02",
+        "abbr": "AK",
+        "state": "Alaska",
+        "employment": 610.0,
+        "annual_median": 77430.0,
+        "hourly_median": 37.23
+      },
+      {
+        "fips": "04",
+        "abbr": "AZ",
+        "state": "Arizona",
+        "employment": 10860.0,
+        "annual_median": 59400.0,
+        "hourly_median": 28.56
+      },
+      {
+        "fips": "05",
+        "abbr": "AR",
+        "state": "Arkansas",
+        "employment": 4960.0,
+        "annual_median": 48110.0,
+        "hourly_median": 23.13
+      },
+      {
+        "fips": "06",
+        "abbr": "CA",
+        "state": "California",
+        "employment": 35130.0,
+        "annual_median": 72560.0,
+        "hourly_median": 34.88
+      },
+      {
+        "fips": "08",
+        "abbr": "CO",
+        "state": "Colorado",
+        "employment": 8940.0,
+        "annual_median": 65200.0,
+        "hourly_median": 31.35
+      },
+      {
+        "fips": "09",
+        "abbr": "CT",
+        "state": "Connecticut",
+        "employment": 3800.0,
+        "annual_median": 76610.0,
+        "hourly_median": 36.83
+      },
+      {
+        "fips": "10",
+        "abbr": "DE",
+        "state": "Delaware",
+        "employment": 1730.0,
+        "annual_median": 62320.0,
+        "hourly_median": 29.96
+      },
+      {
+        "fips": "11",
+        "abbr": "DC",
+        "state": "District of Columbia",
+        "employment": 400.0,
+        "annual_median": 84390.0,
+        "hourly_median": 40.57
+      },
+      {
+        "fips": "12",
+        "abbr": "FL",
+        "state": "Florida",
+        "employment": 39160.0,
+        "annual_median": 56670.0,
+        "hourly_median": 27.24
+      },
+      {
+        "fips": "13",
+        "abbr": "GA",
+        "state": "Georgia",
+        "employment": 12290.0,
+        "annual_median": 56390.0,
+        "hourly_median": 27.11
+      },
+      {
+        "fips": "15",
+        "abbr": "HI",
+        "state": "Hawaii",
+        "employment": 1300.0,
+        "annual_median": 65450.0,
+        "hourly_median": 31.47
+      },
+      {
+        "fips": "16",
+        "abbr": "ID",
+        "state": "Idaho",
+        "employment": 4550.0,
+        "annual_median": 56240.0,
+        "hourly_median": 27.04
+      },
+      {
+        "fips": "17",
+        "abbr": "IL",
+        "state": "Illinois",
+        "employment": 9740.0,
+        "annual_median": 77410.0,
+        "hourly_median": 37.21
+      },
+      {
+        "fips": "18",
+        "abbr": "IN",
+        "state": "Indiana",
+        "employment": 8530.0,
+        "annual_median": 60430.0,
+        "hourly_median": 29.05
+      },
+      {
+        "fips": "19",
+        "abbr": "IA",
+        "state": "Iowa",
+        "employment": 3840.0,
+        "annual_median": 60680.0,
+        "hourly_median": 29.17
+      },
+      {
+        "fips": "20",
+        "abbr": "KS",
+        "state": "Kansas",
+        "employment": 3770.0,
+        "annual_median": 60460.0,
+        "hourly_median": 29.07
+      },
+      {
+        "fips": "21",
+        "abbr": "KY",
+        "state": "Kentucky",
+        "employment": 5100.0,
+        "annual_median": 58620.0,
+        "hourly_median": 28.18
+      },
+      {
+        "fips": "22",
+        "abbr": "LA",
+        "state": "Louisiana",
+        "employment": 5380.0,
+        "annual_median": 58650.0,
+        "hourly_median": 28.2
+      },
+      {
+        "fips": "23",
+        "abbr": "ME",
+        "state": "Maine",
+        "employment": 2250.0,
+        "annual_median": 63170.0,
+        "hourly_median": 30.37
+      },
+      {
+        "fips": "24",
+        "abbr": "MD",
+        "state": "Maryland",
+        "employment": 8560.0,
+        "annual_median": 70020.0,
+        "hourly_median": 33.67
+      },
+      {
+        "fips": "25",
+        "abbr": "MA",
+        "state": "Massachusetts",
+        "employment": 8200.0,
+        "annual_median": 77300.0,
+        "hourly_median": 37.16
+      },
+      {
+        "fips": "26",
+        "abbr": "MI",
+        "state": "Michigan",
+        "employment": 12590.0,
+        "annual_median": 60850.0,
+        "hourly_median": 29.26
+      },
+      {
+        "fips": "27",
+        "abbr": "MN",
+        "state": "Minnesota",
+        "employment": 4200.0,
+        "annual_median": 76350.0,
+        "hourly_median": 36.71
+      },
+      {
+        "fips": "28",
+        "abbr": "MS",
+        "state": "Mississippi",
+        "employment": 2700.0,
+        "annual_median": 48680.0,
+        "hourly_median": 23.41
+      },
+      {
+        "fips": "29",
+        "abbr": "MO",
+        "state": "Missouri",
+        "employment": 7220.0,
+        "annual_median": 59950.0,
+        "hourly_median": 28.82
+      },
+      {
+        "fips": "30",
+        "abbr": "MT",
+        "state": "Montana",
+        "employment": 1230.0,
+        "annual_median": 60850.0,
+        "hourly_median": 29.26
+      },
+      {
+        "fips": "31",
+        "abbr": "NE",
+        "state": "Nebraska",
+        "employment": 3020.0,
+        "annual_median": 59850.0,
+        "hourly_median": 28.77
+      },
+      {
+        "fips": "32",
+        "abbr": "NV",
+        "state": "Nevada",
+        "employment": 4170.0,
+        "annual_median": 60510.0,
+        "hourly_median": 29.09
+      },
+      {
+        "fips": "33",
+        "abbr": "NH",
+        "state": "New Hampshire",
+        "employment": 2560.0,
+        "annual_median": 73850.0,
+        "hourly_median": 35.51
+      },
+      {
+        "fips": "34",
+        "abbr": "NJ",
+        "state": "New Jersey",
+        "employment": 10330.0,
+        "annual_median": 74450.0,
+        "hourly_median": 35.79
+      },
+      {
+        "fips": "35",
+        "abbr": "NM",
+        "state": "New Mexico",
+        "employment": 1950.0,
+        "annual_median": 50270.0,
+        "hourly_median": 24.17
+      },
+      {
+        "fips": "36",
+        "abbr": "NY",
+        "state": "New York",
+        "employment": 24430.0,
+        "annual_median": 74430.0,
+        "hourly_median": 35.78
+      },
+      {
+        "fips": "37",
+        "abbr": "NC",
+        "state": "North Carolina",
+        "employment": 15230.0,
+        "annual_median": 57260.0,
+        "hourly_median": 27.53
+      },
+      {
+        "fips": "38",
+        "abbr": "ND",
+        "state": "North Dakota",
+        "employment": 970.0,
+        "annual_median": 74490.0,
+        "hourly_median": 35.81
+      },
+      {
+        "fips": "39",
+        "abbr": "OH",
+        "state": "Ohio",
+        "employment": 14150.0,
+        "annual_median": 62510.0,
+        "hourly_median": 30.06
+      },
+      {
+        "fips": "40",
+        "abbr": "OK",
+        "state": "Oklahoma",
+        "employment": 5650.0,
+        "annual_median": 57560.0,
+        "hourly_median": 27.67
+      },
+      {
+        "fips": "41",
+        "abbr": "OR",
+        "state": "Oregon",
+        "employment": 3980.0,
+        "annual_median": 62940.0,
+        "hourly_median": 30.26
+      },
+      {
+        "fips": "42",
+        "abbr": "PA",
+        "state": "Pennsylvania",
+        "employment": 15880.0,
+        "annual_median": 62400.0,
+        "hourly_median": 30.0
+      },
+      {
+        "fips": "44",
+        "abbr": "RI",
+        "state": "Rhode Island",
+        "employment": 1450.0,
+        "annual_median": 67370.0,
+        "hourly_median": 32.39
+      },
+      {
+        "fips": "45",
+        "abbr": "SC",
+        "state": "South Carolina",
+        "employment": 6920.0,
+        "annual_median": 56610.0,
+        "hourly_median": 27.22
+      },
+      {
+        "fips": "46",
+        "abbr": "SD",
+        "state": "South Dakota",
+        "employment": 1610.0,
+        "annual_median": 61390.0,
+        "hourly_median": 29.51
+      },
+      {
+        "fips": "47",
+        "abbr": "TN",
+        "state": "Tennessee",
+        "employment": 9740.0,
+        "annual_median": 55490.0,
+        "hourly_median": 26.68
+      },
+      {
+        "fips": "48",
+        "abbr": "TX",
+        "state": "Texas",
+        "employment": 34730.0,
+        "annual_median": 57760.0,
+        "hourly_median": 27.77
+      },
+      {
+        "fips": "49",
+        "abbr": "UT",
+        "state": "Utah",
+        "employment": 5580.0,
+        "annual_median": 58730.0,
+        "hourly_median": 28.24
+      },
+      {
+        "fips": "50",
+        "abbr": "VT",
+        "state": "Vermont",
+        "employment": 970.0,
+        "annual_median": 62150.0,
+        "hourly_median": 29.88
+      },
+      {
+        "fips": "51",
+        "abbr": "VA",
+        "state": "Virginia",
+        "employment": 14690.0,
+        "annual_median": 59730.0,
+        "hourly_median": 28.72
+      },
+      {
+        "fips": "53",
+        "abbr": "WA",
+        "state": "Washington",
+        "employment": 7370.0,
+        "annual_median": 75660.0,
+        "hourly_median": 36.38
+      },
+      {
+        "fips": "54",
+        "abbr": "WV",
+        "state": "West Virginia",
+        "employment": 1690.0,
+        "annual_median": 48850.0,
+        "hourly_median": 23.49
+      },
+      {
+        "fips": "55",
+        "abbr": "WI",
+        "state": "Wisconsin",
+        "employment": 6630.0,
+        "annual_median": 61710.0,
+        "hourly_median": 29.67
+      },
+      {
+        "fips": "56",
+        "abbr": "WY",
+        "state": "Wyoming",
+        "employment": 690.0,
+        "annual_median": 54700.0,
+        "hourly_median": 26.3
+      }
+    ]
+  },
+  "re_jobs": {
+    "main": "CES5553100001",
+    "series": {
+      "CES5553100001": {
+        "title": "Real estate",
+        "source_url": "https://data.bls.gov/timeseries/CES5553100001",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 1745.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 1755.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 1742.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 1637.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 1652.2,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 1667.5,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 1671.2,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 1682.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 1692.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 1697.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 1703.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 1709.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 1709.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 1708.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 1716.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 1727.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 1738.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 1750.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 1761.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 1769.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 1774.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 1780.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 1787.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 1793.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 1780.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 1792.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 1803.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 1808.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 1816.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 1820.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 1818.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 1824.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 1837.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 1840.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 1844.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 1846.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 1845.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 1847.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 1845.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 1859.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 1848.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 1847.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 1850.0,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 1851.8,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 1852.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 1854.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 1856.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 1862.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 1860.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 1858.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 1859.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 1855.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 1857.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 1858.7,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 1861.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 1861.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 1861.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 1861.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 1859.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 1857.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 1857.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 1859.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 1859.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 1861.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 1860.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 1858.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 1855.7,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 1853.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 1853.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 1852.7,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 1856.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 1860.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 1848.5,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 1853.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 1850.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 1849.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 1847.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 1845.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 1846.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 1846.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 1845.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 1850.0,
+            "preliminary": true
+          },
+          {
+            "month": "2026-11",
+            "jobs_thousands": 1850.6,
+            "preliminary": true
+          }
+        ]
+      },
+      "CES5553110001": {
+        "title": "Lessors of real estate",
+        "source_url": "https://data.bls.gov/timeseries/CES5553110001",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 624.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 625.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 623.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 575.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 583.8,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 586.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 592.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 595.5,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 595.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 595.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 592.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 595.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 596.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 594.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 594.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 598.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 594.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 597.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 598.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 599.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 602.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 605.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 609.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 613.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 601.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 612.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 610.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 607.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 609.1,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 609.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 612.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 614.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 620.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 622.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 624.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 626.0,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 625.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 626.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 627.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 631.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 630.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 629.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 628.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 627.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 626.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 628.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 629.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 629.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 630.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 632.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 633.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 632.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 631.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 633.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 635.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 636.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 636.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 636.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 635.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 635.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 635.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 635.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 635.9,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 635.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 634.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 632.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 630.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 627.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 626.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 623.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 623.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 622.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 624.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 622.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 620.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 621.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 617.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 616.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 615.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 614.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 614.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 614.6,
+            "preliminary": true
+          }
+        ]
+      },
+      "CES5553120001": {
+        "title": "Offices of real estate agents and brokers",
+        "source_url": "https://data.bls.gov/timeseries/CES5553120001",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 365.5,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 366.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 366.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 340.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 349.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 354.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 355.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 356.5,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 359.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 363.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 366.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 369.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 372.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 373.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 376.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 383.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 386.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 391.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 396.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 400.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 400.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 403.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 404.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 404.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 405.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 407.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 410.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 411.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 413.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 413.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 410.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 408.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 408.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 408.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 409.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 407.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 407.0,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 406.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 405.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 406.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 402.8,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 402.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 403.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 403.8,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 404.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 403.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 402.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 403.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 402.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 399.4,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 397.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 391.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 392.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 390.1,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 388.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 386.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 385.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 385.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 385.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 381.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 378.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 381.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 379.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 380.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 379.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 378.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 379.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 380.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 380.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 380.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 382.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 384.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 380.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 381.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 379.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 379.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 379.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 378.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 375.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 374.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 372.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 375.2,
+            "preliminary": true
+          }
+        ]
+      },
+      "CES5553130001": {
+        "title": "Activities related to real estate",
+        "source_url": "https://data.bls.gov/timeseries/CES5553130001",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 749.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 759.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 754.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 722.2,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 719.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 727.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 726.2,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 732.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 737.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 740.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 743.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 745.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 743.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 745.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 748.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 749.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 757.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 759.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 764.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 766.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 767.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 770.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 772.4,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 774.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 775.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 777.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 783.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 791.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 794.1,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 797.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 794.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 799.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 805.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 808.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 809.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 811.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 814.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 816.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 813.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 818.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 815.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 816.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 817.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 820.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 819.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 821.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 825.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 829.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 829.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 827.7,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 829.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 828.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 832.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 833.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 836.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 838.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 839.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 839.1,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 839.6,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 840.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 845.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 844.2,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 843.7,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 843.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 845.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 846.7,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 846.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 845.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 846.9,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 849.0,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 850.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 853.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 847.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 850.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 851.5,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 851.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 852.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 849.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 856.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 856.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 857.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 859.2,
+            "preliminary": true
+          }
+        ]
+      },
+      "CES5553131101": {
+        "title": "Residential property managers",
+        "source_url": "https://data.bls.gov/timeseries/CES5553131101",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 478.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 481.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 479.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 461.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 460.1,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 463.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 462.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 466.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 469.9,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 473.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 475.3,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 476.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 470.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 473.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 476.3,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 478.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 482.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 482.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 485.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 486.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 488.2,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 490.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 489.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 489.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 490.3,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 491.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 494.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 497.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 499.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 502.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 501.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 506.5,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 509.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 512.6,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 515.2,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 518.3,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 520.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 522.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 522.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 525.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 522.6,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 523.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 524.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 527.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 527.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 527.1,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 531.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 534.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 535.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 537.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 539.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 540.1,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 542.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 543.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 545.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 545.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 545.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 545.9,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 545.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 544.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 545.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 545.7,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 546.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 546.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 547.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 548.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 548.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 548.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 548.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 548.5,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 549.9,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 551.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 544.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 548.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 549.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 550.2,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 550.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 548.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 554.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 555.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 556.7,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 557.8,
+            "preliminary": true
+          }
+        ]
+      },
+      "CES5553131201": {
+        "title": "Nonresidential property managers",
+        "source_url": "https://data.bls.gov/timeseries/CES5553131201",
+        "observations": [
+          {
+            "month": "2020-01",
+            "jobs_thousands": 170.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-02",
+            "jobs_thousands": 172.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-03",
+            "jobs_thousands": 170.8,
+            "preliminary": false
+          },
+          {
+            "month": "2020-04",
+            "jobs_thousands": 161.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-05",
+            "jobs_thousands": 161.4,
+            "preliminary": false
+          },
+          {
+            "month": "2020-06",
+            "jobs_thousands": 163.6,
+            "preliminary": false
+          },
+          {
+            "month": "2020-07",
+            "jobs_thousands": 162.2,
+            "preliminary": false
+          },
+          {
+            "month": "2020-08",
+            "jobs_thousands": 161.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-09",
+            "jobs_thousands": 161.0,
+            "preliminary": false
+          },
+          {
+            "month": "2020-10",
+            "jobs_thousands": 161.7,
+            "preliminary": false
+          },
+          {
+            "month": "2020-11",
+            "jobs_thousands": 161.9,
+            "preliminary": false
+          },
+          {
+            "month": "2020-12",
+            "jobs_thousands": 160.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-01",
+            "jobs_thousands": 160.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-02",
+            "jobs_thousands": 160.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-03",
+            "jobs_thousands": 160.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-04",
+            "jobs_thousands": 161.0,
+            "preliminary": false
+          },
+          {
+            "month": "2021-05",
+            "jobs_thousands": 162.5,
+            "preliminary": false
+          },
+          {
+            "month": "2021-06",
+            "jobs_thousands": 162.7,
+            "preliminary": false
+          },
+          {
+            "month": "2021-07",
+            "jobs_thousands": 162.8,
+            "preliminary": false
+          },
+          {
+            "month": "2021-08",
+            "jobs_thousands": 163.6,
+            "preliminary": false
+          },
+          {
+            "month": "2021-09",
+            "jobs_thousands": 162.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-10",
+            "jobs_thousands": 162.1,
+            "preliminary": false
+          },
+          {
+            "month": "2021-11",
+            "jobs_thousands": 162.9,
+            "preliminary": false
+          },
+          {
+            "month": "2021-12",
+            "jobs_thousands": 163.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-01",
+            "jobs_thousands": 165.0,
+            "preliminary": false
+          },
+          {
+            "month": "2022-02",
+            "jobs_thousands": 165.1,
+            "preliminary": false
+          },
+          {
+            "month": "2022-03",
+            "jobs_thousands": 166.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-04",
+            "jobs_thousands": 171.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-05",
+            "jobs_thousands": 170.4,
+            "preliminary": false
+          },
+          {
+            "month": "2022-06",
+            "jobs_thousands": 171.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-07",
+            "jobs_thousands": 171.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-08",
+            "jobs_thousands": 172.8,
+            "preliminary": false
+          },
+          {
+            "month": "2022-09",
+            "jobs_thousands": 174.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-10",
+            "jobs_thousands": 174.7,
+            "preliminary": false
+          },
+          {
+            "month": "2022-11",
+            "jobs_thousands": 172.9,
+            "preliminary": false
+          },
+          {
+            "month": "2022-12",
+            "jobs_thousands": 172.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-01",
+            "jobs_thousands": 171.8,
+            "preliminary": false
+          },
+          {
+            "month": "2023-02",
+            "jobs_thousands": 172.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-03",
+            "jobs_thousands": 171.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-04",
+            "jobs_thousands": 173.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-05",
+            "jobs_thousands": 173.9,
+            "preliminary": false
+          },
+          {
+            "month": "2023-06",
+            "jobs_thousands": 171.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-07",
+            "jobs_thousands": 172.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-08",
+            "jobs_thousands": 171.2,
+            "preliminary": false
+          },
+          {
+            "month": "2023-09",
+            "jobs_thousands": 170.7,
+            "preliminary": false
+          },
+          {
+            "month": "2023-10",
+            "jobs_thousands": 172.5,
+            "preliminary": false
+          },
+          {
+            "month": "2023-11",
+            "jobs_thousands": 172.4,
+            "preliminary": false
+          },
+          {
+            "month": "2023-12",
+            "jobs_thousands": 173.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-01",
+            "jobs_thousands": 173.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-02",
+            "jobs_thousands": 172.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-03",
+            "jobs_thousands": 172.7,
+            "preliminary": false
+          },
+          {
+            "month": "2024-04",
+            "jobs_thousands": 171.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-05",
+            "jobs_thousands": 171.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-06",
+            "jobs_thousands": 170.2,
+            "preliminary": false
+          },
+          {
+            "month": "2024-07",
+            "jobs_thousands": 172.5,
+            "preliminary": false
+          },
+          {
+            "month": "2024-08",
+            "jobs_thousands": 173.0,
+            "preliminary": false
+          },
+          {
+            "month": "2024-09",
+            "jobs_thousands": 172.3,
+            "preliminary": false
+          },
+          {
+            "month": "2024-10",
+            "jobs_thousands": 173.1,
+            "preliminary": false
+          },
+          {
+            "month": "2024-11",
+            "jobs_thousands": 173.8,
+            "preliminary": false
+          },
+          {
+            "month": "2024-12",
+            "jobs_thousands": 173.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-01",
+            "jobs_thousands": 174.6,
+            "preliminary": false
+          },
+          {
+            "month": "2025-02",
+            "jobs_thousands": 174.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-03",
+            "jobs_thousands": 173.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-04",
+            "jobs_thousands": 174.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-05",
+            "jobs_thousands": 175.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-06",
+            "jobs_thousands": 175.4,
+            "preliminary": false
+          },
+          {
+            "month": "2025-07",
+            "jobs_thousands": 174.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-08",
+            "jobs_thousands": 174.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-09",
+            "jobs_thousands": 174.8,
+            "preliminary": false
+          },
+          {
+            "month": "2025-10",
+            "jobs_thousands": 176.1,
+            "preliminary": false
+          },
+          {
+            "month": "2025-11",
+            "jobs_thousands": 175.3,
+            "preliminary": false
+          },
+          {
+            "month": "2025-12",
+            "jobs_thousands": 177.0,
+            "preliminary": false
+          },
+          {
+            "month": "2026-01",
+            "jobs_thousands": 177.8,
+            "preliminary": false
+          },
+          {
+            "month": "2026-02",
+            "jobs_thousands": 178.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-03",
+            "jobs_thousands": 178.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-04",
+            "jobs_thousands": 178.1,
+            "preliminary": false
+          },
+          {
+            "month": "2026-05",
+            "jobs_thousands": 178.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-06",
+            "jobs_thousands": 177.4,
+            "preliminary": false
+          },
+          {
+            "month": "2026-07",
+            "jobs_thousands": 177.3,
+            "preliminary": false
+          },
+          {
+            "month": "2026-08",
+            "jobs_thousands": 177.6,
+            "preliminary": false
+          },
+          {
+            "month": "2026-09",
+            "jobs_thousands": 176.9,
+            "preliminary": false
+          },
+          {
+            "month": "2026-10",
+            "jobs_thousands": 176.8,
+            "preliminary": true
+          }
+        ]
+      }
+    },
+    "observations": [
+      {
+        "month": "2020-01",
+        "jobs_thousands": 1745.0,
+        "preliminary": false
+      },
+      {
+        "month": "2020-02",
+        "jobs_thousands": 1755.7,
+        "preliminary": false
+      },
+      {
+        "month": "2020-03",
+        "jobs_thousands": 1742.1,
+        "preliminary": false
+      },
+      {
+        "month": "2020-04",
+        "jobs_thousands": 1637.6,
+        "preliminary": false
+      },
+      {
+        "month": "2020-05",
+        "jobs_thousands": 1652.2,
+        "preliminary": false
+      },
+      {
+        "month": "2020-06",
+        "jobs_thousands": 1667.5,
+        "preliminary": false
+      },
+      {
+        "month": "2020-07",
+        "jobs_thousands": 1671.2,
+        "preliminary": false
+      },
+      {
+        "month": "2020-08",
+        "jobs_thousands": 1682.4,
+        "preliminary": false
+      },
+      {
+        "month": "2020-09",
+        "jobs_thousands": 1692.1,
+        "preliminary": false
+      },
+      {
+        "month": "2020-10",
+        "jobs_thousands": 1697.4,
+        "preliminary": false
+      },
+      {
+        "month": "2020-11",
+        "jobs_thousands": 1703.0,
+        "preliminary": false
+      },
+      {
+        "month": "2020-12",
+        "jobs_thousands": 1709.7,
+        "preliminary": false
+      },
+      {
+        "month": "2021-01",
+        "jobs_thousands": 1709.1,
+        "preliminary": false
+      },
+      {
+        "month": "2021-02",
+        "jobs_thousands": 1708.1,
+        "preliminary": false
+      },
+      {
+        "month": "2021-03",
+        "jobs_thousands": 1716.6,
+        "preliminary": false
+      },
+      {
+        "month": "2021-04",
+        "jobs_thousands": 1727.6,
+        "preliminary": false
+      },
+      {
+        "month": "2021-05",
+        "jobs_thousands": 1738.9,
+        "preliminary": false
+      },
+      {
+        "month": "2021-06",
+        "jobs_thousands": 1750.3,
+        "preliminary": false
+      },
+      {
+        "month": "2021-07",
+        "jobs_thousands": 1761.1,
+        "preliminary": false
+      },
+      {
+        "month": "2021-08",
+        "jobs_thousands": 1769.2,
+        "preliminary": false
+      },
+      {
+        "month": "2021-09",
+        "jobs_thousands": 1774.4,
+        "preliminary": false
+      },
+      {
+        "month": "2021-10",
+        "jobs_thousands": 1780.9,
+        "preliminary": false
+      },
+      {
+        "month": "2021-11",
+        "jobs_thousands": 1787.3,
+        "preliminary": false
+      },
+      {
+        "month": "2021-12",
+        "jobs_thousands": 1793.6,
+        "preliminary": false
+      },
+      {
+        "month": "2022-01",
+        "jobs_thousands": 1780.0,
+        "preliminary": false
+      },
+      {
+        "month": "2022-02",
+        "jobs_thousands": 1792.4,
+        "preliminary": false
+      },
+      {
+        "month": "2022-03",
+        "jobs_thousands": 1803.0,
+        "preliminary": false
+      },
+      {
+        "month": "2022-04",
+        "jobs_thousands": 1808.4,
+        "preliminary": false
+      },
+      {
+        "month": "2022-05",
+        "jobs_thousands": 1816.2,
+        "preliminary": false
+      },
+      {
+        "month": "2022-06",
+        "jobs_thousands": 1820.8,
+        "preliminary": false
+      },
+      {
+        "month": "2022-07",
+        "jobs_thousands": 1818.6,
+        "preliminary": false
+      },
+      {
+        "month": "2022-08",
+        "jobs_thousands": 1824.7,
+        "preliminary": false
+      },
+      {
+        "month": "2022-09",
+        "jobs_thousands": 1837.2,
+        "preliminary": false
+      },
+      {
+        "month": "2022-10",
+        "jobs_thousands": 1840.3,
+        "preliminary": false
+      },
+      {
+        "month": "2022-11",
+        "jobs_thousands": 1844.3,
+        "preliminary": false
+      },
+      {
+        "month": "2022-12",
+        "jobs_thousands": 1846.6,
+        "preliminary": false
+      },
+      {
+        "month": "2023-01",
+        "jobs_thousands": 1845.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-02",
+        "jobs_thousands": 1847.5,
+        "preliminary": false
+      },
+      {
+        "month": "2023-03",
+        "jobs_thousands": 1845.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-04",
+        "jobs_thousands": 1859.2,
+        "preliminary": false
+      },
+      {
+        "month": "2023-05",
+        "jobs_thousands": 1848.1,
+        "preliminary": false
+      },
+      {
+        "month": "2023-06",
+        "jobs_thousands": 1847.4,
+        "preliminary": false
+      },
+      {
+        "month": "2023-07",
+        "jobs_thousands": 1850.0,
+        "preliminary": false
+      },
+      {
+        "month": "2023-08",
+        "jobs_thousands": 1851.8,
+        "preliminary": false
+      },
+      {
+        "month": "2023-09",
+        "jobs_thousands": 1852.7,
+        "preliminary": false
+      },
+      {
+        "month": "2023-10",
+        "jobs_thousands": 1854.1,
+        "preliminary": false
+      },
+      {
+        "month": "2023-11",
+        "jobs_thousands": 1856.1,
+        "preliminary": false
+      },
+      {
+        "month": "2023-12",
+        "jobs_thousands": 1862.3,
+        "preliminary": false
+      },
+      {
+        "month": "2024-01",
+        "jobs_thousands": 1860.6,
+        "preliminary": false
+      },
+      {
+        "month": "2024-02",
+        "jobs_thousands": 1858.2,
+        "preliminary": false
+      },
+      {
+        "month": "2024-03",
+        "jobs_thousands": 1859.6,
+        "preliminary": false
+      },
+      {
+        "month": "2024-04",
+        "jobs_thousands": 1855.6,
+        "preliminary": false
+      },
+      {
+        "month": "2024-05",
+        "jobs_thousands": 1857.8,
+        "preliminary": false
+      },
+      {
+        "month": "2024-06",
+        "jobs_thousands": 1858.7,
+        "preliminary": false
+      },
+      {
+        "month": "2024-07",
+        "jobs_thousands": 1861.2,
+        "preliminary": false
+      },
+      {
+        "month": "2024-08",
+        "jobs_thousands": 1861.6,
+        "preliminary": false
+      },
+      {
+        "month": "2024-09",
+        "jobs_thousands": 1861.5,
+        "preliminary": false
+      },
+      {
+        "month": "2024-10",
+        "jobs_thousands": 1861.0,
+        "preliminary": false
+      },
+      {
+        "month": "2024-11",
+        "jobs_thousands": 1859.2,
+        "preliminary": false
+      },
+      {
+        "month": "2024-12",
+        "jobs_thousands": 1857.6,
+        "preliminary": false
+      },
+      {
+        "month": "2025-01",
+        "jobs_thousands": 1857.4,
+        "preliminary": false
+      },
+      {
+        "month": "2025-02",
+        "jobs_thousands": 1859.1,
+        "preliminary": false
+      },
+      {
+        "month": "2025-03",
+        "jobs_thousands": 1859.3,
+        "preliminary": false
+      },
+      {
+        "month": "2025-04",
+        "jobs_thousands": 1861.3,
+        "preliminary": false
+      },
+      {
+        "month": "2025-05",
+        "jobs_thousands": 1860.5,
+        "preliminary": false
+      },
+      {
+        "month": "2025-06",
+        "jobs_thousands": 1858.3,
+        "preliminary": false
+      },
+      {
+        "month": "2025-07",
+        "jobs_thousands": 1855.7,
+        "preliminary": false
+      },
+      {
+        "month": "2025-08",
+        "jobs_thousands": 1853.6,
+        "preliminary": false
+      },
+      {
+        "month": "2025-09",
+        "jobs_thousands": 1853.1,
+        "preliminary": false
+      },
+      {
+        "month": "2025-10",
+        "jobs_thousands": 1852.7,
+        "preliminary": false
+      },
+      {
+        "month": "2025-11",
+        "jobs_thousands": 1856.2,
+        "preliminary": false
+      },
+      {
+        "month": "2025-12",
+        "jobs_thousands": 1860.3,
+        "preliminary": false
+      },
+      {
+        "month": "2026-01",
+        "jobs_thousands": 1848.5,
+        "preliminary": false
+      },
+      {
+        "month": "2026-02",
+        "jobs_thousands": 1853.7,
+        "preliminary": false
+      },
+      {
+        "month": "2026-03",
+        "jobs_thousands": 1850.6,
+        "preliminary": false
+      },
+      {
+        "month": "2026-04",
+        "jobs_thousands": 1849.8,
+        "preliminary": false
+      },
+      {
+        "month": "2026-05",
+        "jobs_thousands": 1847.9,
+        "preliminary": false
+      },
+      {
+        "month": "2026-06",
+        "jobs_thousands": 1845.4,
+        "preliminary": false
+      },
+      {
+        "month": "2026-07",
+        "jobs_thousands": 1846.4,
+        "preliminary": false
+      },
+      {
+        "month": "2026-08",
+        "jobs_thousands": 1846.6,
+        "preliminary": false
+      },
+      {
+        "month": "2026-09",
+        "jobs_thousands": 1845.4,
+        "preliminary": false
+      },
+      {
+        "month": "2026-10",
+        "jobs_thousands": 1850.0,
+        "preliminary": true
+      },
+      {
+        "month": "2026-11",
+        "jobs_thousands": 1850.6,
+        "preliminary": true
+      }
+    ],
+    "retrieved_at": "2026-12-17T22:25:34Z",
+    "method": "BLS Public Data API (CES, seasonally adjusted)"
   }
 }
