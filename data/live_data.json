@@ -960,5 +960,489 @@
     "total_population": 341784857,
     "population_65_plus": 64617088,
     "share_65_plus_pct": 18.9
+  },
+  "ces_elderly": {
+    "series_id": "CES6562412001",
+    "title": "All employees, services for the elderly and persons with disabilities (thousands, seasonally adjusted)",
+    "source_url": "https://data.bls.gov/timeseries/CES6562412001",
+    "retrieved_at": "2026-12-17T19:53:04Z",
+    "method": "BLS Public Data API",
+    "observations": [
+      {
+        "month": "2020-01",
+        "jobs_thousands": 2059.5,
+        "preliminary": false
+      },
+      {
+        "month": "2020-02",
+        "jobs_thousands": 2076.6,
+        "preliminary": false
+      },
+      {
+        "month": "2020-03",
+        "jobs_thousands": 2076.7,
+        "preliminary": false
+      },
+      {
+        "month": "2020-04",
+        "jobs_thousands": 1896.3,
+        "preliminary": false
+      },
+      {
+        "month": "2020-05",
+        "jobs_thousands": 1912.4,
+        "preliminary": false
+      },
+      {
+        "month": "2020-06",
+        "jobs_thousands": 1934.7,
+        "preliminary": false
+      },
+      {
+        "month": "2020-07",
+        "jobs_thousands": 1954.8,
+        "preliminary": false
+      },
+      {
+        "month": "2020-08",
+        "jobs_thousands": 1971.6,
+        "preliminary": false
+      },
+      {
+        "month": "2020-09",
+        "jobs_thousands": 1983.6,
+        "preliminary": false
+      },
+      {
+        "month": "2020-10",
+        "jobs_thousands": 2001.9,
+        "preliminary": false
+      },
+      {
+        "month": "2020-11",
+        "jobs_thousands": 2018.5,
+        "preliminary": false
+      },
+      {
+        "month": "2020-12",
+        "jobs_thousands": 2019.5,
+        "preliminary": false
+      },
+      {
+        "month": "2021-01",
+        "jobs_thousands": 2023.8,
+        "preliminary": false
+      },
+      {
+        "month": "2021-02",
+        "jobs_thousands": 2036.0,
+        "preliminary": false
+      },
+      {
+        "month": "2021-03",
+        "jobs_thousands": 2053.1,
+        "preliminary": false
+      },
+      {
+        "month": "2021-04",
+        "jobs_thousands": 2069.1,
+        "preliminary": false
+      },
+      {
+        "month": "2021-05",
+        "jobs_thousands": 2066.0,
+        "preliminary": false
+      },
+      {
+        "month": "2021-06",
+        "jobs_thousands": 2065.7,
+        "preliminary": false
+      },
+      {
+        "month": "2021-07",
+        "jobs_thousands": 2070.9,
+        "preliminary": false
+      },
+      {
+        "month": "2021-08",
+        "jobs_thousands": 2076.5,
+        "preliminary": false
+      },
+      {
+        "month": "2021-09",
+        "jobs_thousands": 2082.3,
+        "preliminary": false
+      },
+      {
+        "month": "2021-10",
+        "jobs_thousands": 2090.2,
+        "preliminary": false
+      },
+      {
+        "month": "2021-11",
+        "jobs_thousands": 2095.4,
+        "preliminary": false
+      },
+      {
+        "month": "2021-12",
+        "jobs_thousands": 2107.3,
+        "preliminary": false
+      },
+      {
+        "month": "2022-01",
+        "jobs_thousands": 2085.9,
+        "preliminary": false
+      },
+      {
+        "month": "2022-02",
+        "jobs_thousands": 2102.7,
+        "preliminary": false
+      },
+      {
+        "month": "2022-03",
+        "jobs_thousands": 2119.1,
+        "preliminary": false
+      },
+      {
+        "month": "2022-04",
+        "jobs_thousands": 2126.6,
+        "preliminary": false
+      },
+      {
+        "month": "2022-05",
+        "jobs_thousands": 2134.8,
+        "preliminary": false
+      },
+      {
+        "month": "2022-06",
+        "jobs_thousands": 2143.4,
+        "preliminary": false
+      },
+      {
+        "month": "2022-07",
+        "jobs_thousands": 2158.4,
+        "preliminary": false
+      },
+      {
+        "month": "2022-08",
+        "jobs_thousands": 2166.4,
+        "preliminary": false
+      },
+      {
+        "month": "2022-09",
+        "jobs_thousands": 2182.3,
+        "preliminary": false
+      },
+      {
+        "month": "2022-10",
+        "jobs_thousands": 2190.5,
+        "preliminary": false
+      },
+      {
+        "month": "2022-11",
+        "jobs_thousands": 2209.8,
+        "preliminary": false
+      },
+      {
+        "month": "2022-12",
+        "jobs_thousands": 2227.0,
+        "preliminary": false
+      },
+      {
+        "month": "2023-01",
+        "jobs_thousands": 2241.0,
+        "preliminary": false
+      },
+      {
+        "month": "2023-02",
+        "jobs_thousands": 2252.9,
+        "preliminary": false
+      },
+      {
+        "month": "2023-03",
+        "jobs_thousands": 2264.1,
+        "preliminary": false
+      },
+      {
+        "month": "2023-04",
+        "jobs_thousands": 2278.7,
+        "preliminary": false
+      },
+      {
+        "month": "2023-05",
+        "jobs_thousands": 2292.8,
+        "preliminary": false
+      },
+      {
+        "month": "2023-06",
+        "jobs_thousands": 2307.5,
+        "preliminary": false
+      },
+      {
+        "month": "2023-07",
+        "jobs_thousands": 2321.9,
+        "preliminary": false
+      },
+      {
+        "month": "2023-08",
+        "jobs_thousands": 2340.7,
+        "preliminary": false
+      },
+      {
+        "month": "2023-09",
+        "jobs_thousands": 2361.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-10",
+        "jobs_thousands": 2379.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-11",
+        "jobs_thousands": 2392.3,
+        "preliminary": false
+      },
+      {
+        "month": "2023-12",
+        "jobs_thousands": 2408.4,
+        "preliminary": false
+      },
+      {
+        "month": "2024-01",
+        "jobs_thousands": 2422.5,
+        "preliminary": false
+      },
+      {
+        "month": "2024-02",
+        "jobs_thousands": 2443.2,
+        "preliminary": false
+      },
+      {
+        "month": "2024-03",
+        "jobs_thousands": 2453.5,
+        "preliminary": false
+      },
+      {
+        "month": "2024-04",
+        "jobs_thousands": 2468.9,
+        "preliminary": false
+      },
+      {
+        "month": "2024-05",
+        "jobs_thousands": 2485.0,
+        "preliminary": false
+      },
+      {
+        "month": "2024-06",
+        "jobs_thousands": 2506.2,
+        "preliminary": false
+      },
+      {
+        "month": "2024-07",
+        "jobs_thousands": 2518.6,
+        "preliminary": false
+      },
+      {
+        "month": "2024-08",
+        "jobs_thousands": 2542.5,
+        "preliminary": false
+      },
+      {
+        "month": "2024-09",
+        "jobs_thousands": 2561.1,
+        "preliminary": false
+      },
+      {
+        "month": "2024-10",
+        "jobs_thousands": 2577.6,
+        "preliminary": false
+      },
+      {
+        "month": "2024-11",
+        "jobs_thousands": 2596.4,
+        "preliminary": false
+      },
+      {
+        "month": "2024-12",
+        "jobs_thousands": 2618.5,
+        "preliminary": false
+      },
+      {
+        "month": "2025-01",
+        "jobs_thousands": 2640.6,
+        "preliminary": false
+      },
+      {
+        "month": "2025-02",
+        "jobs_thousands": 2652.6,
+        "preliminary": false
+      },
+      {
+        "month": "2025-03",
+        "jobs_thousands": 2669.2,
+        "preliminary": false
+      },
+      {
+        "month": "2025-04",
+        "jobs_thousands": 2778.8,
+        "preliminary": false
+      },
+      {
+        "month": "2025-05",
+        "jobs_thousands": 2801.8,
+        "preliminary": false
+      },
+      {
+        "month": "2025-06",
+        "jobs_thousands": 2823.7,
+        "preliminary": false
+      },
+      {
+        "month": "2025-07",
+        "jobs_thousands": 2849.1,
+        "preliminary": false
+      },
+      {
+        "month": "2025-08",
+        "jobs_thousands": 2858.6,
+        "preliminary": false
+      },
+      {
+        "month": "2025-09",
+        "jobs_thousands": 2873.7,
+        "preliminary": false
+      },
+      {
+        "month": "2025-10",
+        "jobs_thousands": 2886.6,
+        "preliminary": false
+      },
+      {
+        "month": "2025-11",
+        "jobs_thousands": 2892.5,
+        "preliminary": false
+      },
+      {
+        "month": "2025-12",
+        "jobs_thousands": 2899.4,
+        "preliminary": false
+      },
+      {
+        "month": "2026-01",
+        "jobs_thousands": 2931.0,
+        "preliminary": false
+      },
+      {
+        "month": "2026-02",
+        "jobs_thousands": 2943.6,
+        "preliminary": false
+      },
+      {
+        "month": "2026-03",
+        "jobs_thousands": 2953.5,
+        "preliminary": false
+      },
+      {
+        "month": "2026-04",
+        "jobs_thousands": 2975.7,
+        "preliminary": false
+      },
+      {
+        "month": "2026-05",
+        "jobs_thousands": 2976.6,
+        "preliminary": false
+      },
+      {
+        "month": "2026-06",
+        "jobs_thousands": 2986.6,
+        "preliminary": false
+      },
+      {
+        "month": "2026-07",
+        "jobs_thousands": 2989.6,
+        "preliminary": false
+      },
+      {
+        "month": "2026-08",
+        "jobs_thousands": 3000.1,
+        "preliminary": false
+      },
+      {
+        "month": "2026-09",
+        "jobs_thousands": 3008.7,
+        "preliminary": false
+      },
+      {
+        "month": "2026-10",
+        "jobs_thousands": 3022.8,
+        "preliminary": true
+      }
+    ]
+  },
+  "roles": {
+    "year": 2025,
+    "industry": "Home health care services (NAICS 6216)",
+    "source_url": "https://www.bls.gov/oes/current/naics4_621600.htm",
+    "retrieved_at": "2026-12-17T19:53:08Z",
+    "method": "BLS Public Data API, OEWS industry-specific estimates",
+    "roles": [
+      {
+        "soc": "43-6013",
+        "role": "Medical secretaries and administrative assistants",
+        "employment": 22280.0,
+        "hourly_median": 22.52,
+        "annual_median": 46850.0,
+        "annual_mean": 47770.0
+      },
+      {
+        "soc": "43-3021",
+        "role": "Billing and posting clerks",
+        "employment": 6620.0,
+        "hourly_median": 22.89,
+        "annual_median": 47610.0,
+        "annual_mean": 49650.0
+      },
+      {
+        "soc": "43-4051",
+        "role": "Customer service representatives",
+        "employment": 7180.0,
+        "hourly_median": 21.97,
+        "annual_median": 45700.0,
+        "annual_mean": 48240.0
+      },
+      {
+        "soc": "43-4171",
+        "role": "Receptionists and information clerks",
+        "employment": 3240.0,
+        "hourly_median": 19.12,
+        "annual_median": 39760.0,
+        "annual_mean": 40800.0
+      },
+      {
+        "soc": "29-2072",
+        "role": "Medical records specialists",
+        "employment": 4780.0,
+        "hourly_median": 23.32,
+        "annual_median": 48510.0,
+        "annual_mean": 52420.0
+      },
+      {
+        "soc": "43-9061",
+        "role": "Office clerks, general",
+        "employment": 19040.0,
+        "hourly_median": 21.44,
+        "annual_median": 44600.0,
+        "annual_mean": 44590.0
+      },
+      {
+        "soc": "43-1011",
+        "role": "First-line supervisors of office and administrative support workers",
+        "employment": 9690.0,
+        "hourly_median": 30.81,
+        "annual_median": 64090.0,
+        "annual_mean": 70290.0
+      }
+    ]
   }
 }
