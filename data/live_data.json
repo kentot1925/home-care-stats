@@ -3,8 +3,8 @@
     "series_id": "CES6562160001",
     "title": "All employees, home health care services (thousands, seasonally adjusted)",
     "source_url": "https://data.bls.gov/timeseries/CES6562160001",
-    "retrieved_at": "2026-11-30T12:00:00Z",
-    "method": "seed: copied from FRED/BLS on Nov 30, 2026; replaced on first automatic run",
+    "retrieved_at": "2026-12-17T19:27:15Z",
+    "method": "BLS Public Data API",
     "observations": [
       {
         "month": "2020-01",
@@ -408,12 +408,17 @@
       },
       {
         "month": "2026-09",
-        "jobs_thousands": 1893.1,
-        "preliminary": true
+        "jobs_thousands": 1892.1,
+        "preliminary": false
       },
       {
         "month": "2026-10",
-        "jobs_thousands": 1903.6,
+        "jobs_thousands": 1903.2,
+        "preliminary": true
+      },
+      {
+        "month": "2026-11",
+        "jobs_thousands": 1906.8,
         "preliminary": true
       }
     ]
@@ -421,27 +426,539 @@
   "oews": {
     "year": 2025,
     "source_url": "https://www.bls.gov/oes/current/oes311120.htm",
-    "retrieved_at": "2026-11-30T12:00:00Z",
-    "method": "seed: national medians from the BLS Occupational Outlook Handbook; state data arrives on first automatic run",
+    "retrieved_at": "2026-12-17T19:27:19Z",
+    "method": "BLS Public Data API",
     "national": {
-      "employment": null,
-      "annual_mean": null,
-      "annual_median": 35800,
+      "employment": 4305810.0,
+      "hourly_mean": 17.36,
+      "annual_mean": 36120.0,
       "hourly_median": 17.21,
-      "annual_p10": 27040,
-      "annual_p90": 45040
+      "annual_p10": 27040.0,
+      "annual_median": 35800.0,
+      "annual_p90": 45040.0,
+      "location_quotient": null
     },
-    "states": []
+    "states": [
+      {
+        "fips": "01",
+        "abbr": "AL",
+        "state": "Alabama",
+        "employment": 20930.0,
+        "annual_mean": 28720.0,
+        "annual_median": 27840.0,
+        "hourly_median": 13.39,
+        "location_quotient": 0.36
+      },
+      {
+        "fips": "02",
+        "abbr": "AK",
+        "state": "Alaska",
+        "employment": 6530.0,
+        "annual_mean": 40450.0,
+        "annual_median": 39740.0,
+        "hourly_median": 19.11,
+        "location_quotient": 0.72
+      },
+      {
+        "fips": "04",
+        "abbr": "AZ",
+        "state": "Arizona",
+        "employment": 74540.0,
+        "annual_mean": 36440.0,
+        "annual_median": 36420.0,
+        "hourly_median": 17.51,
+        "location_quotient": 0.83
+      },
+      {
+        "fips": "05",
+        "abbr": "AR",
+        "state": "Arkansas",
+        "employment": 19840.0,
+        "annual_mean": 28100.0,
+        "annual_median": 27660.0,
+        "hourly_median": 13.3,
+        "location_quotient": 0.55
+      },
+      {
+        "fips": "06",
+        "abbr": "CA",
+        "state": "California",
+        "employment": 970150.0,
+        "annual_mean": 36420.0,
+        "annual_median": 34320.0,
+        "hourly_median": 16.5,
+        "location_quotient": 1.92
+      },
+      {
+        "fips": "08",
+        "abbr": "CO",
+        "state": "Colorado",
+        "employment": 44650.0,
+        "annual_mean": 40240.0,
+        "annual_median": 38540.0,
+        "hourly_median": 18.53,
+        "location_quotient": 0.56
+      },
+      {
+        "fips": "09",
+        "abbr": "CT",
+        "state": "Connecticut",
+        "employment": 49510.0,
+        "annual_mean": 40280.0,
+        "annual_median": 38990.0,
+        "hourly_median": 18.75,
+        "location_quotient": 1.05
+      },
+      {
+        "fips": "10",
+        "abbr": "DE",
+        "state": "Delaware",
+        "employment": 11820.0,
+        "annual_mean": 35300.0,
+        "annual_median": 34320.0,
+        "hourly_median": 16.5,
+        "location_quotient": 0.88
+      },
+      {
+        "fips": "11",
+        "abbr": "DC",
+        "state": "District of Columbia",
+        "employment": 12810.0,
+        "annual_mean": 42540.0,
+        "annual_median": 42700.0,
+        "hourly_median": 20.53,
+        "location_quotient": 0.66
+      },
+      {
+        "fips": "12",
+        "abbr": "FL",
+        "state": "Florida",
+        "employment": 90170.0,
+        "annual_mean": 34590.0,
+        "annual_median": 33800.0,
+        "hourly_median": 16.25,
+        "location_quotient": 0.33
+      },
+      {
+        "fips": "13",
+        "abbr": "GA",
+        "state": "Georgia",
+        "employment": 50870.0,
+        "annual_mean": 31040.0,
+        "annual_median": 29270.0,
+        "hourly_median": 14.07,
+        "location_quotient": 0.38
+      },
+      {
+        "fips": "15",
+        "abbr": "HI",
+        "state": "Hawaii",
+        "employment": 6150.0,
+        "annual_mean": 39160.0,
+        "annual_median": 38110.0,
+        "hourly_median": 18.32,
+        "location_quotient": 0.35
+      },
+      {
+        "fips": "16",
+        "abbr": "ID",
+        "state": "Idaho",
+        "employment": 20770.0,
+        "annual_mean": 34220.0,
+        "annual_median": 34790.0,
+        "hourly_median": 16.72,
+        "location_quotient": 0.87
+      },
+      {
+        "fips": "17",
+        "abbr": "IL",
+        "state": "Illinois",
+        "employment": 134100.0,
+        "annual_mean": 38210.0,
+        "annual_median": 38060.0,
+        "hourly_median": 18.3,
+        "location_quotient": 0.79
+      },
+      {
+        "fips": "18",
+        "abbr": "IN",
+        "state": "Indiana",
+        "employment": 57050.0,
+        "annual_mean": 34700.0,
+        "annual_median": 35060.0,
+        "hourly_median": 16.86,
+        "location_quotient": 0.64
+      },
+      {
+        "fips": "19",
+        "abbr": "IA",
+        "state": "Iowa",
+        "employment": 25800.0,
+        "annual_mean": 36940.0,
+        "annual_median": 36080.0,
+        "hourly_median": 17.34,
+        "location_quotient": 0.6
+      },
+      {
+        "fips": "20",
+        "abbr": "KS",
+        "state": "Kansas",
+        "employment": 25350.0,
+        "annual_mean": 32360.0,
+        "annual_median": 31260.0,
+        "hourly_median": 15.03,
+        "location_quotient": 0.64
+      },
+      {
+        "fips": "21",
+        "abbr": "KY",
+        "state": "Kentucky",
+        "employment": 31260.0,
+        "annual_mean": 38540.0,
+        "annual_median": 36440.0,
+        "hourly_median": 17.52,
+        "location_quotient": 0.56
+      },
+      {
+        "fips": "22",
+        "abbr": "LA",
+        "state": "Louisiana",
+        "employment": 45060.0,
+        "annual_mean": 24430.0,
+        "annual_median": 22520.0,
+        "hourly_median": 10.83,
+        "location_quotient": 0.84
+      },
+      {
+        "fips": "23",
+        "abbr": "ME",
+        "state": "Maine",
+        "employment": 18630.0,
+        "annual_mean": 40110.0,
+        "annual_median": 38580.0,
+        "hourly_median": 18.55,
+        "location_quotient": 1.05
+      },
+      {
+        "fips": "24",
+        "abbr": "MD",
+        "state": "Maryland",
+        "employment": 46560.0,
+        "annual_mean": 39510.0,
+        "annual_median": 38040.0,
+        "hourly_median": 18.29,
+        "location_quotient": 0.61
+      },
+      {
+        "fips": "25",
+        "abbr": "MA",
+        "state": "Massachusetts",
+        "employment": 117940.0,
+        "annual_mean": 42080.0,
+        "annual_median": 40910.0,
+        "hourly_median": 19.67,
+        "location_quotient": 1.17
+      },
+      {
+        "fips": "26",
+        "abbr": "MI",
+        "state": "Michigan",
+        "employment": 95020.0,
+        "annual_mean": 34890.0,
+        "annual_median": 35000.0,
+        "hourly_median": 16.83,
+        "location_quotient": 0.78
+      },
+      {
+        "fips": "27",
+        "abbr": "MN",
+        "state": "Minnesota",
+        "employment": 128680.0,
+        "annual_mean": 39780.0,
+        "annual_median": 38370.0,
+        "hourly_median": 18.45,
+        "location_quotient": 1.58
+      },
+      {
+        "fips": "28",
+        "abbr": "MS",
+        "state": "Mississippi",
+        "employment": 21800.0,
+        "annual_mean": 25380.0,
+        "annual_median": 23860.0,
+        "hourly_median": 11.47,
+        "location_quotient": 0.68
+      },
+      {
+        "fips": "29",
+        "abbr": "MO",
+        "state": "Missouri",
+        "employment": 94810.0,
+        "annual_mean": 34020.0,
+        "annual_median": 33080.0,
+        "hourly_median": 15.9,
+        "location_quotient": 1.17
+      },
+      {
+        "fips": "30",
+        "abbr": "MT",
+        "state": "Montana",
+        "employment": 10400.0,
+        "annual_mean": 36770.0,
+        "annual_median": 36630.0,
+        "hourly_median": 17.61,
+        "location_quotient": 0.73
+      },
+      {
+        "fips": "31",
+        "abbr": "NE",
+        "state": "Nebraska",
+        "employment": 13660.0,
+        "annual_mean": 36900.0,
+        "annual_median": 36150.0,
+        "hourly_median": 17.38,
+        "location_quotient": 0.48
+      },
+      {
+        "fips": "32",
+        "abbr": "NV",
+        "state": "Nevada",
+        "employment": 17940.0,
+        "annual_mean": 32480.0,
+        "annual_median": 33670.0,
+        "hourly_median": 16.19,
+        "location_quotient": 0.42
+      },
+      {
+        "fips": "33",
+        "abbr": "NH",
+        "state": "New Hampshire",
+        "employment": 9440.0,
+        "annual_mean": 40170.0,
+        "annual_median": 38760.0,
+        "hourly_median": 18.64,
+        "location_quotient": 0.5
+      },
+      {
+        "fips": "34",
+        "abbr": "NJ",
+        "state": "New Jersey",
+        "employment": 117080.0,
+        "annual_mean": 39690.0,
+        "annual_median": 37090.0,
+        "hourly_median": 17.83,
+        "location_quotient": 0.99
+      },
+      {
+        "fips": "35",
+        "abbr": "NM",
+        "state": "New Mexico",
+        "employment": 38910.0,
+        "annual_mean": 30120.0,
+        "annual_median": 28520.0,
+        "hourly_median": 13.71,
+        "location_quotient": 1.61
+      },
+      {
+        "fips": "36",
+        "abbr": "NY",
+        "state": "New York",
+        "employment": 663140.0,
+        "annual_mean": 41130.0,
+        "annual_median": 39620.0,
+        "hourly_median": 19.05,
+        "location_quotient": 2.47
+      },
+      {
+        "fips": "37",
+        "abbr": "NC",
+        "state": "North Carolina",
+        "employment": 58880.0,
+        "annual_mean": 32320.0,
+        "annual_median": 31240.0,
+        "hourly_median": 15.02,
+        "location_quotient": 0.43
+      },
+      {
+        "fips": "38",
+        "abbr": "ND",
+        "state": "North Dakota",
+        "employment": 7730.0,
+        "annual_mean": 41490.0,
+        "annual_median": 39440.0,
+        "hourly_median": 18.96,
+        "location_quotient": 0.65
+      },
+      {
+        "fips": "39",
+        "abbr": "OH",
+        "state": "Ohio",
+        "employment": 106940.0,
+        "annual_mean": 34190.0,
+        "annual_median": 34460.0,
+        "hourly_median": 16.57,
+        "location_quotient": 0.7
+      },
+      {
+        "fips": "40",
+        "abbr": "OK",
+        "state": "Oklahoma",
+        "employment": 20310.0,
+        "annual_mean": 28600.0,
+        "annual_median": 27710.0,
+        "hourly_median": 13.32,
+        "location_quotient": 0.43
+      },
+      {
+        "fips": "41",
+        "abbr": "OR",
+        "state": "Oregon",
+        "employment": 42330.0,
+        "annual_mean": 44650.0,
+        "annual_median": 44410.0,
+        "hourly_median": 21.35,
+        "location_quotient": 0.78
+      },
+      {
+        "fips": "42",
+        "abbr": "PA",
+        "state": "Pennsylvania",
+        "employment": 257370.0,
+        "annual_mean": 31460.0,
+        "annual_median": 29420.0,
+        "hourly_median": 14.14,
+        "location_quotient": 1.53
+      },
+      {
+        "fips": "44",
+        "abbr": "RI",
+        "state": "Rhode Island",
+        "employment": 7490.0,
+        "annual_mean": 42330.0,
+        "annual_median": 43680.0,
+        "hourly_median": 21.0,
+        "location_quotient": 0.54
+      },
+      {
+        "fips": "45",
+        "abbr": "SC",
+        "state": "South Carolina",
+        "employment": 40750.0,
+        "annual_mean": 30480.0,
+        "annual_median": 30110.0,
+        "hourly_median": 14.48,
+        "location_quotient": 0.64
+      },
+      {
+        "fips": "46",
+        "abbr": "SD",
+        "state": "South Dakota",
+        "employment": 4210.0,
+        "annual_mean": 39260.0,
+        "annual_median": 37740.0,
+        "hourly_median": 18.15,
+        "location_quotient": 0.33
+      },
+      {
+        "fips": "47",
+        "abbr": "TN",
+        "state": "Tennessee",
+        "employment": 35950.0,
+        "annual_mean": 33070.0,
+        "annual_median": 32130.0,
+        "hourly_median": 15.45,
+        "location_quotient": 0.4
+      },
+      {
+        "fips": "48",
+        "abbr": "TX",
+        "state": "Texas",
+        "employment": 329590.0,
+        "annual_mean": 26070.0,
+        "annual_median": 24230.0,
+        "hourly_median": 11.65,
+        "location_quotient": 0.85
+      },
+      {
+        "fips": "49",
+        "abbr": "UT",
+        "state": "Utah",
+        "employment": 17130.0,
+        "annual_mean": 36860.0,
+        "annual_median": 35880.0,
+        "hourly_median": 17.25,
+        "location_quotient": 0.36
+      },
+      {
+        "fips": "50",
+        "abbr": "VT",
+        "state": "Vermont",
+        "employment": 7700.0,
+        "annual_mean": 41300.0,
+        "annual_median": 41600.0,
+        "hourly_median": 20.0,
+        "location_quotient": 0.92
+      },
+      {
+        "fips": "51",
+        "abbr": "VA",
+        "state": "Virginia",
+        "employment": 70070.0,
+        "annual_mean": 32640.0,
+        "annual_median": 30300.0,
+        "hourly_median": 14.57,
+        "location_quotient": 0.62
+      },
+      {
+        "fips": "53",
+        "abbr": "WA",
+        "state": "Washington",
+        "employment": 103260.0,
+        "annual_mean": 48210.0,
+        "annual_median": 47730.0,
+        "hourly_median": 22.95,
+        "location_quotient": 1.05
+      },
+      {
+        "fips": "54",
+        "abbr": "WV",
+        "state": "West Virginia",
+        "employment": 18890.0,
+        "annual_mean": 27760.0,
+        "annual_median": 28010.0,
+        "hourly_median": 13.47,
+        "location_quotient": 0.97
+      },
+      {
+        "fips": "55",
+        "abbr": "WI",
+        "state": "Wisconsin",
+        "employment": 82430.0,
+        "annual_mean": 35370.0,
+        "annual_median": 36340.0,
+        "hourly_median": 17.47,
+        "location_quotient": 1.01
+      },
+      {
+        "fips": "56",
+        "abbr": "WY",
+        "state": "Wyoming",
+        "employment": 3410.0,
+        "annual_mean": 35810.0,
+        "annual_median": 33190.0,
+        "hourly_median": 15.96,
+        "location_quotient": 0.44
+      }
+    ]
   },
   "census": {
     "vintage": 2025,
     "reference_date": "July 1, 2025",
-    "source_url": "https://www.census.gov/quickfacts/fact/table/US/AGE775224",
-    "retrieved_at": "2026-11-30T12:00:00Z",
-    "method": "seed: Census QuickFacts V2025; replaced by the Census dataset file on first automatic run",
+    "source_url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/national/asrh/nc-est2025-agesex-res.csv",
+    "retrieved_at": "2026-12-17T19:27:32Z",
+    "method": "Census Bureau file NC-EST2025-AGESEX-RES (65+ is the sum of ages 65 and over)",
     "total_population": 341784857,
-    "population_65_plus": null,
+    "population_65_plus": 64617088,
     "share_65_plus_pct": 18.9
-  },
-  "status": {}
+  }
 }
