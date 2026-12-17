@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Build the static site in ./site from the data files.
+
+Reads:  data/live_data.json   (written by fetch_data.py)
+        data/status.json      (optional, written by fetch_data.py)
+        config/yearly_data.json (edited by hand once a year)
+Writes: site/index.html, site/data/*.csv, site/data/*.json
+
+The page is one self-contained HTML file with no external scripts or fonts,
+so it opens the same way from GitHub Pages, a web server or a laptop.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+import shutil
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "site"
+
+
+def load(path: Path, default=None):
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def write_csv(path: Path, rows: list[dict], fields: list[str]) -> None:
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def build(out: Path = SITE) -> Path:
+    live = load(ROOT / "data" / "live_data.json", {})
+    status = load(ROOT / "data" / "status.json", {})
+    yearly = load(ROOT / "config" / "yearly_data.json", {})
+
+    repo = os.environ.get("GITHUB_REPOSITORY", "")
+    payload = {
+        "live": live,
+        "status": status,
+        "yearly": yearly,
+        "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "refresh_url": f"https://github.com/{repo}/actions/workflows/update.yml" if repo else "",
+    }
+    # Safe to embed inside <script>: escape the characters HTML could act on.
+    blob = (json.dumps(payload, ensure_ascii=False)
+            .replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"))
+
+    template = (ROOT / "templates" / "index.html").read_text()
+    html = template.replace("/*__DATA__*/{}", blob)
+
+    if out.exists():
+        shutil.rmtree(out)
+    (out / "data").mkdir(parents=True)
+    (out / "index.html").write_text(html)
+    (out / ".nojekyll").write_text("")
+
+    ces = (live.get("ces") or {}).get("observations", [])
+    write_csv(out / "data" / "bls_home_health_jobs_monthly.csv", ces,
+              ["month", "jobs_thousands", "preliminary"])
+    states = (live.get("oews") or {}).get("states", [])
+    write_csv(out / "data" / "bls_aide_wages_by_state.csv", states,
+              ["state", "abbr", "fips", "employment", "annual_mean", "annual_median",
+               "hourly_median", "location_quotient"])
+    shutil.copy(ROOT / "data" / "live_data.json", out / "data" / "live_data.json")
+    shutil.copy(ROOT / "config" / "yearly_data.json", out / "data" / "yearly_data.json")
+    return out / "index.html"
+
+
+if __name__ == "__main__":
+    print(f"Built {build()}")
