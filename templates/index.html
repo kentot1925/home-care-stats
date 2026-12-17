@@ -108,9 +108,7 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
   <p class="summary" id="summary"></p>
   <div class="statusbar" id="statusbar">
     <span id="status-line"><span class="dot" id="status-dot"></span><span id="status-text">Loading data status…</span></span>
-    <a class="btn btn-primary" id="refresh-btn" href="#" hidden>Refresh data now</a>
-    <button class="btn" type="button" id="reload-btn">Reload page</button>
-    <p id="status-help"></p>
+    <p id="status-help">Updates automatically every morning from BLS and the Census Bureau. No action needed.</p>
   </div>
   <nav class="toc" aria-label="On this page">
     <a href="#numbers">By the numbers</a><a href="#spending">Spending</a><a href="#workforce">Workforce</a>
@@ -224,7 +222,7 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
 
 <section id="faq">
   <h2>Common questions</h2>
-  <details><summary>How do I get the latest numbers?</summary><p>You don’t need to do anything: the page checks BLS and the Census Bureau every day and rebuilds itself when they publish something new. To check right away, use “Refresh data now” at the top (it needs access to the GitHub repository), then reload the page after about two minutes.</p></details>
+  <details><summary>How do I get the latest numbers?</summary><p>You don’t need to do anything: the page checks BLS and the Census Bureau every day and rebuilds itself when they publish something new.</p></details>
   <details><summary>Why are there two different counts of home care workers?</summary><p>The monthly count covers every job at home health care businesses, including nurses, therapists and office staff, but leaves out aides who work for non-medical care agencies or for families. The aide count covers that one occupation in every industry. They measure different things, so neither is wrong.</p></details>
   <details><summary>What does this page leave out, and why?</summary><p>Anything without a free, official source: private market-size estimates, caregiver turnover rates and agency revenue benchmarks, which come from paid industry surveys.</p></details>
   <details><summary>What happens if a source is down?</summary><p>The page keeps the last good data for that source and says so in the status at the top and in the table above. It never replaces real figures with estimates.</p></details>
@@ -316,7 +314,7 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
       el("b", { text: fmt(yoyPct, "spct") }), " from a year earlier.");
   })();
 
-  // ---------- status bar + refresh
+  // ---------- status bar
   (function () {
     var keys = ["ces", "oews", "census"];
     var failed = keys.filter(function (k) { return S[k] && S[k].ok === false; });
@@ -325,14 +323,6 @@ footer { padding: 24px 0 0; font-size: 0.82rem; color: var(--muted); }
     if (!runAt) { dot.style.background = "var(--muted)"; txt.textContent = "Showing saved data. Automatic checks haven’t run yet."; }
     else if (failed.length) { dot.style.background = "var(--warn)"; txt.textContent = "Last checked " + dateTime(runAt) + ". " + failed.length + " source" + (failed.length > 1 ? "s" : "") + " couldn’t be reached; showing the last good data for " + (failed.length > 1 ? "them" : "it") + "."; }
     else { dot.style.background = "var(--ok)"; txt.textContent = "Data checked " + dateTime(runAt) + ". All automatic sources are current."; }
-    var btn = document.getElementById("refresh-btn"), help = document.getElementById("status-help");
-    if (safeHref(D.refresh_url)) {
-      btn.href = D.refresh_url; btn.target = "_blank"; btn.rel = "noopener"; btn.hidden = false;
-      help.textContent = "The page checks BLS and the Census Bureau every day on its own. To check now, choose Refresh data now, then Run workflow on GitHub, and reload this page after about two minutes.";
-    } else {
-      help.textContent = "This copy isn’t connected to GitHub. Run scripts/fetch_data.py and scripts/build_site.py to refresh it.";
-    }
-    document.getElementById("reload-btn").addEventListener("click", function () { location.reload(); });
   })();
 
   // ---------- headline cards

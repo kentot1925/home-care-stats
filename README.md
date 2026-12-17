@@ -17,9 +17,9 @@ If a source is down or returns something that fails a sanity check, the page kee
 
 From then on it runs every morning by itself.
 
-## Refreshing on demand
+## Updates
 
-The page has a **Refresh data now** button. It opens the workflow on GitHub; choose **Run workflow**, wait about two minutes, then reload the page. Anyone with write access to the repository can do this.
+The page updates itself every morning. There is no button to press. To force an update anyway, the repository owner can open **Actions → Update home care statistics → Run workflow** on GitHub.
 
 ## Updating the yearly figures
 
