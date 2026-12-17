@@ -205,17 +205,6 @@
     "next_edition": "2026–36 projections",
     "next_due": "2027-09-15"
   },
-  "re_establishments": {
-    "source": "BLS Quarterly Census of Employment and Wages (via Industries at a Glance, NAICS 531)",
-    "url": "https://www.bls.gov/iag/tgs/iag531.htm",
-    "edition": "2nd quarter 2026 (preliminary)",
-    "verified_on": "2026-12-17",
-    "private_establishments": 434561,
-    "quarter": "2nd quarter 2026",
-    "preliminary": true,
-    "next_edition": "3rd quarter 2026",
-    "next_due": "2027-03-15"
-  },
   "release_calendar": [
     {
       "source": "BLS Current Employment Statistics",

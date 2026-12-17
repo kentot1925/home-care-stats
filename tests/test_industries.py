@@ -36,12 +36,43 @@ def ces_post(url, payload):
 
 
 def oews_post(url, payload):
-    vals = {"01": "25000", "08": "22.50", "04": "48000", "13": "52000"}
+    vals = {"01": "25000", "08": "22.50", "04": "48000", "13": "52000", "11": "38000", "15": "80000", "17": "1.10"}
     return ok([{"seriesID": sid, "data": [{"year": "2025", "period": "A01", "value": vals[sid[-2:]], "footnotes": [{}]}]}
                for sid in payload["seriesid"]])
 
 
+QCEW_CSV = (
+    '"area_fips","own_code","industry_code","agglvl_code","size_code","year","qtr","disclosure_code","annual_avg_estabs","annual_avg_emplvl","total_annual_wages","avg_annual_pay","lq_annual_avg_emplvl","oty_annual_avg_estabs_chg","oty_annual_avg_estabs_pct_chg","oty_annual_avg_emplvl_chg","oty_annual_avg_emplvl_pct_chg","oty_total_annual_wages_pct_chg","oty_avg_annual_pay_pct_chg"\n'
+    '"US000","5","23822","17","0","2025","A","",123866,1315566,108077910880,82153,1.00,1540,1.3,28510,2.2,7.3,4.9\n'
+    '"US000","3","23822","17","0","2025","A","",16,244,17415546,71497,1.00,-1,-5.9,-4,-1.6,2.1,4.0\n'
+    + "".join(f'"{f}000","5","23822","57","0","2025","A","",{1000 + i},{10000 + i * 100},500000000,60000,1.0,5,0.5,50,0.5,3.0,2.0\n' for i, (f, _, _) in enumerate(fd.STATES))
+    + '"02000","5","23822","57","0","2025","A","N",0,0,0,0,0,0,0,0,0,0,0\n'
+)
+
+
+def ppi_post(url, payload):
+    series = []
+    for sid in payload["seriesid"]:
+        data = [{"year": str(y), "period": f"M{m:02d}", "value": f"{150 + (y - 2022) * 3 + m * 0.1:.3f}", "footnotes": [{}]}
+                for y in range(int(payload["startyear"]), int(payload["endyear"]) + 1) for m in range(1, 13) if (y, m) <= (2026, 11)]
+        series.append({"seriesID": sid, "data": data})
+    return ok(series)
+
+
 class FetchTests(unittest.TestCase):
+    def test_qcew(self):
+        d = fd.fetch_qcew("23822", "HVAC", get=lambda url: QCEW_CSV.encode(), today=TODAY)
+        self.assertEqual(d["year"], 2025)
+        self.assertEqual(d["us"]["establishments"], 123866)
+        self.assertEqual(d["us"]["employment_pct_chg"], 2.2)
+        ak = [s for s in d["states"] if s["abbr"] == "AK"][-1]
+        self.assertIsNone(ak["employment"])  # not disclosed: never filled in
+
+    def test_ppi(self):
+        d = fd.fetch_ppi(fd.INDUSTRIES["re"]["ppi"], None, post=ppi_post, today=TODAY)
+        self.assertEqual(len(d["series"]), 3)
+        self.assertEqual(d["observations"][-1]["month"], "2026-11")
+
     def test_ces_group(self):
         cfg = fd.INDUSTRIES["re"]["ces"]
         d = fd.fetch_ces_group(cfg, None, post=ces_post, today=TODAY)
@@ -79,6 +110,8 @@ class FetchTests(unittest.TestCase):
     def test_weekly_skip(self):
         live = {"oews": {"year": 2025}, "hvac_roles": {"year": 2025}}
         self.assertNotIn("re_roles", fd.weekly_skip(True, 2, live))
+        self.assertNotIn("hvac_states", fd.weekly_skip(False, 4, {"hvac_states": {"year": 2025}}))  # old schema: refetch
+        self.assertIn("hvac_states", fd.weekly_skip(False, 4, {"hvac_states": {"year": 2025, "schema": 2}}))
         self.assertIn("oews", fd.weekly_skip(True, 2, live))
         self.assertEqual(fd.weekly_skip(False, 4, live), {"oews", "hvac_roles"})
 
@@ -93,6 +126,8 @@ class PageTests(unittest.TestCase):
             live[f"{ind}_jobs"] = fd.fetch_ces_group(c["ces"], None, post=ces_post, today=TODAY)
             live[f"{ind}_roles"] = fd.fetch_industry_roles(c["naics"], c["roles"], c["naics_title"], None, post=oews_post, today=TODAY)
             live[f"{ind}_states"] = fd.fetch_occ_states(c["state_occ"][0], c["state_occ"][1], None, post=oews_post, today=TODAY)
+            live[f"{ind}_qcew"] = fd.fetch_qcew(c["qcew"][0], c["qcew"][1], get=lambda url: QCEW_CSV.encode(), today=TODAY)
+            live[f"{ind}_ppi"] = fd.fetch_ppi(c["ppi"], None, post=ppi_post, today=TODAY)
         return live
 
     def test_pages_build_and_show_only_remote_roles(self):
@@ -142,4 +177,5 @@ class SeparationTests(unittest.TestCase):
                 self.assertNotIn("Home health", page)
                 self.assertNotIn(other + "jobs", page)
             self.assertNotIn("Specialty trade contractors", (out / "hvac" / "index.html").read_text())
-            self.assertNotIn("all jobs", (out / "hvac" / "index.html").read_text())
+            self.assertNotIn("for all jobs", (out / "hvac" / "index.html").read_text())
+            self.assertNotIn("all jobs:", (out / "hvac" / "index.html").read_text())

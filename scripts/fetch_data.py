@@ -326,6 +326,8 @@ INDUSTRIES = {
         "roles": ["439061", "433031", "436014", "131051", "434051", "435032", "431011",
                   "434171", "433021", "433051", "439021", "434161"],
         "state_occ": ("499021", "Heating, air conditioning, and refrigeration mechanics and installers"),
+        "qcew": ("23822", "Plumbing, heating, and air-conditioning contractors (NAICS 23822)"),
+        "ppi": [("PCU23822X23822X", "Plumbing, heating, and air-conditioning contractors, nonresidential building work")],
     },
     "re": {
         "ces": [
@@ -341,9 +343,15 @@ INDUSTRIES = {
         "roles": ["439061", "436014", "433031", "434051", "434171", "431011", "436011",
                   "434131", "433021", "433051", "439021", "119141", "419022", "419021"],
         "state_occ": ("419022", "Real estate sales agents"),
+        "qcew": ("531", "Real estate (NAICS 531)"),
+        "ppi": [("PCU531210531210", "Offices of real estate agents and brokers"),
+                ("PCU531311531311", "Residential property managers"),
+                ("PCU531120531120", "Lessors of nonresidential buildings")],
     },
 }
-STATE_TYPES_SHORT = ["employment", "annual_median", "hourly_median"]
+STATE_TYPES_SHORT = ["employment", "annual_median", "annual_mean", "location_quotient"]
+NATIONAL_TYPES_SHORT = ["employment", "annual_median", "hourly_median", "annual_mean", "annual_p10", "annual_p90"]
+SCHEMA = {"hvac_states": 2, "re_states": 2}   # bump to refetch a weekly source after its fields change
 
 
 def _parse_ces_points(raw: list[dict]) -> list[dict]:
@@ -416,7 +424,7 @@ def fetch_occ_states(occ: str, occ_title: str, api_key: str | None, post=http_po
                      today: datetime | None = None) -> dict:
     """OEWS employment and pay for one occupation, national and every state (all industries)."""
     today = today or datetime.now(timezone.utc)
-    nat = {k: oews_series_id("N", "0000000", OEWS_TYPES[k], occ) for k in STATE_TYPES_SHORT}
+    nat = {k: oews_series_id("N", "0000000", OEWS_TYPES[k], occ) for k in NATIONAL_TYPES_SHORT}
     st = {(fips, k): oews_series_id("S", f"{fips}00000", OEWS_TYPES[k], occ)
           for fips, _, _ in STATES for k in STATE_TYPES_SHORT}
     raw = bls_query(list(nat.values()) + list(st.values()), today.year - 3, today.year, api_key, post=post)
@@ -448,9 +456,82 @@ def fetch_occ_states(occ: str, occ_title: str, api_key: str | None, post=http_po
         raise SourceError(f"implausible national median wage for {occ}: {med}")
     if sum(1 for s in states if s["employment"]) < 40:
         raise SourceError(f"fewer than 40 states returned employment for {occ}")
-    return {"year": max(years), "occupation": occ_title, "soc": f"{occ[:2]}-{occ[2:]}",
+    return {"schema": 2, "year": max(years), "occupation": occ_title, "soc": f"{occ[:2]}-{occ[2:]}",
             "source_url": f"https://www.bls.gov/oes/current/oes{occ}.htm",
             "retrieved_at": now_iso(), "method": "BLS Public Data API", "national": national, "states": states}
+
+
+QCEW_URL = "https://data.bls.gov/cew/data/api/{year}/a/industry/{code}.csv"
+QCEW_FIELDS = {
+    "establishments": "annual_avg_estabs", "employment": "annual_avg_emplvl",
+    "total_wages": "total_annual_wages", "avg_annual_pay": "avg_annual_pay",
+    "lq_employment": "lq_annual_avg_emplvl",
+    "estab_chg": "oty_annual_avg_estabs_chg", "estab_pct_chg": "oty_annual_avg_estabs_pct_chg",
+    "employment_chg": "oty_annual_avg_emplvl_chg", "employment_pct_chg": "oty_annual_avg_emplvl_pct_chg",
+    "wages_pct_chg": "oty_total_annual_wages_pct_chg", "pay_pct_chg": "oty_avg_annual_pay_pct_chg",
+}
+
+
+def parse_qcew(text: str) -> dict:
+    """Private-sector annual averages for the U.S. and each state from a QCEW industry slice."""
+    fips = {f"{f}000": (abbr, name) for f, abbr, name in STATES}
+    us, states = None, []
+    for r in csv.DictReader(io.StringIO(text)):
+        if r.get("own_code") != "5" or r.get("size_code", "0") != "0":
+            continue
+        hidden = r.get("disclosure_code") == "N"
+        row = {k: (None if hidden else _num(r.get(col))) for k, col in QCEW_FIELDS.items()}
+        if r["area_fips"] == "US000":
+            us = dict(row, year=int(r["year"]))
+        elif r["area_fips"] in fips:
+            abbr, name = fips[r["area_fips"]]
+            states.append(dict(row, fips=r["area_fips"][:2], abbr=abbr, state=name))
+    if not us or not us.get("establishments"):
+        raise SourceError("QCEW file has no U.S. private-sector row")
+    return {"us": us, "states": states}
+
+
+def fetch_qcew(code: str, title: str, get=http_get, today: datetime | None = None) -> dict:
+    today = today or datetime.now(timezone.utc)
+    errors = []
+    for year in (today.year - 1, today.year - 2):  # annual averages come out about nine months after the year
+        url = QCEW_URL.format(year=year, code=code)
+        try:
+            parsed = parse_qcew(get(url).decode("utf-8-sig"))
+        except SourceError as exc:
+            errors.append(f"{year}: {exc}")
+            continue
+        if len([s for s in parsed["states"] if s.get("employment")]) < 40:
+            errors.append(f"{year}: too few states")
+            continue
+        return {"year": year, "industry": title, "code": code, "source_url": f"https://data.bls.gov/cew/apps/data_views/data_views.htm#tab=Tables",
+                "data_url": url, "retrieved_at": now_iso(), "method": "BLS QCEW open data files (private sector, annual averages)", **parsed}
+    raise SourceError("no QCEW annual file could be read: " + " | ".join(errors))
+
+
+def fetch_ppi(series: list[tuple[str, str]], api_key: str | None, post=http_post_json,
+              today: datetime | None = None) -> dict:
+    """Producer Price Index series (monthly, not seasonally adjusted)."""
+    today = today or datetime.now(timezone.utc)
+    raw = bls_query([sid for sid, _ in series], today.year - 4, today.year, api_key, post=post)
+    out = {}
+    for sid, title in series:
+        rows = []
+        for p in raw.get(sid, []):
+            per = p.get("period", "")
+            v = _num(p.get("value"))
+            if not per.startswith("M") or per == "M13" or v is None:
+                continue
+            codes = {f.get("code") for f in (p.get("footnotes") or []) if f}
+            rows.append({"month": f"{p['year']}-{per[1:]}", "index": v, "preliminary": "P" in codes})
+        rows.sort(key=lambda r: r["month"])
+        if len(rows) >= 13 and all(10 <= r["index"] <= 2000 for r in rows):
+            out[sid] = {"title": title, "source_url": f"https://data.bls.gov/timeseries/{sid}", "observations": rows}
+    if not out:
+        raise SourceError("BLS returned no usable PPI data")
+    first = next(iter(out.values()))
+    return {"series": out, "observations": first["observations"], "retrieved_at": now_iso(),
+            "method": "BLS Public Data API (Producer Price Index, not seasonally adjusted)"}
 
 
 def industry_fetchers(key: str | None) -> dict:
@@ -459,6 +540,8 @@ def industry_fetchers(key: str | None) -> dict:
         f[f"{ind}_jobs"] = (lambda c=cfg: fetch_ces_group(c["ces"], key))
         f[f"{ind}_roles"] = (lambda c=cfg: fetch_industry_roles(c["naics"], c["roles"], c["naics_title"], key))
         f[f"{ind}_states"] = (lambda c=cfg: fetch_occ_states(c["state_occ"][0], c["state_occ"][1], key))
+        f[f"{ind}_qcew"] = (lambda c=cfg: fetch_qcew(c["qcew"][0], c["qcew"][1]))
+        f[f"{ind}_ppi"] = (lambda c=cfg: fetch_ppi(c["ppi"], key))
     return f
 
 
@@ -528,11 +611,11 @@ def _is_newer(new: dict, old: dict | None, key: str) -> bool:
     """Never replace data with an older edition."""
     if not old:
         return True
-    if key.startswith("ces") or key.endswith("_jobs"):
+    if key.startswith("ces") or key.endswith(("_jobs", "_ppi")):
         old_last = (old.get("observations") or [{}])[-1].get("month", "")
         new_last = (new.get("observations") or [{}])[-1].get("month", "")
         return new_last >= old_last
-    if key in ("oews", "roles") or key.endswith(("_roles", "_states")):
+    if key in ("oews", "roles") or key.endswith(("_roles", "_states", "_qcew")):
         return int(new.get("year") or 0) >= int(old.get("year") or 0)
     if key == "census":
         return int(new.get("vintage") or 0) >= int(old.get("vintage") or 0)
@@ -551,7 +634,9 @@ LABELS = {"ces": "Home health care jobs", "ces_elderly": "Non-medical home care 
           "oews": "Aide pay and headcount", "roles": "Office-role pay", "census": "Population",
           "hvac_jobs": "HVAC: plumbing, heating and A/C contractor jobs", "hvac_roles": "HVAC: office-role pay",
           "hvac_states": "HVAC: technicians by state", "re_jobs": "Real estate: jobs",
-          "re_roles": "Real estate: office-role pay", "re_states": "Real estate: sales agents by state"}
+          "re_roles": "Real estate: office-role pay", "re_states": "Real estate: sales agents by state",
+          "hvac_qcew": "HVAC: business counts and wages", "hvac_ppi": "HVAC: contractor prices",
+          "re_qcew": "Real estate: business counts and wages", "re_ppi": "Real estate: service prices"}
 
 
 def _month(ym: str) -> str:
@@ -566,6 +651,10 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
         if (key.startswith("ces") or key.endswith("_jobs")) and new.get("observations"):
             r = new["observations"][-1]
             return [f"{label}: series added; {_month(r['month'])} stands at {round(r['jobs_thousands'] * 1000):,}"]
+        if key.endswith("_qcew") and new.get("year"):
+            return [f"{label}: {new['year']} annual averages added"]
+        if key.endswith("_ppi"):
+            return [f"{label}: series added"]
         if (key in ("oews", "roles") or key.endswith(("_roles", "_states"))) and new.get("year"):
             return [f"{label}: May {new['year']} estimates added"]
         return [f"{label}: data added"]
@@ -583,6 +672,13 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
         for m in sorted(set(n) & set(o), reverse=True):
             if n[m] != o[m]:
                 notes.append(f"{label}: {_month(m)} revised from {round(o[m] * 1000):,} to {round(n[m] * 1000):,}")
+    elif key.endswith("_ppi"):
+        o = {r["month"] for r in old.get("observations", [])}
+        for r in new.get("observations", []):
+            if r["month"] not in o:
+                notes.append(f"{label}: {_month(r['month'])} added")
+    elif key.endswith("_qcew"):
+        notes.append(f"{label}: {new.get('year')} annual averages" + (" replace " + str(old.get("year")) if new.get("year") != old.get("year") else " revised"))
     elif key in ("oews", "roles") or key.endswith(("_roles", "_states")):
         if new.get("year") != old.get("year"):
             notes.append(f"{label}: May {new.get('year')} estimates replace May {old.get('year')}")
@@ -641,8 +737,8 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
 # They are spread over the week so no day goes over the BLS API's 25 daily
 # requests for users without a key.
 WEEKLY = {"oews": 0, "roles": 0, "census": 0,
-          "hvac_roles": 1, "hvac_states": 1,
-          "re_roles": 2, "re_states": 2}
+          "hvac_roles": 1, "hvac_states": 1, "hvac_qcew": 1,
+          "re_roles": 2, "re_states": 2, "re_qcew": 2}
 
 
 def weekly_skip(scheduled: bool, weekday: int, live: dict) -> set:
@@ -650,7 +746,7 @@ def weekly_skip(scheduled: bool, weekday: int, live: dict) -> set:
     Run workflow button) check only weekly sources that have no data yet."""
     if scheduled:
         return {k for k, day in WEEKLY.items() if day != weekday}
-    return {k for k in WEEKLY if live.get(k)}
+    return {k for k in WEEKLY if live.get(k) and (live[k].get("schema") or 1) >= SCHEMA.get(k, 1)}
 
 
 def main() -> int:
