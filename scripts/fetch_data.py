@@ -623,6 +623,38 @@ def fetch_hc_qcew(get=http_get, today: datetime | None = None) -> dict:
             "method": "BLS QCEW open data files (private sector, annual averages)"}
 
 
+# ---------------------------------------------------------------- office-role pay for the VA opportunity matrix
+
+WF_INDUSTRIES = {"000000": "All industries", "621600": "Home health care services", "624120": "Services for the elderly and persons with disabilities"}
+WF_OCCS = ["000000", "430000", "311120", "436013", "434051", "435032", "434161", "433021", "433031",
+           "436014", "439061", "434171", "431011", "292072", "131071", "434111", "439041",
+           "433051", "131161", "273031"]
+WF_TYPES = ["employment", "hourly_median", "annual_median"]
+
+
+def fetch_workforce_occ(api_key: str | None, post=http_post_json, today: datetime | None = None) -> dict:
+    """OEWS employment and median pay for caregiver and office occupations, in home care industries and all industries."""
+    today = today or datetime.now(timezone.utc)
+    ids = {(ind, occ, k): f"OEUN0000000{ind}{occ}{OEWS_TYPES[k]}"
+           for ind in WF_INDUSTRIES for occ in WF_OCCS for k in WF_TYPES}
+    raw = bls_query(list(ids.values()), today.year - 3, today.year, api_key, post=post)
+    years, out = set(), {}
+    for (ind, occ, k), sid in ids.items():
+        pts = [p for p in raw.get(sid, []) if str(p.get("period", "")).startswith("A")]
+        p = max(pts, key=lambda x: int(x["year"])) if pts else None
+        if p:
+            years.add(int(p["year"]))
+        out.setdefault(f"{occ[:2]}-{occ[2:]}", {}).setdefault(ind, {})[k] = _num(p["value"]) if p else None
+    if not years:
+        raise SourceError("BLS returned no OEWS estimates for the workforce tables")
+    aide = out.get("31-1120", {}).get("000000", {})
+    if not aide.get("employment") or not (8 <= (aide.get("hourly_median") or 0) <= 60):
+        raise SourceError(f"implausible aide figures: {aide}")
+    return {"year": max(years), "industries": WF_INDUSTRIES, "occupations": out,
+            "source_url": "https://www.bls.gov/oes/", "retrieved_at": now_iso(),
+            "method": "BLS Public Data API, OEWS national and industry-specific estimates"}
+
+
 def industry_fetchers(key: str | None) -> dict:
     f = {}
     for ind, cfg in INDUSTRIES.items():
@@ -706,7 +738,7 @@ def _is_newer(new: dict, old: dict | None, key: str) -> bool:
         return new_last >= old_last
     if key == "nhe_t14":
         return int(new.get("latest_year") or 0) >= int(old.get("latest_year") or 0)
-    if key in ("oews", "roles") or key.endswith(("_roles", "_states", "_qcew")):
+    if key in ("oews", "roles", "workforce_occ") or key.endswith(("_roles", "_states", "_qcew")):
         return int(new.get("year") or 0) >= int(old.get("year") or 0)
     if key == "census":
         return int(new.get("vintage") or 0) >= int(old.get("vintage") or 0)
@@ -726,7 +758,7 @@ LABELS = {"ces": "Home health care jobs", "ces_elderly": "Non-medical home care 
           "hvac_jobs": "HVAC: plumbing, heating and A/C contractor jobs", "hvac_roles": "HVAC: office-role pay",
           "hvac_states": "HVAC: technicians by state", "re_jobs": "Real estate: jobs",
           "re_roles": "Real estate: office-role pay", "re_states": "Real estate: sales agents by state",
-          "nhe_t14": "Home health spending by payer (CMS)", "hc_qcew": "Home care business counts",
+          "nhe_t14": "Home health spending by payer (CMS)", "workforce_occ": "Workforce pay by occupation", "hc_qcew": "Home care business counts",
           "hvac_qcew": "HVAC: business counts and wages", "hvac_ppi": "HVAC: contractor prices",
           "re_qcew": "Real estate: business counts and wages", "re_ppi": "Real estate: service prices"}
 
@@ -747,6 +779,8 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
             return [f"{label}: {new['year']} annual averages added"]
         if key.endswith("_ppi"):
             return [f"{label}: series added"]
+        if key == "workforce_occ" and new.get("year"):
+            return [f"{label}: May {new['year']} estimates added"]
         if key == "nhe_t14" and new.get("levels"):
             r = new["levels"][-1]
             return [f"{label}: {r['year']} data added; spending {r['total']:,.1f} billion dollars"]
@@ -780,7 +814,7 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
             notes.append(f"{label}: CMS revised its figures")
     elif key.endswith("_qcew"):
         notes.append(f"{label}: {new.get('year')} annual averages" + (" replace " + str(old.get("year")) if new.get("year") != old.get("year") else " revised"))
-    elif key in ("oews", "roles") or key.endswith(("_roles", "_states")):
+    elif key in ("oews", "roles", "workforce_occ") or key.endswith(("_roles", "_states")):
         if new.get("year") != old.get("year"):
             notes.append(f"{label}: May {new.get('year')} estimates replace May {old.get('year')}")
         else:
@@ -837,7 +871,7 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
 # Sources published once a year, checked once a week on the weekday given (0 = Monday).
 # They are spread over the week so no day goes over the BLS API's 25 daily
 # requests for users without a key.
-WEEKLY = {"oews": 0, "roles": 0, "census": 0, "nhe_t14": 0, "hc_qcew": 0,
+WEEKLY = {"oews": 0, "roles": 0, "census": 0, "nhe_t14": 0, "hc_qcew": 0, "workforce_occ": 3,
           "hvac_roles": 1, "hvac_states": 1, "hvac_qcew": 1,
           "re_roles": 2, "re_states": 2, "re_qcew": 2}
 
@@ -865,6 +899,7 @@ def main() -> int:
         "census": fetch_census,
         "nhe_t14": fetch_nhe_t14,
         "hc_qcew": fetch_hc_qcew,
+        "workforce_occ": lambda: fetch_workforce_occ(key),
         **industry_fetchers(key),
     }, skip=skip)
     # Fail the job only if every source failed, so the site still deploys otherwise.

@@ -542,6 +542,2193 @@
     "next_edition": "Policy review",
     "next_due": "2027-03-20"
   },
+  "va_matrix": {
+    "source": "ClearDesk analysis using BLS OEWS (May 2025), BLS Employment Projections education assignments (2025), O*NET English Language importance, Dingel & Neiman teleworkability scores, and the regulatory sources listed",
+    "verified_on": "2026-12-18",
+    "soc": {
+      "43-5032": {
+        "title": "Dispatchers, except police, fire, and ambulance",
+        "definition": "Schedule and dispatch workers, work crews, equipment, or service vehicles for normal installation, service, or emergency repairs rendered away from the home office.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Moderate-term on-the-job training",
+        "english_importance": 63,
+        "remote_score": 1
+      },
+      "43-6013": {
+        "title": "Medical secretaries and administrative assistants",
+        "definition": "Perform secretarial duties using specific knowledge of medical terminology and hospital, clinic, or laboratory procedures. Duties may include scheduling appointments, billing patients, and compiling and recording medical charts, reports, and correspondence.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Moderate-term on-the-job training",
+        "english_importance": 82,
+        "remote_score": 1
+      },
+      "43-9061": {
+        "title": "Office clerks, general",
+        "definition": "Perform duties too varied and diverse to be classified in any specific office clerical occupation, such as answering telephones, bookkeeping, word processing and filing.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Short-term on-the-job training",
+        "english_importance": 70,
+        "remote_score": 1
+      },
+      "43-4051": {
+        "title": "Customer service representatives",
+        "definition": "Interact with customers to provide basic or scripted information in response to routine inquiries about products and services. May handle and resolve general complaints.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Short-term on-the-job training",
+        "english_importance": 73,
+        "remote_score": 0.61
+      },
+      "43-4111": {
+        "title": "Interviewers, except eligibility and loan",
+        "definition": "Interview persons by telephone, mail, in person, or by other means for the purpose of completing forms, applications, or questionnaires. Ask specific questions, record answers, and assist persons with completing form.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Short-term on-the-job training",
+        "english_importance": 68,
+        "remote_score": 1
+      },
+      "13-1071": {
+        "title": "Human resources specialists",
+        "definition": "Recruit, screen, interview, or place individuals within an organization. May perform other activities in multiple human resources areas.",
+        "education": "Bachelor's degree",
+        "experience": "None",
+        "training": "None",
+        "english_importance": 70,
+        "remote_score": 1
+      },
+      "43-4161": {
+        "title": "Human resources assistants, except payroll and timekeeping",
+        "definition": "Compile and keep personnel records. May prepare reports for employment records, file employment records, or search employee files and furnish information to authorized persons.",
+        "education": "Associate's degree",
+        "experience": "None",
+        "training": "None",
+        "english_importance": 61,
+        "remote_score": 1
+      },
+      "43-6014": {
+        "title": "Secretaries and administrative assistants, except legal, medical, and executive",
+        "definition": "Perform routine administrative functions such as drafting correspondence, scheduling appointments, organizing and maintaining paper and electronic files, or providing information to callers.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Short-term on-the-job training",
+        "english_importance": 82,
+        "remote_score": 1
+      },
+      "43-3021": {
+        "title": "Billing and posting clerks",
+        "definition": "Compile, compute, and record billing, accounting, statistical, and other numerical data for billing purposes. Prepare billing invoices for services rendered.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Moderate-term on-the-job training",
+        "english_importance": 77,
+        "remote_score": 0.71
+      },
+      "43-3051": {
+        "title": "Payroll and timekeeping clerks",
+        "definition": "Compile and record employee time and payroll data. May compute employees' time worked, production, and commission. May compute and post wages and deductions, or prepare paychecks.",
+        "education": "High school diploma or equivalent",
+        "experience": "None",
+        "training": "Moderate-term on-the-job training",
+        "english_importance": 80,
+        "remote_score": 1
+      },
+      "43-3031": {
+        "title": "Bookkeeping, accounting, and auditing clerks",
+        "definition": "Compute, classify, and record numerical data to keep financial records complete. Perform routine calculating, posting, and verifying duties to obtain primary financial data for use in maintaining accounting records.",
+        "education": "Some college, no degree",
+        "experience": "None",
+        "training": "Moderate-term on-the-job training",
+        "english_importance": 59,
+        "remote_score": 1
+      },
+      "29-2072": {
+        "title": "Medical records specialists",
+        "definition": "Compile, process, and maintain medical records consistent with medical, administrative, ethical, legal, and regulatory requirements. Includes medical coders.",
+        "education": "Postsecondary nondegree award",
+        "experience": "None",
+        "training": "None",
+        "english_importance": 77,
+        "remote_score": 1
+      },
+      "13-1161": {
+        "title": "Market research analysts and marketing specialists",
+        "definition": "Research conditions in local, regional, national, or online markets. Gather information to determine potential sales of a product or service, or plan a marketing or advertising campaign.",
+        "education": "Bachelor's degree",
+        "experience": "None",
+        "training": "None",
+        "english_importance": 80,
+        "remote_score": 1
+      },
+      "27-3031": {
+        "title": "Public relations specialists",
+        "definition": "Promote or create an intended public image for individuals, groups, or organizations. May write or select material for release to various communications media. May specialize in using social media.",
+        "education": "Bachelor's degree",
+        "experience": "None",
+        "training": "None",
+        "english_importance": 93,
+        "remote_score": 1
+      }
+    },
+    "wage_fallback": {
+      "43-3051": {
+        "hourly": 28.01,
+        "src": "O*NET OnLine national wages (BLS 2025 data)",
+        "url": "https://www.onetonline.org/link/localwages/43-3051.00"
+      },
+      "13-1161": {
+        "hourly": 37.87,
+        "src": "BLS Occupational Outlook Handbook, May 2025",
+        "url": "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm"
+      },
+      "27-3031": {
+        "hourly": 35.94,
+        "src": "BLS Occupational Outlook Handbook, May 2025",
+        "url": "https://www.bls.gov/OOH/media-and-communication/public-relations-specialists.htm"
+      }
+    },
+    "english_levels": {
+      "C1": "Advanced spoken English (CEFR C1): live calls with families, caregivers or hospitals",
+      "B2+": "Upper-intermediate to advanced (CEFR B2–C1): regular calls plus written work",
+      "B2": "Upper-intermediate written English (CEFR B2): mostly email, notes and data"
+    },
+    "roles": [
+      {
+        "group": "Operations and scheduling",
+        "title": "Home Care Scheduler",
+        "soc": "43-5032",
+        "closest": true,
+        "desc": "Builds and maintains caregiver visit schedules, fills open and called-out shifts, and keeps clients and caregivers informed.",
+        "tasks": [
+          {
+            "t": "Build and update caregiver schedules in the agency’s scheduling software",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Confirm upcoming visits with caregivers and clients by phone or text",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Take caregiver call-outs and call the backup list to fill the shift",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Watch for late or missed clock-ins and contact the caregiver",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Match caregivers to new clients using the agency’s matching rules",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Approve overtime or changes that affect pay or authorized hours",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Check scheduled hours against payer-authorized hours",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Send the weekly schedule-fill and overtime report",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Review fill-rate and call-out trends with the agency",
+            "f": "Monthly",
+            "c": "S"
+          },
+          {
+            "t": "Cover a shift or respond in person to a client emergency",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Prioritizing under time pressure",
+          "Phone and text etiquette with U.S. callers",
+          "Knowledge of U.S. time zones and geography",
+          "Accuracy in scheduling software"
+        ],
+        "exp": "1+ year in scheduling, dispatch or a healthcare BPO account",
+        "eng": "C1",
+        "software": [
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "The state’s EVV system or the agency’s EVV app (varies by state)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Well suited for offshore support, including evenings and weekends. Assignment approvals and authorized-hour limits stay with the agency.",
+        "train": [
+          "Home care basics: medical vs non-medical care, payer types, visit types",
+          "Agency scheduling software (sandbox practice)",
+          "EVV rules for the agency’s states",
+          "Call-out scripts and escalation matrix",
+          "HIPAA privacy and security"
+        ],
+        "offer": "Scheduling and coverage desk, including an after-hours call-out line",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 4,
+          "value": 5,
+          "remote": 3.8
+        },
+        "tech": "Scheduling software, EVV",
+        "total": 21.8
+      },
+      {
+        "group": "Operations and scheduling",
+        "title": "Staffing Coordinator",
+        "soc": "43-5032",
+        "closest": true,
+        "desc": "Keeps enough qualified caregivers available for every client and shift, and coordinates with recruiting on gaps.",
+        "tasks": [
+          {
+            "t": "Track open shifts and staffing gaps across all clients",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Send open shifts to qualified caregivers and confirm who accepts",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Keep caregiver availability, skills and credential records current",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Tell recruiting where and when more caregivers are needed",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Send the weekly staffing coverage report",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Analyze staffing gaps by area and shift",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Decide caregiver assignments for new or complex cases",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Follow up with caregivers on attendance under agency policy",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Discipline or terminate caregivers",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Planning and forecasting",
+          "Persuasive phone communication",
+          "Spreadsheet analysis",
+          "Judgment on when to escalate"
+        ],
+        "exp": "1–2 years in workforce management, scheduling or staffing",
+        "eng": "C1",
+        "software": [
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "The state’s EVV system or the agency’s EVV app (varies by state)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Mostly suitable. Assignment decisions for complex cases and any discipline stay with the agency.",
+        "train": [
+          "Home care basics",
+          "Caregiver credential types by state (CNA, HHA, PCA)",
+          "Workforce reports in spreadsheets",
+          "HIPAA"
+        ],
+        "offer": "Scheduling and coverage desk",
+        "scores": {
+          "recurring": 5,
+          "standard": 3,
+          "training": 3,
+          "value": 5,
+          "remote": 4.1
+        },
+        "tech": "Scheduling software, spreadsheets",
+        "total": 20.1
+      },
+      {
+        "group": "Operations and scheduling",
+        "title": "Scheduling Assistant",
+        "soc": "43-6013",
+        "closest": true,
+        "desc": "Supports the scheduler with data entry, reminders and schedule upkeep.",
+        "tasks": [
+          {
+            "t": "Enter new visits and schedule changes in the system",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Send visit reminders and confirmations",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Update client and caregiver contact details and preferences",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Log call-outs and pass them to the scheduler",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Audit the schedule for gaps and double bookings",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Check visits against authorizations before the week starts",
+            "f": "Weekly",
+            "c": "S"
+          }
+        ],
+        "skills": [
+          "Data-entry accuracy",
+          "Clear written messages",
+          "Following checklists"
+        ],
+        "exp": "6+ months of data entry or customer support",
+        "eng": "B2+",
+        "software": [
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Highly suitable: routine, rule-based work done entirely in software.",
+        "train": [
+          "Agency scheduling software",
+          "Message templates",
+          "HIPAA"
+        ],
+        "offer": "Scheduling and coverage desk (entry level)",
+        "scores": {
+          "recurring": 5,
+          "standard": 5,
+          "training": 5,
+          "value": 4,
+          "remote": 4.7
+        },
+        "tech": "Scheduling software",
+        "total": 23.7
+      },
+      {
+        "group": "Operations and scheduling",
+        "title": "Care Coordination Assistant",
+        "soc": "43-6013",
+        "closest": true,
+        "desc": "Handles the paperwork and communication around a client’s care plan so clinical staff can focus on care.",
+        "tasks": [
+          {
+            "t": "Collect and file physician orders and care documents",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Relay non-clinical messages between families, caregivers and the clinical manager",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Track physician order signatures and follow up with doctors’ offices",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Track authorization expirations and reassessment dates",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Book supervisory visits and reassessments for clinical staff",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Enter care-plan updates after a clinician approves them",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Report pending orders and upcoming recertifications",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Assess client needs, change care plans or give health advice",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Medical terminology",
+          "Careful handling of health information",
+          "Knowing what is clinical and must be escalated"
+        ],
+        "exp": "1+ year in a medical office, healthcare BPO or medical records",
+        "eng": "B2+",
+        "software": [
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Home health EMR (examples: Axxess, WellSky Home Health, HCHB)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Partly suitable. Paperwork and tracking are remote tasks; every clinical decision stays with licensed staff.",
+        "train": [
+          "Medical terminology",
+          "Plan-of-care and order workflow",
+          "Escalation rules for clinical questions",
+          "HIPAA"
+        ],
+        "offer": "Compliance and records support",
+        "scores": {
+          "recurring": 4,
+          "standard": 3,
+          "training": 3,
+          "value": 4,
+          "remote": 4.0
+        },
+        "tech": "EMR or home care platform",
+        "total": 18.0
+      },
+      {
+        "group": "Operations and scheduling",
+        "title": "Operations Assistant",
+        "soc": "43-9061",
+        "closest": true,
+        "desc": "General back-office support: trackers, reports, credential reminders and audit preparation.",
+        "tasks": [
+          {
+            "t": "Keep shared trackers, files and checklists current",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Answer and route internal emails and messages",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Track caregiver credential and training expirations",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Prepare weekly operations figures (hours served, fill rate, call-outs)",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Prepare documents for state surveys and audits",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Order supplies online for office approval",
+            "f": "Monthly",
+            "c": "S"
+          },
+          {
+            "t": "Handle mail, deliveries, supplies and office equipment",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Organization",
+          "Spreadsheets",
+          "Written communication"
+        ],
+        "exp": "1+ year of general admin or operations support",
+        "eng": "B2",
+        "software": [
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Mostly suitable; physical office tasks stay local.",
+        "train": [
+          "Home care basics",
+          "Agency reports and KPIs",
+          "HIPAA"
+        ],
+        "offer": "Owner and office support",
+        "scores": {
+          "recurring": 4,
+          "standard": 3,
+          "training": 4,
+          "value": 3,
+          "remote": 3.9
+        },
+        "tech": "Spreadsheets, home care platform",
+        "total": 17.9
+      },
+      {
+        "group": "Customer service and intake",
+        "title": "Customer Service Representative",
+        "soc": "43-4051",
+        "closest": false,
+        "desc": "Answers calls, chats and web inquiries from clients and families, and routes requests to the right team.",
+        "tasks": [
+          {
+            "t": "Answer inbound calls, chats and web forms",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Answer questions about services, hours and billing with approved scripts",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Log every contact in the CRM or home care system",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Take schedule-change requests and pass them to scheduling",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Handle complaints and escalate under agency policy",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Quote rates or make exceptions to policy",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Report call volume and missed calls",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Run client satisfaction calls",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Respond to reports of possible abuse, neglect or a medical emergency (the VA escalates at once; response stays with the agency)",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Empathy with older adults and families",
+          "Active listening",
+          "Clear U.S. business English",
+          "Calm escalation"
+        ],
+        "exp": "1+ year of U.S. voice customer service",
+        "eng": "C1",
+        "software": [
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "CRM (examples: HubSpot, Salesforce, the platform’s CRM module)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Suitable for routine inquiries. Note BLS’s published teleworkability score for this occupation is 0.61 (some customer service work is in person); home care phone and chat work is remote.",
+        "train": [
+          "Home care services and payer types",
+          "Call scripts and complaint handling",
+          "Emergency and abuse-report escalation protocol",
+          "HIPAA identity checks on calls"
+        ],
+        "offer": "Front desk and inquiry line (including overflow and after-hours)",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 4,
+          "value": 4,
+          "remote": 4.1
+        },
+        "tech": "Phone system, CRM",
+        "total": 21.1
+      },
+      {
+        "group": "Customer service and intake",
+        "title": "Intake Coordinator",
+        "soc": "43-4111",
+        "closest": true,
+        "desc": "Turns new-client inquiries into started services: collects information, verifies coverage, prepares paperwork and books the assessment.",
+        "tasks": [
+          {
+            "t": "Answer new-client inquiries and collect basic information",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Verify Medicaid, insurance or long-term care benefits in payer portals",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Prepare the intake packet and service agreement for e-signature",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Book the in-home assessment with the nurse or care manager",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Check whether the agency can staff the case (area, hours, skills)",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Request and track payer authorizations",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Report inquiry-to-start conversion",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Decide whether to accept the client or carry out the in-home assessment",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Structured interviewing",
+          "Payer and eligibility basics",
+          "Follow-through on deadlines",
+          "Warm phone manner"
+        ],
+        "exp": "1+ year in patient access, insurance verification or healthcare intake",
+        "eng": "C1",
+        "software": [
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Payer portals and Medicaid eligibility systems",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "E-signature (examples: DocuSign, Adobe Acrobat Sign)",
+          "CRM (examples: HubSpot, Salesforce, the platform’s CRM module)"
+        ],
+        "suit": "Well suited. Acceptance decisions and assessments stay with agency staff.",
+        "train": [
+          "Medicaid, Medicare, long-term care insurance and private pay basics",
+          "Eligibility and benefit verification",
+          "Intake scripts",
+          "HIPAA"
+        ],
+        "offer": "Intake and referral desk",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 3,
+          "value": 5,
+          "remote": 4.0
+        },
+        "tech": "Payer portals, home care platform",
+        "total": 21.0
+      },
+      {
+        "group": "Customer service and intake",
+        "title": "Referral Coordinator",
+        "soc": "43-6013",
+        "closest": true,
+        "desc": "Receives and processes referrals from hospitals, physicians and case managers so the agency can respond quickly.",
+        "tasks": [
+          {
+            "t": "Receive referrals from hospitals, physicians and referral portals and log them",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Check referral packets for missing items and request them",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Verify insurance and eligibility",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Tell the referral source the agency’s decision once it is made",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Track referral turnaround times and decline reasons",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Prepare the monthly referral-source report",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Make the clinical acceptance decision or homebound determination",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Speed and accuracy",
+          "Medical terminology",
+          "Professional communication with hospitals"
+        ],
+        "exp": "1+ year in healthcare intake, referrals or a medical office",
+        "eng": "B2+",
+        "software": [
+          "Payer portals and Medicaid eligibility systems",
+          "Home health EMR (examples: Axxess, WellSky Home Health, HCHB)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Well suited. Clinical review stays with the agency’s nurses.",
+        "train": [
+          "Referral workflow and required documents (orders, face-to-face notes)",
+          "Medical terminology",
+          "Insurance verification",
+          "HIPAA"
+        ],
+        "offer": "Intake and referral desk",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 3,
+          "value": 5,
+          "remote": 4.1
+        },
+        "tech": "EMR, payer portals",
+        "total": 21.1
+      },
+      {
+        "group": "Customer service and intake",
+        "title": "Client Services Assistant",
+        "soc": "43-4051",
+        "closest": true,
+        "desc": "Keeps existing clients and families informed and satisfied after services start.",
+        "tasks": [
+          {
+            "t": "Make welcome and check-in calls to clients",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Send service updates and caregiver-change notices",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Update client records and preferences",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Collect satisfaction feedback and log complaints",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Coordinate changes in hours or caregiver with scheduling",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Pass private-pay billing questions to billing",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Visit clients in person",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Empathy",
+          "Phone etiquette",
+          "Record keeping"
+        ],
+        "exp": "6+ months of U.S. voice customer service",
+        "eng": "C1",
+        "software": [
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "CRM (examples: HubSpot, Salesforce, the platform’s CRM module)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)"
+        ],
+        "suit": "Mostly suitable; in-person relationship visits stay local.",
+        "train": [
+          "Client communication standards",
+          "Complaint handling",
+          "HIPAA"
+        ],
+        "offer": "Growth and client retention support",
+        "scores": {
+          "recurring": 4,
+          "standard": 4,
+          "training": 4,
+          "value": 3,
+          "remote": 3.9
+        },
+        "tech": "Phone system, CRM",
+        "total": 18.9
+      },
+      {
+        "group": "Customer service and intake",
+        "title": "Patient Services Coordinator",
+        "soc": "43-6013",
+        "closest": true,
+        "desc": "Handles patient registration, visit confirmations and order tracking in Medicare-certified home health.",
+        "tasks": [
+          {
+            "t": "Confirm visit dates with patients",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Register patients and update demographics and insurance",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Track physician orders and signatures",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Coordinate start-of-care dates with clinicians",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Request records from physicians and hospitals",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Track recertification and discharge paperwork deadlines",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Answer clinical questions or triage symptoms",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Medical terminology",
+          "Accuracy",
+          "Deadline tracking"
+        ],
+        "exp": "1+ year in a medical office or home health",
+        "eng": "B2+",
+        "software": [
+          "Home health EMR (examples: Axxess, WellSky Home Health, HCHB)",
+          "Payer portals and Medicaid eligibility systems",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)"
+        ],
+        "suit": "Well suited for registration and tracking; clinical questions go to nurses.",
+        "train": [
+          "Medicare home health episode basics",
+          "EMR navigation",
+          "Escalation rules",
+          "HIPAA"
+        ],
+        "offer": "Intake and referral desk",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 3,
+          "value": 4,
+          "remote": 4.1
+        },
+        "tech": "EMR",
+        "total": 20.1
+      },
+      {
+        "group": "Recruitment and HR",
+        "title": "Recruiting Coordinator",
+        "soc": "13-1071",
+        "closest": true,
+        "desc": "Runs the caregiver hiring pipeline from job post to orientation booking.",
+        "tasks": [
+          {
+            "t": "Post and refresh job ads",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Screen applications against agency criteria",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Phone-screen applicants with an approved script",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Schedule interviews and orientation",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Send offer letters prepared by the agency",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Order background checks and track results with the vendor",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Report the hiring pipeline (applicants, screens, hires, sources)",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Analyze cost per hire and source effectiveness",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Make hiring decisions or decide on background-check results",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "High-volume phone screening",
+          "Organization",
+          "Persuasion",
+          "Fair-hiring awareness"
+        ],
+        "exp": "1+ year in high-volume recruiting (BPO or healthcare)",
+        "eng": "C1",
+        "software": [
+          "Applicant tracking or job boards (examples: Indeed, the platform’s hiring module)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)",
+          "HR and payroll system (examples: ADP, Paychex, Gusto)"
+        ],
+        "suit": "Well suited for sourcing, screening and scheduling. Hiring and background-check decisions stay with the agency.",
+        "train": [
+          "Caregiver roles and state credential rules",
+          "Screening scripts and non-discrimination basics",
+          "Background-check workflow (FCRA steps are the agency’s)",
+          "HIPAA"
+        ],
+        "offer": "Recruiting and onboarding pipeline",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 4,
+          "value": 5,
+          "remote": 4.1
+        },
+        "tech": "Job boards, applicant tracking",
+        "total": 22.1
+      },
+      {
+        "group": "Recruitment and HR",
+        "title": "Recruitment Assistant",
+        "soc": "43-4161",
+        "closest": true,
+        "desc": "Supports recruiters with job posts, applicant messages and interview booking.",
+        "tasks": [
+          {
+            "t": "Post jobs and answer applicant messages",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Send application links and reminders",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Update the applicant tracking system",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Book interviews",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Collect certificates and references",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Run in-person interviews or skills checks",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Responsiveness",
+          "Data entry",
+          "Friendly written English"
+        ],
+        "exp": "6+ months of admin or customer support",
+        "eng": "B2+",
+        "software": [
+          "Applicant tracking or job boards (examples: Indeed, the platform’s hiring module)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Highly suitable: high volume, repetitive and fully screen-based.",
+        "train": [
+          "Applicant tracking system",
+          "Message templates",
+          "HIPAA and applicant privacy"
+        ],
+        "offer": "Recruiting and onboarding pipeline (entry level)",
+        "scores": {
+          "recurring": 5,
+          "standard": 5,
+          "training": 5,
+          "value": 4,
+          "remote": 4.3
+        },
+        "tech": "Applicant tracking",
+        "total": 23.3
+      },
+      {
+        "group": "Recruitment and HR",
+        "title": "HR Assistant",
+        "soc": "43-4161",
+        "closest": false,
+        "desc": "Keeps personnel records and compliance documents current and answers routine employee questions.",
+        "tasks": [
+          {
+            "t": "Maintain personnel files",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Answer routine caregiver questions on policies, pay dates and time off",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Track license, certification, TB test and CPR expirations and send reminders",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Process status changes in the HR system",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Prepare employment verification letters",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Prepare monthly headcount and turnover reports",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Run employee investigations or discipline",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Confidentiality",
+          "Accuracy",
+          "Policy knowledge"
+        ],
+        "exp": "1+ year in HR administration",
+        "eng": "B2+",
+        "software": [
+          "HR and payroll system (examples: ADP, Paychex, Gusto)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Mostly suitable; employee-relations decisions stay with the agency.",
+        "train": [
+          "U.S. HR basics",
+          "Credential rules for caregivers in the agency’s states",
+          "HIPAA and employee privacy"
+        ],
+        "offer": "Recruiting and onboarding pipeline",
+        "scores": {
+          "recurring": 4,
+          "standard": 4,
+          "training": 4,
+          "value": 4,
+          "remote": 3.9
+        },
+        "tech": "HR system",
+        "total": 19.9
+      },
+      {
+        "group": "Recruitment and HR",
+        "title": "Onboarding Coordinator",
+        "soc": "43-4161",
+        "closest": true,
+        "desc": "Moves new caregivers from offer to first shift: paperwork, training, system access and early check-ins.",
+        "tasks": [
+          {
+            "t": "Send onboarding packets and e-signature forms",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Track required documents and training completion",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Schedule orientation and competency checks",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Set up new hires in the scheduling and EVV app",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Make 30/60/90-day check-in calls",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Examine Form I-9 identity documents (in person, or by live video under the DHS alternative procedure)",
+            "f": "As needed",
+            "c": "R"
+          },
+          {
+            "t": "Evaluate home health aide competency hands-on",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Checklist discipline",
+          "Friendly phone manner",
+          "Document review"
+        ],
+        "exp": "1+ year in HR onboarding or admin",
+        "eng": "B2+",
+        "software": [
+          "HR and payroll system (examples: ADP, Paychex, Gusto)",
+          "E-signature (examples: DocuSign, Adobe Acrobat Sign)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "The state’s EVV system or the agency’s EVV app (varies by state)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)"
+        ],
+        "suit": "Mostly suitable. I-9 document examination and competency evaluations stay with the agency.",
+        "train": [
+          "Onboarding checklist by state",
+          "E-signature and HR systems",
+          "Form I-9 basics (to prepare, not examine)",
+          "HIPAA"
+        ],
+        "offer": "Recruiting and onboarding pipeline",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 4,
+          "value": 4,
+          "remote": 3.9
+        },
+        "tech": "HR system, e-signature",
+        "total": 20.9
+      },
+      {
+        "group": "Recruitment and HR",
+        "title": "Caregiver Recruitment Specialist",
+        "soc": "13-1071",
+        "closest": true,
+        "desc": "Finds and attracts caregiver applicants through job boards, social media, referrals and past applicants.",
+        "tasks": [
+          {
+            "t": "Source caregivers on job boards and social media",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Re-engage past applicants and former caregivers",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Track the caregiver referral-bonus program",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Run text and email campaigns to applicant lists",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Plan job fairs and community recruiting events",
+            "f": "Monthly",
+            "c": "S"
+          },
+          {
+            "t": "Analyze recruiting results by source",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Attend job fairs and in-person hiring events",
+            "f": "As needed",
+            "c": "R"
+          },
+          {
+            "t": "Decide hires or set pay rates",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Sourcing",
+          "Copywriting for job ads",
+          "Persistence",
+          "Data tracking"
+        ],
+        "exp": "1–2 years in recruitment marketing or sourcing",
+        "eng": "C1",
+        "software": [
+          "Applicant tracking or job boards (examples: Indeed, the platform’s hiring module)",
+          "Design and scheduling tools (examples: Canva, Meta Business Suite)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Mostly suitable; events and hiring decisions stay local.",
+        "train": [
+          "Caregiver market and job-ad writing",
+          "Text-message consent rules (TCPA)",
+          "Recruiting metrics"
+        ],
+        "offer": "Recruiting and onboarding pipeline",
+        "scores": {
+          "recurring": 4,
+          "standard": 3,
+          "training": 3,
+          "value": 5,
+          "remote": 3.5
+        },
+        "tech": "Job boards, social media",
+        "total": 18.5
+      },
+      {
+        "group": "Administrative and financial",
+        "title": "Administrative Assistant",
+        "soc": "43-6014",
+        "closest": false,
+        "desc": "Supports the owner or administrator with email, calendar, documents and calls.",
+        "tasks": [
+          {
+            "t": "Manage the owner’s email and calendar",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Draft letters, notices and forms",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Keep digital files organized",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Answer and route calls",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Prepare meeting notes and reports",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Sign documents on the agency’s behalf",
+            "f": "As needed",
+            "c": "R"
+          },
+          {
+            "t": "Handle physical mail and in-office tasks",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Organization",
+          "Discretion",
+          "Written English"
+        ],
+        "exp": "1+ year as an executive or admin assistant",
+        "eng": "B2+",
+        "software": [
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)"
+        ],
+        "suit": "Highly suitable for a remote assistant.",
+        "train": [
+          "Home care basics",
+          "Owner’s tools and priorities",
+          "HIPAA"
+        ],
+        "offer": "Owner and office support",
+        "scores": {
+          "recurring": 5,
+          "standard": 3,
+          "training": 5,
+          "value": 3,
+          "remote": 3.9
+        },
+        "tech": "Office suite",
+        "total": 19.9
+      },
+      {
+        "group": "Administrative and financial",
+        "title": "Billing Assistant",
+        "soc": "43-3021",
+        "closest": true,
+        "desc": "Turns verified visits into clean claims and invoices, and fixes rejections.",
+        "tasks": [
+          {
+            "t": "Prepare claims from verified EVV visits",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Match visits to authorizations and fix mismatches",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Check claim status and rejections in the clearinghouse",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Correct and resubmit rejected claims",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Submit claim batches under the agency’s billing review rules",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Send private-pay invoices",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Post payments and remittances",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Prepare the month-end billing report",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Assign diagnosis codes (only a certified coder, never an entry-level billing VA)",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Approve write-offs or adjust charges",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Accuracy with numbers",
+          "Payer rules",
+          "Problem solving on rejections"
+        ],
+        "exp": "1+ year of U.S. medical billing",
+        "eng": "B2",
+        "software": [
+          "Claims clearinghouse and billing module (examples: Availity, Waystar, the platform’s billing module)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "The state’s EVV system or the agency’s EVV app (varies by state)",
+          "Payer portals and Medicaid eligibility systems",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Well suited. BLS’s published teleworkability score for billing and posting clerks is 0.71; the screen-based claim work in home care is remote.",
+        "train": [
+          "Medicaid, Medicare and private-pay billing basics",
+          "Clearinghouse and rejection codes",
+          "EVV-to-claim matching",
+          "HIPAA"
+        ],
+        "offer": "Billing, AR and payroll support",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 3,
+          "value": 5,
+          "remote": 4.0
+        },
+        "tech": "Clearinghouse, billing module",
+        "total": 21.0
+      },
+      {
+        "group": "Administrative and financial",
+        "title": "Payroll Assistant",
+        "soc": "43-3051",
+        "closest": true,
+        "desc": "Prepares caregiver payroll from verified visit hours for the agency to approve.",
+        "tasks": [
+          {
+            "t": "Reconcile EVV visit hours with timesheets each pay period",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Flag missed punches, overtime, travel time and mileage",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Prepare the payroll batch for agency approval",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Answer caregiver pay questions",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Process pay corrections the agency approves",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Prepare the monthly overtime and labor-cost report",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Approve and release payroll or sign tax filings",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Accuracy",
+          "U.S. wage-and-hour basics (overtime, travel time)",
+          "Confidentiality"
+        ],
+        "exp": "1+ year of payroll processing",
+        "eng": "B2",
+        "software": [
+          "HR and payroll system (examples: ADP, Paychex, Gusto)",
+          "The state’s EVV system or the agency’s EVV app (varies by state)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Highly suitable; approval and tax filings stay with the agency or its payroll provider.",
+        "train": [
+          "U.S. payroll basics and FLSA overtime rules for home care workers",
+          "Payroll system",
+          "EVV reconciliation"
+        ],
+        "offer": "Billing, AR and payroll support",
+        "scores": {
+          "recurring": 5,
+          "standard": 5,
+          "training": 4,
+          "value": 4,
+          "remote": 3.9
+        },
+        "tech": "Payroll system, EVV",
+        "total": 21.9
+      },
+      {
+        "group": "Administrative and financial",
+        "title": "Accounts Receivable Assistant",
+        "soc": "43-3031",
+        "closest": true,
+        "desc": "Follows up on unpaid claims and balances so the agency gets paid.",
+        "tasks": [
+          {
+            "t": "Follow up on unpaid claims with payers by portal and phone",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Post payments and reconcile deposits",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Work denials: find the reason, gather documents, prepare appeals",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Send private-pay statements and reminders",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Call private-pay clients about overdue balances under agency policy and debt-collection rules",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Prepare the aging report",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Prepare the monthly AR summary and list of accounts for agency decision",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Send accounts to collections or write them off",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Persistence on payer calls",
+          "Reconciliation",
+          "Denial reasons"
+        ],
+        "exp": "1+ year of healthcare AR or collections",
+        "eng": "B2+",
+        "software": [
+          "Claims clearinghouse and billing module (examples: Availity, Waystar, the platform’s billing module)",
+          "Payer portals and Medicaid eligibility systems",
+          "Accounting software (example: QuickBooks)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Well suited; collection and write-off decisions stay with the agency.",
+        "train": [
+          "Payer follow-up and denial management",
+          "Appeals basics",
+          "HIPAA"
+        ],
+        "offer": "Billing, AR and payroll support",
+        "scores": {
+          "recurring": 5,
+          "standard": 4,
+          "training": 3,
+          "value": 5,
+          "remote": 4.0
+        },
+        "tech": "Clearinghouse, accounting software",
+        "total": 21.0
+      },
+      {
+        "group": "Administrative and financial",
+        "title": "Documentation Assistant",
+        "soc": "29-2072",
+        "closest": true,
+        "desc": "Keeps client records complete and audit-ready without touching clinical content.",
+        "tasks": [
+          {
+            "t": "Scan, index and file documents to the client record",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Audit records for missing signatures, dates and forms with a checklist",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Track physician order signatures",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Fix non-clinical visit-record exceptions with the caregiver",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Send missing-document notices to staff",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Release records to requesters after the privacy officer approves",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Prepare the monthly record-audit summary",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Write or change clinical notes or OASIS answers",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Attention to detail",
+          "Medical terminology",
+          "Privacy rules"
+        ],
+        "exp": "1+ year in medical records or document control",
+        "eng": "B2",
+        "software": [
+          "Home health EMR (examples: Axxess, WellSky Home Health, HCHB)",
+          "Home care management platform (examples: HHAeXchange, WellSky, AxisCare, AlayaCare)",
+          "The state’s EVV system or the agency’s EVV app (varies by state)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Highly suitable for non-clinical record work.",
+        "train": [
+          "Record requirements for the agency’s licence and payers",
+          "Audit checklists",
+          "HIPAA minimum-necessary rule"
+        ],
+        "offer": "Compliance and records support",
+        "scores": {
+          "recurring": 5,
+          "standard": 5,
+          "training": 4,
+          "value": 4,
+          "remote": 4.0
+        },
+        "tech": "EMR, document management",
+        "total": 22.0
+      },
+      {
+        "group": "Sales and marketing",
+        "title": "Business Development Assistant",
+        "soc": "43-6014",
+        "closest": true,
+        "desc": "Supports the agency’s community liaison with research, CRM upkeep and meeting booking.",
+        "tasks": [
+          {
+            "t": "Keep referral-source records current in the CRM",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Research hospitals, physicians, case managers and senior communities",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Book meetings and educational sessions for the community liaison",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Prepare marketing kits and follow-up emails",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Report referrals by source",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Make in-person sales visits",
+            "f": "As needed",
+            "c": "R"
+          },
+          {
+            "t": "Negotiate contracts with payers or facilities",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Research",
+          "CRM discipline",
+          "Professional writing"
+        ],
+        "exp": "1+ year in sales support or marketing admin",
+        "eng": "B2+",
+        "software": [
+          "CRM (examples: HubSpot, Salesforce, the platform’s CRM module)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)"
+        ],
+        "suit": "Mostly suitable; field sales stays local.",
+        "train": [
+          "Home care referral landscape",
+          "CRM",
+          "Marketing compliance basics"
+        ],
+        "offer": "Growth and client retention support",
+        "scores": {
+          "recurring": 4,
+          "standard": 4,
+          "training": 4,
+          "value": 4,
+          "remote": 3.9
+        },
+        "tech": "CRM",
+        "total": 19.9
+      },
+      {
+        "group": "Sales and marketing",
+        "title": "Marketing Assistant",
+        "soc": "13-1161",
+        "closest": true,
+        "desc": "Produces and maintains marketing materials, listings and reports.",
+        "tasks": [
+          {
+            "t": "Update website content and directory listings",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Create flyers, brochures and newsletters from approved templates",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Track website traffic and leads",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Request and monitor online reviews; draft replies for approval (no client details)",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Publish testimonials or client photos only with written authorization",
+            "f": "As needed",
+            "c": "S"
+          },
+          {
+            "t": "Prepare the monthly marketing report",
+            "f": "Monthly",
+            "c": "F"
+          }
+        ],
+        "skills": [
+          "Writing",
+          "Design tools",
+          "Analytics basics"
+        ],
+        "exp": "1+ year of digital marketing support",
+        "eng": "B2+",
+        "software": [
+          "Website and listings (examples: WordPress, Google Business Profile)",
+          "Design and scheduling tools (examples: Canva, Meta Business Suite)",
+          "CRM (examples: HubSpot, Salesforce, the platform’s CRM module)"
+        ],
+        "suit": "Suitable; approvals for anything that touches client information stay with the agency.",
+        "train": [
+          "Home care marketing",
+          "HIPAA rules for marketing and reviews",
+          "Brand guidelines"
+        ],
+        "offer": "Growth and client retention support",
+        "scores": {
+          "recurring": 4,
+          "standard": 3,
+          "training": 4,
+          "value": 3,
+          "remote": 4.3
+        },
+        "tech": "Website, design tools",
+        "total": 18.3
+      },
+      {
+        "group": "Sales and marketing",
+        "title": "Lead Generation Specialist",
+        "soc": "13-1161",
+        "closest": true,
+        "desc": "Builds and follows up leads from families and referral partners.",
+        "tasks": [
+          {
+            "t": "Build lead lists of referral sources and community partners",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Respond to web inquiries quickly",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Qualify leads and book assessments",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Run email campaigns",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Make outbound calls or texts to consumers under TCPA consent and Do Not Call rules",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Report results by lead source",
+            "f": "Monthly",
+            "c": "F"
+          }
+        ],
+        "skills": [
+          "Prospecting",
+          "Phone confidence",
+          "CRM discipline"
+        ],
+        "exp": "1+ year of U.S. lead generation or appointment setting",
+        "eng": "C1",
+        "software": [
+          "CRM (examples: HubSpot, Salesforce, the platform’s CRM module)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)"
+        ],
+        "suit": "Suitable, provided outbound consumer contact follows the agency’s consent records.",
+        "train": [
+          "Home care services and payer types",
+          "TCPA and Do Not Call rules",
+          "Qualification scripts"
+        ],
+        "offer": "Growth and client retention support",
+        "scores": {
+          "recurring": 4,
+          "standard": 4,
+          "training": 4,
+          "value": 4,
+          "remote": 4.7
+        },
+        "tech": "CRM, dialer",
+        "total": 20.7
+      },
+      {
+        "group": "Sales and marketing",
+        "title": "Social Media Assistant",
+        "soc": "27-3031",
+        "closest": true,
+        "desc": "Plans, creates and posts social content for client and caregiver audiences.",
+        "tasks": [
+          {
+            "t": "Draft and schedule posts from the content calendar",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Monitor comments and messages and route service questions",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Create graphics and short videos from templates",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Post recruiting ads",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Report social media results",
+            "f": "Monthly",
+            "c": "F"
+          },
+          {
+            "t": "Photograph or film clients and caregivers on site",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Content writing",
+          "Design",
+          "Judgment on privacy"
+        ],
+        "exp": "1+ year of social media management",
+        "eng": "B2+",
+        "software": [
+          "Design and scheduling tools (examples: Canva, Meta Business Suite)",
+          "Website and listings (examples: WordPress, Google Business Profile)"
+        ],
+        "suit": "Suitable; never discuss client information in public replies.",
+        "train": [
+          "Home care audiences",
+          "HIPAA rules on social media",
+          "Brand voice"
+        ],
+        "offer": "Growth and client retention support",
+        "scores": {
+          "recurring": 4,
+          "standard": 4,
+          "training": 5,
+          "value": 2,
+          "remote": 4.0
+        },
+        "tech": "Social media tools",
+        "total": 19.0
+      },
+      {
+        "group": "Sales and marketing",
+        "title": "Sales Support Specialist",
+        "soc": "43-6014",
+        "closest": true,
+        "desc": "Supports the sales process for private-pay clients after the first contact.",
+        "tasks": [
+          {
+            "t": "Update the CRM pipeline",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Follow up with families after the assessment",
+            "f": "Daily",
+            "c": "F"
+          },
+          {
+            "t": "Prepare service proposals and rate sheets from agency pricing",
+            "f": "Daily",
+            "c": "S"
+          },
+          {
+            "t": "Prepare service agreements for e-signature",
+            "f": "Weekly",
+            "c": "S"
+          },
+          {
+            "t": "Report the sales pipeline",
+            "f": "Weekly",
+            "c": "F"
+          },
+          {
+            "t": "Set prices or discounts",
+            "f": "As needed",
+            "c": "R"
+          }
+        ],
+        "skills": [
+          "Follow-up discipline",
+          "Writing",
+          "CRM"
+        ],
+        "exp": "1+ year in sales support",
+        "eng": "B2+",
+        "software": [
+          "CRM (examples: HubSpot, Salesforce, the platform’s CRM module)",
+          "E-signature (examples: DocuSign, Adobe Acrobat Sign)",
+          "Microsoft 365 or Google Workspace (Excel/Sheets, Outlook/Gmail)",
+          "Cloud phone and texting (examples: RingCentral, Microsoft Teams Phone)"
+        ],
+        "suit": "Mostly suitable; pricing decisions stay with the agency.",
+        "train": [
+          "Private-pay home care sales process",
+          "CRM",
+          "HIPAA"
+        ],
+        "offer": "Growth and client retention support",
+        "scores": {
+          "recurring": 4,
+          "standard": 4,
+          "training": 4,
+          "value": 3,
+          "remote": 3.7
+        },
+        "tech": "CRM, e-signature",
+        "total": 18.7
+      }
+    ],
+    "regulatory": [
+      {
+        "title": "HIPAA allows offshore support, with a business associate agreement",
+        "text": "HHS says covered entities and business associates may use service providers that store health information outside the U.S., if they sign a business associate agreement and meet the other HIPAA requirements. HIPAA has no offshore-specific rules, but location affects risk, which agencies must cover in their Security Rule risk analysis.",
+        "src": "HHS OCR, HIPAA FAQ on cloud providers storing ePHI outside the U.S.",
+        "url": "https://www.hhs.gov/hipaa/for-professionals/faq/do-the-hipaa-rules-allow-a-covered-entity-or-business-associate-to-use-a-csp-that-stores-ephi-on-servers-outside-of-the-united-states/index.html",
+        "kind": "Government"
+      },
+      {
+        "title": "Medicaid: no payment for services furnished from outside the U.S.",
+        "text": "Section 1902(a)(80) of the Social Security Act (added by ACA §6505) bars state Medicaid payments to institutions or entities located outside the U.S. A law-firm review says CMS clarified that this targets benefits and services, not administrative support; we did not find the CMS document itself.",
+        "src": "Shumaker, Loop & Kendrick, Offshoring Patient Data (Dec 12, 2025); state plan amendments on Medicaid.gov cite §1902(a)(80)",
+        "url": "https://www.shumaker.com/wp-content/themes/jrd-shumaker/inc/generate-insight-pdf.php?id=14838",
+        "kind": "Government rule; interpretation from a law firm"
+      },
+      {
+        "title": "Some states and payer contracts go further",
+        "text": "Texas’s Uniform Managed Care Contract bars offshore work and remote offshore access to Texas HHS systems or data; Ohio executive orders bar state agencies from contracting for offshore services; Florida law limits offshore storage of certain electronic health records. Medicare Advantage plans must collect attestations about offshore subcontractors that handle PHI, and plans may pass these duties to providers. Each agency should check its own state and payer contracts before giving a VA access.",
+        "src": "Shumaker, Loop & Kendrick, Offshoring Patient Data (Dec 12, 2025)",
+        "url": "https://www.shumaker.com/wp-content/themes/jrd-shumaker/inc/generate-insight-pdf.php?id=14838",
+        "kind": "Legal analysis (secondary)"
+      },
+      {
+        "title": "Clinical assessments are reserved for licensed clinicians",
+        "text": "Medicare’s home health rules require a registered nurse to conduct the initial assessment visit and, with limited therapist exceptions, the comprehensive assessment. Offshore VAs do not assess patients, answer OASIS items, accept patients clinically, change care plans or give health advice.",
+        "src": "42 CFR 484.55",
+        "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-484/subpart-B/section-484.55",
+        "kind": "Government"
+      },
+      {
+        "title": "Form I-9 document examination",
+        "text": "Employers must examine I-9 documents physically, or, if enrolled in E-Verify, may use the DHS alternative procedure: review copies, then examine the documents in a live video call. We classify this as restricted: a VA can prepare and track the paperwork, while the agency or its authorized representative examines the documents.",
+        "src": "USCIS, Remote Examination of Documents",
+        "url": "https://uscis.gov/i-9-central/remote-examination-of-documents",
+        "kind": "Government"
+      },
+      {
+        "title": "Background checks",
+        "text": "When employers use background-check companies, the Fair Credit Reporting Act requires the applicant’s consent and specific notices before and after any adverse decision. Those decisions stay with the agency.",
+        "src": "FTC, Using Consumer Reports: What Employers Need to Know",
+        "url": "https://ftc.gov/business-guidance/resources/using-consumer-reports-what-employers-need-know",
+        "kind": "Government"
+      },
+      {
+        "title": "Marketing calls and texts",
+        "text": "The TCPA requires prior express written consent for telemarketing calls or texts made with an autodialer or prerecorded voice. The FCC’s stricter one-to-one consent rule was vacated by the Eleventh Circuit in January 2025 and later removed by the FCC. VAs doing outreach must work from the agency’s consent and Do Not Call records.",
+        "src": "Federal Register, Aug 29, 2025 (FCC final rule)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-29/html/2025-16641.htm",
+        "kind": "Government"
+      },
+      {
+        "title": "Coding certification",
+        "text": "No federal licence is needed for medical records or coding work, but BLS notes employers may prefer or expect certification. Only certified VAs should assign diagnosis codes.",
+        "src": "BLS Occupational Outlook Handbook, Medical Records Specialists",
+        "url": "https://www.bls.gov/ooh/Healthcare/medical-records-and-health-information-technicians.htm",
+        "kind": "Government"
+      },
+      {
+        "title": "State licensing",
+        "text": "Home care agency licensing rules apply to the agency and vary by state. We did not find a reliable national summary of which office functions each state requires to be performed by in-state or licensed staff, so agencies should confirm with their state licensing body.",
+        "src": "ClearDesk research note",
+        "url": "",
+        "kind": "Gap"
+      }
+    ],
+    "services": [
+      {
+        "name": "Scheduling and coverage desk",
+        "desc": "Schedule upkeep, call-out handling and open-shift filling, with evening and weekend coverage across U.S. time zones.",
+        "roles": [
+          "Home Care Scheduler",
+          "Staffing Coordinator",
+          "Scheduling Assistant"
+        ]
+      },
+      {
+        "name": "Intake and referral desk",
+        "desc": "Answer inquiries, verify coverage, process referrals and book assessments.",
+        "roles": [
+          "Intake Coordinator",
+          "Referral Coordinator",
+          "Patient Services Coordinator",
+          "Customer Service Representative"
+        ]
+      },
+      {
+        "name": "Recruiting and onboarding pipeline",
+        "desc": "Post, screen, schedule and onboard caregivers; track credentials.",
+        "roles": [
+          "Recruiting Coordinator",
+          "Recruitment Assistant",
+          "Caregiver Recruitment Specialist",
+          "Onboarding Coordinator",
+          "HR Assistant"
+        ]
+      },
+      {
+        "name": "Billing, AR and payroll support",
+        "desc": "Clean claims, denial follow-up, payment posting and payroll preparation for agency approval.",
+        "roles": [
+          "Billing Assistant",
+          "Accounts Receivable Assistant",
+          "Payroll Assistant"
+        ]
+      },
+      {
+        "name": "Compliance and records support",
+        "desc": "Record audits, order tracking and audit preparation, with no clinical content.",
+        "roles": [
+          "Documentation Assistant",
+          "Care Coordination Assistant"
+        ]
+      },
+      {
+        "name": "Owner and office support",
+        "desc": "Inbox, calendar, documents, trackers and reports.",
+        "roles": [
+          "Administrative Assistant",
+          "Operations Assistant"
+        ]
+      },
+      {
+        "name": "Growth and client retention support",
+        "desc": "CRM upkeep, lead follow-up, marketing content and client check-ins.",
+        "roles": [
+          "Business Development Assistant",
+          "Marketing Assistant",
+          "Lead Generation Specialist",
+          "Social Media Assistant",
+          "Sales Support Specialist",
+          "Client Services Assistant"
+        ]
+      }
+    ],
+    "core_training": [
+      "U.S. home care 101: medical vs non-medical care, Medicare, Medicaid and private pay, EVV",
+      "HIPAA privacy and security, with yearly refreshers and the agency’s business associate agreement",
+      "Escalation protocol: what is clinical, what is an emergency, and who to call",
+      "U.S. business communication on the phone and in writing",
+      "The agency’s own software in a practice environment"
+    ],
+    "next_due": "2027-05-31",
+    "next_edition": "BLS OEWS May 2026 and Employment Projections 2026–36"
+  },
   "release_calendar": [
     {
       "source": "BLS Current Employment Statistics",

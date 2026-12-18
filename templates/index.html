@@ -139,6 +139,44 @@ td.save { font-weight: 600; }
 .def-table td { vertical-align: top; }
 .def-table .src2 { font-size: .8rem; color: var(--muted); }
 .card .src2 { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+.ch-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.ch-filter button { font: inherit; font-size: .88rem; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 999px; padding: 5px 14px; }
+.ch-filter button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .ch-filter button[aria-pressed="true"] { color: #0b1414; } }
+.ch-item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 0 16px; margin: 0 0 10px; }
+.ch-item > summary { padding: 14px 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.ch-item .cat { font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.ch-item .seg { font-size: .82rem; color: var(--muted); flex-basis: 100%; font-weight: 400; }
+.ch-grid { display: grid; grid-template-columns: 180px 1fr; gap: 8px 16px; padding: 0 0 16px; font-size: .92rem; }
+.ch-grid dt { font-weight: 600; color: var(--muted); }
+.ch-grid dd { margin: 0; }
+.ch-grid ul { margin: 0; padding-left: 18px; }
+@media (max-width: 640px) { .ch-grid { grid-template-columns: 1fr; } .ch-grid dt { margin-top: 6px; } }
+.vam-h { margin: 28px 0 10px; font-size: 1.05rem; }
+#vam-compare { font-size: .86rem; }
+#vam-compare .mix-l { white-space: normal; }
+#vam-compare td, #vam-compare th { padding-left: 8px; padding-right: 8px; }
+.cls { display: inline-block; font-size: .74rem; font-weight: 600; border-radius: 4px; padding: 1px 7px; margin-right: 4px; white-space: nowrap; }
+.cls.F { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.cls.S { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+.cls.R { background: color-mix(in srgb, var(--muted) 22%, transparent); color: var(--fg); }
+.mix { display: flex; height: 8px; border-radius: 4px; overflow: hidden; width: 110px; margin: 4px 0 2px; background: var(--line); }
+.mix i { display: block; height: 100%; } .mix .F { background: var(--ok); } .mix .S { background: var(--warn); } .mix .R { background: var(--muted); }
+.mix-l { font-size: .78rem; color: var(--muted); white-space: nowrap; }
+.ch-grid .mix-l, .ch-grid dd { white-space: normal; min-width: 0; overflow-wrap: anywhere; }
+.ch-grid dd .mix-l:not(:first-child) { display: block; }
+.rate { font-weight: 700; white-space: nowrap; } .rate.High { color: var(--ok); } .rate.Medium { color: var(--warn); }
+.vam-top { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.vam-top li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+.vam-top .sc { color: var(--muted); font-size: .85rem; }
+.vam-method { margin: 10px 0 0; font-size: .92rem; }
+.vam-method summary { cursor: pointer; font-weight: 600; }
+.vam-method table { margin-top: 8px; }
+.task-tbl { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.task-tbl td, .task-tbl th { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+.task-tbl th { color: var(--muted); font-weight: 600; }
+.reg-item { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 0 0 14px; }
+.reg-item b { display: block; margin-bottom: 2px; }
 </style>
 </head>
 <body>
@@ -324,13 +362,35 @@ td.save { font-weight: 600; }
     </div>
   </div>
 
-  <h3 style="margin:26px 0 10px">Tasks a VA can take on <span class="tag view">ClearDesk assessment</span></h3>
-  <div class="table-wrap">
-    <table class="role-table" id="opp-table">
-      <thead><tr><th scope="col">Role</th><th scope="col">Remote fit</th><th scope="col">Work a ClearDesk VA can take on</th><th scope="col" class="n">U.S. jobs <span class="tag data">BLS</span></th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
+  <h3 style="margin:30px 0 8px" id="va-matrix">Home care VA opportunity matrix</h3>
+  <p class="note" style="margin:0 0 12px;max-width:82ch">25 U.S. home care office positions, broken into their tasks. Each task is classified, not the whole job: every position keeps some work with the agency’s own staff.</p>
+  <div class="callout" style="margin:0 0 16px"><p><strong>Task classes</strong> <span class="tag view">ClearDesk assessment</span><br>
+    <span class="cls F">Fully remote</span> can generally be done offshore with authorized access and the agency’s procedures.<br>
+    <span class="cls S">Remote with supervision</span> needs agency oversight, approval, or specialized knowledge.<br>
+    <span class="cls R">Restricted</span> needs U.S. presence, a licence, clinical judgment, or other authorization. Offshore VAs never perform clinical activities, make medical decisions, or perform regulated functions.</p>
+    <p style="margin-top:8px"><span class="tag data">Published data</span> marks figures from BLS, O*NET or research. Job titles used by agencies don’t match the federal occupation list one-to-one, so each position shows the closest BLS occupation used for its wage, education and English figures.</p></div>
+
+  <h4 class="vam-h">Top 10 positions for ClearDesk <span class="tag view">ClearDesk assessment</span></h4>
+  <ol class="vam-top" id="vam-top"></ol>
+  <details class="vam-method"><summary>How the ranking is scored</summary><div id="vam-method"></div></details>
+
+  <h4 class="vam-h">VA opportunity comparison</h4>
+  <p class="note" style="margin:0 0 10px;max-width:82ch"><span class="tag data">Published data</span> U.S. wage benchmark (BLS median hourly wage). <span class="tag view">ClearDesk assessment</span> every other column. English levels use the CEFR scale (B2 upper-intermediate, C1 advanced). Sorted by ClearDesk rating.</p>
+  <div class="table-wrap"><table class="role-table def-table" id="vam-compare"><thead><tr>
+    <th scope="col">Job position</th><th scope="col">Remote suitability (tasks)</th><th scope="col">Training difficulty</th><th scope="col">English needed</th><th scope="col">Technical skills</th><th scope="col" class="n">U.S. wage benchmark</th><th scope="col">ClearDesk rating</tr></thead><tbody></tbody></table></div>
+
+  <h4 class="vam-h">Position profiles</h4>
+  <p class="note" style="margin:0 0 10px">Open a position for its tasks, requirements, software, training and ClearDesk service fit.</p>
+  <div class="ch-filter" id="vam-filter" role="group" aria-label="Filter positions by area"></div>
+  <div id="vam-list"></div>
+
+  <h4 class="vam-h">Potential ClearDesk service offerings <span class="tag view">ClearDesk assessment</span></h4>
+  <div class="grid2" id="vam-services"></div>
+  <div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Core training for every home care VA <span class="tag view">ClearDesk assessment</span></h3><ul class="tasks" id="vam-core"></ul></div>
+
+  <h4 class="vam-h">Regulatory considerations</h4>
+  <p class="note" style="margin:0 0 10px;max-width:82ch">This is a summary of public sources, not legal advice. Agencies should confirm rules for their own states and payer contracts.</p>
+  <div id="vam-reg"></div>
 
   <h3 style="margin:26px 0 10px">Savings calculator</h3>
   <p class="note" style="margin:0 0 12px">Enter ClearDesk's hourly rate to compare it with what U.S. home health agencies pay each role. Nothing you type is saved or sent.</p>
@@ -838,12 +898,9 @@ td.save { font-weight: 600; }
       .sort(function (a, b) { return (b.pay || 0) - (a.pay || 0); });
     var jobs = list.reduce(function (t, r) { return t + (r.employment || 0); }, 0);
     var pay = list.reduce(function (t, r) { return t + (r.pay || 0); }, 0);
-    var high = list.filter(function (r) { return r.fit.fit === "High"; });
-    var highJobs = high.reduce(function (t, r) { return t + (r.employment || 0); }, 0);
     var lead = document.getElementById("opp-lead");
     lead.append("U.S. home health agencies employ ", el("b", { text: comma(jobs) }), " people in these seven office roles and pay them about ",
-      el("b", { text: "$" + (pay / 1e9).toFixed(2) + " billion" }), " a year in wages (May " + y + "). By ClearDesk’s assessment, ",
-      el("b", { text: high.length + " of the 7 roles" }), ", covering " + comma(highJobs) + " jobs, can be done fully remotely.");
+      el("b", { text: "$" + (pay / 1e9).toFixed(2) + " billion" }), " a year in wages (May " + y + "). ClearDesk’s task-by-task assessment below finds most of this work can be done remotely, while every position keeps some tasks with agency staff.");
 
     var bars = document.getElementById("opp-bars"), max = Math.max.apply(null, list.map(function (r) { return r.pay || 0; }));
     list.forEach(function (r) {
@@ -862,14 +919,6 @@ td.save { font-weight: 600; }
       stat(fmt(eYoyPct, "spct"), "Growth in non-medical home care jobs over the past year, to " + fmt(eLast ? eLast.jobs_thousands * 1000 : null, "int") + " (" + monthName(eLast && eLast.month) + ")"),
       stat(fmt(bp.openings_per_year, "int"), "Aide job openings expected each year, " + bp.base_year + "–" + String(bp.end_year).slice(2)));
     document.getElementById("opp-demand-note").textContent = "Every new hire and every new patient creates scheduling, intake, payroll and billing work in the back office.";
-
-    var tb = document.querySelector("#opp-table tbody");
-    list.forEach(function (r) {
-      var tasks = el("ul", { cls: "tasks" }, (r.fit.tasks || []).map(function (t) { return el("li", { text: t }); }));
-      if (r.fit.note) tasks.appendChild(el("li", { text: r.fit.note, style: "color:var(--muted)" }));
-      tb.appendChild(el("tr", null, [el("td", { text: r.role }), el("td", null, [el("span", { cls: "fit " + (r.fit.fit || ""), text: r.fit.fit || DASH })]),
-        el("td", null, [tasks]), el("td", { cls: "n", text: isNum(r.employment) ? comma(r.employment) : "" })]));
-    });
 
     var rateIn = document.getElementById("calc-rate"), vasIn = document.getElementById("calc-vas"), ctb = document.querySelector("#calc-table tbody"), note = document.getElementById("calc-note");
     function calc() {
@@ -891,6 +940,115 @@ td.save { font-weight: 600; }
     var g = document.getElementById("opp-states");
     st.forEach(function (s, i) {
       g.appendChild(statCard(comma(s.employment), (i + 1) + ". " + s.state, "aides · concentration " + F.lq(s.location_quotient) + "× the U.S. share", true));
+    });
+  })();
+
+  // ---------- VA opportunity matrix
+  (function () {
+    var V = Y.va_matrix || {}, roles = (V.roles || []).slice(), list = document.getElementById("vam-list");
+    if (!list || !roles.length) return;
+    var CLS = { F: "Fully remote", S: "Remote with supervision", R: "Restricted" };
+    var WO = L.workforce_occ || {}, occ = WO.occupations || {}, wy = WO.year;
+    function wage(soc) {
+      var o = occ[soc] || {}, hh = (o["621600"] || {}), all = (o["000000"] || {}), fb = (V.wage_fallback || {})[soc];
+      if (isNum(hh.hourly_median)) return { v: hh.hourly_median, where: "home health care services", jobs: hh.employment, all: all.hourly_median, src: "BLS OEWS, May " + wy, url: "https://www.bls.gov/oes/current/oes" + soc.replace("-", "") + ".htm" };
+      if (isNum(all.hourly_median)) return { v: all.hourly_median, where: "all industries", src: "BLS OEWS, May " + wy, url: "https://www.bls.gov/oes/current/oes" + soc.replace("-", "") + ".htm" };
+      if (fb) return { v: fb.hourly, where: "all industries", src: fb.src, url: fb.url };
+      return null;
+    }
+    roles.forEach(function (r) {
+      r.n = { F: 0, S: 0, R: 0 }; r.tasks.forEach(function (t) { r.n[t.c]++; });
+      r.w = wage(r.soc); r.soct = (V.soc || {})[r.soc] || {};
+      r.rating = r.total >= 20 ? "High" : r.total >= 16 ? "Medium" : "Low";
+      r.diff = r.scores.training >= 5 ? "Low" : r.scores.training >= 4 ? "Low to medium" : r.scores.training >= 3 ? "Medium" : "High";
+      r.hhJobs = (r.w && r.w.where === "home health care services" && r.w.jobs) || 0;
+    });
+    function mix(r) {
+      var n = r.tasks.length, bar = el("div", { cls: "mix", "aria-hidden": "true" });
+      ["F", "S", "R"].forEach(function (k) { if (r.n[k]) { var i = el("i", { cls: k }); i.style.width = (r.n[k] / n * 100) + "%"; bar.append(i); } });
+      return el("div", null, [bar, el("div", { cls: "mix-l", text: r.n.F + " fully remote · " + r.n.S + " supervised · " + r.n.R + " restricted" })]);
+    }
+    function wageText(r) { return r.w ? F.usd2(r.w.v) + "/hr" : DASH; }
+    function wageNote(r) { return r.w ? "Median, " + r.w.where + (isNum(r.w.jobs) ? ", based on " + comma(r.w.jobs) + " jobs" : "") + " (" + r.w.src + ")" + (r.w.where === "home health care services" && isNum(r.w.all) ? "; all industries " + F.usd2(r.w.all) + "/hr" : "") : "Not available"; }
+
+    // ranking: total score, ties broken by BLS employment in home health care services
+    var ranked = roles.slice().sort(function (a, b) { return (b.total - a.total) || (b.hhJobs - a.hhJobs); });
+    var top = document.getElementById("vam-top");
+    ranked.slice(0, 10).forEach(function (r) {
+      top.append(el("li", null, [el("b", { text: r.title }), " ",
+        el("span", { cls: "sc", text: "— " + r.total.toFixed(1) + " of 25 (remote " + r.scores.remote.toFixed(1) + ", recurring " + r.scores.recurring + ", standardized " + r.scores.standard + ", trainable " + r.scores.training + ", value " + r.scores.value + ")" }),
+        el("div", { cls: "sc", text: r.offer })]));
+    });
+    var m = document.getElementById("vam-method");
+    m.append(el("p", { text: "Each position gets five scores from 1 (weak) to 5 (strong), added together for a total out of 25. All five are ClearDesk’s assessment, not published data:" }),
+      el("table", { cls: "task-tbl" }, [el("thead", null, [el("tr", null, [el("th", { text: "Criterion" }), el("th", { text: "How it is scored" })])]), el("tbody", null, [
+        ["Remote suitability", "Calculated from the task list: 1 + 4 × (fully remote tasks + half of supervised tasks) ÷ all tasks."],
+        ["Recurring workload", "How much of the work repeats daily or weekly, so a VA has steady hours."],
+        ["Process standardization", "How rule-based and repeatable the work is across agencies."],
+        ["Training feasibility", "How quickly a VA can reach competence; informed by BLS’s typical training (short-term or moderate-term on-the-job) and whether payer or medical knowledge is needed."],
+        ["Business value", "Link to documented agency pain points in industry surveys and research (recruiting, call-outs, referrals, billing) and the cost of the role in the U.S."]
+      ].map(function (x) { return el("tr", null, [el("td", null, [el("b", { text: x[0] })]), el("td", { text: x[1] })]); }))]),
+      el("p", { text: "Rating: High is 20 or more, Medium 16 to 19.9, Low below 16. Ties are broken by BLS employment of the matching occupation in home health care services (published data). Weights are equal; agencies with different priorities could reasonably rank positions differently." }));
+
+    var cb = document.querySelector("#vam-compare tbody");
+    ranked.forEach(function (r) {
+      cb.append(el("tr", null, [el("td", null, [el("b", { text: r.title }), el("div", { cls: "mix-l", text: r.group })]),
+        el("td", null, [mix(r)]), el("td", { text: r.diff }), el("td", { text: r.eng }), el("td", { text: r.tech }),
+        el("td", { cls: "n", title: wageNote(r), text: wageText(r) }),
+        el("td", null, [el("span", { cls: "rate " + r.rating, text: r.rating }), el("div", { cls: "mix-l", text: r.total.toFixed(1) + " / 25" })])]));
+    });
+
+    function dd(k) { var d = el("dd"); (Array.isArray(k) ? k : [k]).forEach(function (x) { if (x != null) d.append(typeof x === "string" ? document.createTextNode(x) : x); }); return d; }
+    function ul(a) { return el("ul", null, a.map(function (x) { return el("li", { text: x }); })); }
+    var groups = [], nodes = [];
+    roles.forEach(function (r) {
+      if (groups.indexOf(r.group) < 0) groups.push(r.group);
+      var st = r.soct, freq = ["Daily", "Weekly", "Monthly", "As needed"];
+      var tt = el("table", { cls: "task-tbl" }, [el("thead", null, [el("tr", null, [el("th", { text: "Task" }), el("th", { text: "How often" }), el("th", { text: "Class" })])])]);
+      var tb = el("tbody"); tt.append(tb);
+      freq.forEach(function (f) { r.tasks.filter(function (t) { return t.f === f; }).forEach(function (t) { tb.append(el("tr", null, [el("td", { text: t.t }), el("td", { text: f }), el("td", null, [el("span", { cls: "cls " + t.c, text: CLS[t.c] })])])); }); });
+      var remoteT = r.tasks.filter(function (t) { return t.c !== "R"; }).map(function (t) { return t.t + (t.c === "S" ? " (with supervision)" : ""); });
+      var restT = r.tasks.filter(function (t) { return t.c === "R"; }).map(function (t) { return t.t; });
+      var A = function (t) { return el("span", { cls: "tag view", text: t || "Assessment" }); }, P = function () { return el("span", { cls: "tag data", text: "Published" }); };
+      var grid = el("dl", { cls: "ch-grid" }, [
+        el("dt", { text: "U.S. job title" }), dd([r.title + " ", el("span", { cls: "mix-l", text: "Closest BLS occupation: " + r.soc + " " + (st.title || "") + (r.closest ? " (closest match; BLS has no separate category for this title)" : "") })]),
+        el("dt", null, ["Job description"]), dd([r.desc + " ", el("br"), el("span", { cls: "mix-l" }, ["BLS definition of " + r.soc + ": " + (st.definition || "") + " ", link("https://www.bls.gov/oes/current/oes" + r.soc.replace("-", "") + ".htm", "BLS")])]),
+        el("dt", null, ["Tasks by frequency ", A("Assessment")]), dd(tt),
+        el("dt", null, ["Tasks that can be done remotely ", A()]), dd(ul(remoteT)),
+        el("dt", null, ["Tasks that need U.S. presence or authorization ", A()]), dd(restT.length ? ul(restT) : "None identified in this task list; final approvals still stay with the agency."),
+        el("dt", null, ["Required skills ", A()]), dd(ul(r.skills)),
+        el("dt", null, ["Education ", P()]), dd("BLS typical entry-level education for " + r.soc + ": " + (st.education || DASH) + ". U.S. requirement; for VAs, ClearDesk would assess equivalent skills."),
+        el("dt", null, ["Relevant experience"]), dd([el("span", { text: "BLS: work experience " + (st.experience || DASH).toLowerCase() + "; training " + (st.training || DASH).toLowerCase() + ". " }), P(), el("br"), el("span", { text: "Suggested VA profile: " + r.exp + " " }), A()]),
+        el("dt", null, ["English requirement"]), dd([el("span", { text: (V.english_levels || {})[r.eng] + " " }), A(), el("br"), el("span", { cls: "mix-l", text: "O*NET importance of English Language knowledge for " + r.soc + ": " + (st.english_importance != null ? st.english_importance + " out of 100" : DASH) + " " }), P()]),
+        el("dt", null, ["Common software ", A("Examples")]), dd(ul(r.software)),
+        el("dt", null, ["U.S. wage benchmark ", P()]), dd(r.w ? [el("b", { text: wageText(r) }), " " + wageNote(r) + ". ", link(r.w.url, "Source")] : DASH),
+        el("dt", null, ["Outsourcing suitability ", A()]), dd([mix(r), r.suit, (st.remote_score != null ? " Published teleworkability score (Dingel & Neiman) for " + r.soc + ": " + st.remote_score + "." : "")]),
+        el("dt", null, ["Recommended VA training ", A()]), dd(ul(r.train.concat(["Plus the core training below"]))),
+        el("dt", null, ["Potential ClearDesk service ", A()]), dd(r.offer + " · Rating: " + r.rating + " (" + r.total.toFixed(1) + " of 25)")
+      ]);
+      var node = el("details", { cls: "ch-item", "data-cat": r.group }, [
+        el("summary", null, [el("span", { cls: "cat", text: r.group }), el("b", { text: r.title }), el("span", { cls: "rate " + r.rating, text: r.rating }), el("span", { cls: "seg", text: r.n.F + " of " + r.tasks.length + " tasks fully remote · " + r.n.R + " restricted · " + wageText(r) + " U.S. median" })]), grid]);
+      nodes.push(node); list.append(node);
+    });
+    var f = document.getElementById("vam-filter");
+    ["All"].concat(groups).forEach(function (g, i) {
+      var c = i ? roles.filter(function (r) { return r.group === g; }).length : roles.length;
+      var b = el("button", { type: "button", "aria-pressed": i ? "false" : "true", text: g + " (" + c + ")" });
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(f.children, function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        nodes.forEach(function (n) { n.hidden = !(g === "All" || n.getAttribute("data-cat") === g); });
+      });
+      f.append(b);
+    });
+
+    var sv = document.getElementById("vam-services");
+    (V.services || []).forEach(function (s) { sv.append(el("div", { cls: "card" }, [el("h3", { text: s.name, style: "margin:0 0 6px" }), el("p", { text: s.desc, style: "margin:0 0 6px" }), el("div", { cls: "mix-l", text: "Positions: " + s.roles.join(", "), style: "white-space:normal" })])); });
+    var core = document.getElementById("vam-core"); (V.core_training || []).forEach(function (t) { core.append(el("li", { text: t })); });
+    var rg = document.getElementById("vam-reg");
+    (V.regulatory || []).forEach(function (x) {
+      rg.append(el("div", { cls: "reg-item" }, [el("b", { text: x.title }), el("span", { text: x.text + " " }),
+        el("span", { cls: "src2" }, [x.url ? link(x.url, x.src) : x.src, ". Type: " + x.kind + "."])]));
     });
   })();
 
