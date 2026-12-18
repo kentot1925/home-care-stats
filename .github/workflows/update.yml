@@ -67,16 +67,23 @@ jobs:
       - name: Save new data to the repository
         if: steps.guard.outputs.skip != 'true'
         run: |
-          if [ -z "$(git status --porcelain -- data/live_data.json data/changes.json)" ]; then
+          if [ -z "$(git status --porcelain -- data/live_data.json data/changes.json data/source_health.json data/update_log.json)" ]; then
             echo "No new data."
           else
             git config user.name "home-care-stats-bot"
             git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add data/live_data.json data/changes.json
+            git add data/live_data.json data/changes.json data/source_health.json data/update_log.json
             git commit -m "Update data $(date -u +%Y-%m-%d)"
             git pull --rebase origin main
             git push
           fi
+
+      - name: Open or close data-refresh failure alerts
+        if: steps.guard.outputs.skip != 'true'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/notify_failures.py
 
       - name: Check yearly-update reminders
         if: steps.guard.outputs.skip != 'true'

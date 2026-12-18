@@ -41,6 +41,8 @@ def build(out: Path = SITE) -> Path:
     yearly = load(ROOT / "config" / "yearly_data.json", {})
     changes = load(ROOT / "data" / "changes.json", [])
     va = load(ROOT / "config" / "va_opportunities.json", {})
+    health = load(ROOT / "data" / "source_health.json", {})
+    runlog = load(ROOT / "data" / "update_log.json", [])
 
     # The home care page and its downloads carry only home care data; HVAC and real
     # estate data go to their own folders (see build_industry.py).
@@ -60,6 +62,10 @@ def build(out: Path = SITE) -> Path:
         "yearly": hc_yearly,
         "changes": hc_changes,
         "va": va,
+        "health": {k: v for k, v in health.items() if not k.startswith(other)},
+        "runlog": [dict(r, checked=[k for k in r.get("checked", []) if not k.startswith(other)],
+                        changed=[k for k in r.get("changed", []) if not k.startswith(other)],
+                        failed={k: m for k, m in r.get("failed", {}).items() if not k.startswith(other)}) for r in runlog[:30]],
         "built_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     # Safe to embed inside <script>: escape the characters HTML could act on.

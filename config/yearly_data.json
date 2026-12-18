@@ -2727,7 +2727,715 @@
       "The agency’s own software in a practice environment"
     ],
     "next_due": "2027-05-31",
-    "next_edition": "BLS OEWS May 2026 and Employment Projections 2026–36"
+    "next_edition": "BLS OEWS May 2026 and Employment Projections 2026–36",
+    "edition": "ClearDesk assessment, Dec 18, 2026"
+  },
+  "research": {
+    "source": "ClearDesk research framework",
+    "verified_on": "2026-12-18",
+    "classes": {
+      "A": {
+        "name": "Official government statistics",
+        "desc": "Published by a U.S. federal agency or advisory body (BLS, CMS, Census Bureau, MedPAC, HHS), including official projections and simple arithmetic on them."
+      },
+      "B": {
+        "name": "Industry association research",
+        "desc": "Research by trade associations and sector research organizations (for example the National Alliance for Care at Home, formerly NAHC, and PHI). Credible but produced by organizations with a policy position."
+      },
+      "C": {
+        "name": "Independent research, surveys and market forecasts",
+        "desc": "Nonprofit policy research (KFF, Commonwealth Fund), academic studies, vendor-sponsored agency surveys and private market research. Samples and methods vary; vendor surveys describe the agencies that answered."
+      },
+      "D": {
+        "name": "ClearDesk analytical assessment",
+        "desc": "ClearDesk’s own analysis of published data: task classifications, scores, ratings and interpretations."
+      },
+      "E": {
+        "name": "ClearDesk assumption or projection",
+        "desc": "A forward-looking assumption ClearDesk makes where no published data exists. Treat as a hypothesis to test."
+      }
+    },
+    "registry": [
+      {
+        "id": "ces",
+        "cls": "A",
+        "org": "BLS",
+        "dataset": "Current Employment Statistics: home health care services jobs (series CES6562160001)",
+        "url": "https://data.bls.gov/timeseries/CES6562160001",
+        "live": "ces",
+        "freq": "Monthly",
+        "geo": "United States (national)",
+        "ind": "NAICS 6216 home health care services",
+        "limits": "Counts payroll jobs, not people, and excludes the self-employed. The two newest months are preliminary and revised. Publication dates come from the BLS release calendar; the API does not supply them.",
+        "pub_note": "BLS Employment Situation release, first Friday of the month (approx.)"
+      },
+      {
+        "id": "ces_elderly",
+        "cls": "A",
+        "org": "BLS",
+        "dataset": "Current Employment Statistics: services for the elderly and persons with disabilities (CES6562412001)",
+        "url": "https://data.bls.gov/timeseries/CES6562412001",
+        "live": "ces_elderly",
+        "freq": "Monthly",
+        "geo": "United States (national)",
+        "ind": "NAICS 62412 (non-medical home care plus other services such as adult day programs)",
+        "limits": "Includes services other than home care, so it overstates non-medical home care alone. Preliminary months are revised.",
+        "pub_note": "BLS Employment Situation release"
+      },
+      {
+        "id": "oews",
+        "cls": "A",
+        "org": "BLS",
+        "dataset": "Occupational Employment and Wage Statistics: home health and personal care aides (SOC 31-1120), national and by state",
+        "url": "https://www.bls.gov/oes/",
+        "live": "oews",
+        "freq": "Yearly (May reference period, released the following spring)",
+        "geo": "United States, states and DC",
+        "ind": "All industries, by occupation",
+        "limits": "Wage and salary workers only; excludes the self-employed and many workers hired directly by families. Small-state estimates may be suppressed.",
+        "pub_note": "BLS OEWS release, spring"
+      },
+      {
+        "id": "roles",
+        "cls": "A",
+        "org": "BLS",
+        "dataset": "OEWS industry estimates: office roles at home health care services firms",
+        "url": "https://www.bls.gov/oes/current/naics4_621600.htm",
+        "live": "roles",
+        "freq": "Yearly",
+        "geo": "United States (national)",
+        "ind": "NAICS 6216",
+        "limits": "National only; estimates for small occupations may be suppressed or based on few workers.",
+        "pub_note": "BLS OEWS release, spring"
+      },
+      {
+        "id": "workforce_occ",
+        "cls": "A",
+        "org": "BLS",
+        "dataset": "OEWS: office occupations by industry (used for VA matrix wage benchmarks)",
+        "url": "https://www.bls.gov/oes/",
+        "live": "workforce_occ",
+        "freq": "Yearly",
+        "geo": "United States (national)",
+        "ind": "NAICS 6216, NAICS 62412 and all industries",
+        "limits": "Agency job titles map to the closest federal occupation, not one-to-one. Some cells rest on small samples (the page shows the employment count).",
+        "pub_note": "BLS OEWS release, spring"
+      },
+      {
+        "id": "census",
+        "cls": "A",
+        "org": "U.S. Census Bureau",
+        "dataset": "Population estimates by age (Vintage series)",
+        "url": "https://www.census.gov/programs-surveys/popest.html",
+        "live": "census",
+        "freq": "Yearly (age detail each June)",
+        "geo": "United States (national)",
+        "ind": "Whole population",
+        "limits": "Estimates, revised with each new vintage.",
+        "pub_note": "Census Vintage release"
+      },
+      {
+        "id": "nhe_t14",
+        "cls": "A",
+        "org": "CMS",
+        "dataset": "National Health Expenditure Accounts, Table 14: home health care spending by payer",
+        "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
+        "live": "nhe_t14",
+        "freq": "Yearly (December)",
+        "geo": "United States (national)",
+        "ind": "Freestanding home health agencies (medical home health)",
+        "limits": "Excludes hospital-based home health and most non-medical home care; cannot be added to non-medical figures.",
+        "pub_note": "CMS NHE release, December"
+      },
+      {
+        "id": "hc_qcew",
+        "cls": "A",
+        "org": "BLS",
+        "dataset": "Quarterly Census of Employment and Wages: establishments, employment and pay (NAICS 6216 and 62412)",
+        "url": "https://www.bls.gov/cew/",
+        "live": "hc_qcew",
+        "freq": "Yearly averages (quarterly data published about 5 months after each quarter)",
+        "geo": "United States (national)",
+        "ind": "NAICS 6216 and 62412, private sector",
+        "limits": "Covers jobs under unemployment insurance; excludes the self-employed and most family-hired workers.",
+        "pub_note": "BLS QCEW annual release"
+      },
+      {
+        "id": "nhe",
+        "cls": "A",
+        "org": "CMS",
+        "dataset": "National Health Expenditure Accounts: home health care spending",
+        "url": "",
+        "yearly": "nhe",
+        "freq": "Yearly (December)",
+        "geo": "United States (national)",
+        "ind": "Medical home health",
+        "limits": "Same scope as Table 14.",
+        "period": "Calendar year {Y.nhe.spending_year}"
+      },
+      {
+        "id": "nhe_projections",
+        "cls": "A",
+        "org": "CMS Office of the Actuary",
+        "dataset": "National Health Expenditure projections (Health Affairs)",
+        "url": "",
+        "yearly": "nhe_projections",
+        "freq": "Yearly (June)",
+        "geo": "United States (national)",
+        "ind": "Medical home health",
+        "limits": "Projection under current law at the time; revised every year.",
+        "period": "{Y.nhe_projections.avg_growth_period}"
+      },
+      {
+        "id": "bls_projections",
+        "cls": "A",
+        "org": "BLS",
+        "dataset": "Employment Projections and Occupational Outlook Handbook",
+        "url": "",
+        "yearly": "bls_projections",
+        "freq": "Yearly (late summer)",
+        "geo": "United States (national)",
+        "ind": "All industries, by occupation",
+        "limits": "Assumes a full-employment economy and no major shocks; projects jobs, not shortages.",
+        "period": "{Y.bls_projections.base_year}–{Y.bls_projections.end_year}"
+      },
+      {
+        "id": "medicare_rule",
+        "cls": "A",
+        "org": "CMS",
+        "dataset": "Home Health Prospective Payment System final rule",
+        "url": "",
+        "yearly": "medicare_rule",
+        "freq": "Yearly (proposed in summer, final in fall)",
+        "geo": "United States (national)",
+        "ind": "Medicare-certified home health agencies",
+        "limits": "Aggregate estimate; effects vary by agency.",
+        "period": "Calendar year {Y.medicare_rule.rule_year}"
+      },
+      {
+        "id": "medpac",
+        "cls": "A",
+        "org": "MedPAC",
+        "dataset": "Report to the Congress (home health chapter) and meeting materials",
+        "url": "",
+        "yearly": "medpac",
+        "freq": "Yearly (March report; draft analyses in December–January)",
+        "geo": "United States (national)",
+        "ind": "Medicare-certified home health agencies",
+        "limits": "Margins cover traditional Medicare only; recommendations are advice to Congress, not law.",
+        "period": "Data year {Y.medpac.data_year}"
+      },
+      {
+        "id": "census_revenue",
+        "cls": "A",
+        "org": "U.S. Census Bureau (via FRED)",
+        "dataset": "Annual Integrated Economic Survey and Service Annual Survey: industry revenue",
+        "url": "",
+        "yearly": "census_revenue",
+        "freq": "Yearly",
+        "geo": "United States (national)",
+        "ind": "NAICS 6216 and 62412",
+        "limits": "Employer firms only; the 62412 series stops in 2022.",
+        "period": "Through 2024 (6216); through 2022 (62412)"
+      },
+      {
+        "id": "outlook_policy",
+        "cls": "A",
+        "org": "CMS, Medicaid.gov, Congressional Research Service",
+        "dataset": "Laws, rules and programs affecting home care (EVV, Access Rule, HHVBP, 2025 reconciliation law)",
+        "url": "",
+        "yearly": "outlook_policy",
+        "freq": "Checked by hand; policy changes as announced",
+        "geo": "United States (national)",
+        "ind": "Medicare and Medicaid home care",
+        "limits": "Status can change quickly; some items rely on trade-press reports of pending changes.",
+        "period": "Status as of the access date"
+      },
+      {
+        "id": "o_net",
+        "cls": "A",
+        "org": "U.S. Department of Labor (O*NET)",
+        "dataset": "O*NET OnLine: English Language knowledge importance, by occupation",
+        "url": "https://www.onetonline.org/find/descriptor/result/2.C.7.a",
+        "freq": "Updated several times a year",
+        "geo": "United States (national)",
+        "ind": "All occupations",
+        "limits": "Importance ratings describe U.S. jobs, not offshore roles.",
+        "published": "O*NET database 30.x",
+        "period": "Current database",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "hhs_hipaa",
+        "cls": "A",
+        "org": "HHS Office for Civil Rights",
+        "dataset": "HIPAA guidance: service providers storing ePHI outside the U.S.",
+        "url": "https://www.hhs.gov/hipaa/for-professionals/faq/do-the-hipaa-rules-allow-a-covered-entity-or-business-associate-to-use-a-csp-that-stores-ephi-on-servers-outside-of-the-united-states/index.html",
+        "freq": "As issued",
+        "geo": "United States (national)",
+        "ind": "HIPAA covered entities and business associates",
+        "limits": "Guidance, not a full legal analysis; state and payer-contract rules can be stricter.",
+        "published": "HHS FAQ (current)",
+        "period": "Current rule",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "alliance",
+        "cls": "B",
+        "org": "National Alliance for Care at Home (formerly NAHC) and Research Institute for Home Care",
+        "dataset": "2026 Medicaid Home Care Chartbook",
+        "url": "https://allianceforcareathome.org/the-alliance-and-the-research-institute-for-home-care-release/",
+        "freq": "Yearly chartbooks",
+        "geo": "United States and states",
+        "ind": "Medicaid-funded home care",
+        "limits": "Listed for completeness; the free press release gives no figures, so the page does not quote any. The Alliance is an advocacy organization.",
+        "published": "Apr 27, 2026",
+        "period": "Not stated in the release",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "phi",
+        "cls": "B",
+        "org": "PHI",
+        "dataset": "Direct Care Workers in the United States: Key Facts 2025",
+        "url": "https://www.phinational.org/wp-content/uploads/2025/09/PHI-DCW-Key-Facts-Report-2025.pdf",
+        "freq": "Yearly",
+        "geo": "United States (national)",
+        "ind": "Direct care workforce, including home care",
+        "limits": "Advocacy research built mainly on federal surveys (ACS, BLS); figures as summarized by HomeCare magazine.",
+        "published": "Sep 2025",
+        "period": "2014–2024",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "kff_rates",
+        "cls": "C",
+        "org": "KFF",
+        "dataset": "Payment Rates for Medicaid Home Care in 2026 (survey of state Medicaid officials)",
+        "url": "https://kff.org/medicaid/payment-rates-for-medicaid-home-care-in-2026/",
+        "freq": "Yearly",
+        "geo": "United States, by state",
+        "ind": "Medicaid home care",
+        "limits": "Not every state answers every question.",
+        "published": "Nov 20, 2026",
+        "period": "2026",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "kff_demand",
+        "cls": "C",
+        "org": "KFF",
+        "dataset": "Medicaid long-term care spending and HCBS waiting lists",
+        "url": "",
+        "yearly": "demand_research",
+        "freq": "Yearly",
+        "geo": "United States, by state",
+        "ind": "Medicaid long-term care",
+        "limits": "Waiting-list counts are not comparable across states.",
+        "period": "2023–2026 (varies by figure)"
+      },
+      {
+        "id": "market",
+        "cls": "C",
+        "org": "Grand View Research, Fortune Business Insights, Mordor Intelligence",
+        "dataset": "U.S. home healthcare market size and forecasts (free summaries)",
+        "url": "",
+        "yearly": "market_estimates",
+        "freq": "Irregular",
+        "geo": "United States (national)",
+        "ind": "Each firm’s own definition",
+        "limits": "Proprietary methods; definitions differ, so totals range from about $100 billion to $160 billion and are not comparable with CMS figures.",
+        "period": "2024–2033 (varies by firm)"
+      },
+      {
+        "id": "hhax",
+        "cls": "C",
+        "org": "HHAeXchange (software vendor)",
+        "dataset": "2026 Homecare Insights: Provider Voices (survey of 465 HCBS providers)",
+        "url": "https://www.hhaexchange.com/2026-homecare-insights-provider-survey",
+        "freq": "Yearly",
+        "geo": "United States (national)",
+        "ind": "Home and community-based services providers using the vendor",
+        "limits": "Vendor survey of its own customers, mostly Medicaid HCBS agencies; not a random sample.",
+        "published": "Aug 2026",
+        "period": "2026 survey",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "axiscare",
+        "cls": "C",
+        "org": "AxisCare (software vendor), research by Leading Home Care",
+        "dataset": "2027 Future of Home Care report (survey of 380+ agency owners, executives and staff, October 2026)",
+        "url": "https://homehealthcarenews.com/2026/12/2027-future-of-home-care-report-finds-caregiver-shortages-rising-as-agencies-prioritize-company-culture-and-ai/",
+        "freq": "Yearly",
+        "geo": "United States (national)",
+        "ind": "Home care agencies (mostly non-medical)",
+        "limits": "Vendor-sponsored, self-selected respondents; figures as reported by Home Health Care News.",
+        "published": "Dec 8, 2026",
+        "period": "Survey fielded October 2026",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "gvr_sw",
+        "cls": "C",
+        "org": "Grand View Research",
+        "dataset": "Non-clinical homecare software market (global, free summary)",
+        "url": "https://www.grandviewresearch.com/industry-analysis/non-clinica-homecare-software-market-report",
+        "freq": "Irregular",
+        "geo": "Global",
+        "ind": "Home care software",
+        "limits": "Global, private estimate; method in the paid report.",
+        "published": "2026",
+        "period": "2025–2035",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "dn",
+        "cls": "C",
+        "org": "Dingel and Neiman (academic study)",
+        "dataset": "How Many Jobs Can Be Done at Home? (Journal of Public Economics, 2020)",
+        "url": "https://github.com/jdingel/DingelNeiman-workathome",
+        "freq": "One-time study",
+        "geo": "United States occupations",
+        "ind": "All occupations",
+        "limits": "Measures whether work needs physical presence, not whether it can legally be done from another country.",
+        "published": "2020",
+        "period": "O*NET data as of 2019",
+        "accessed": "2026-12-18"
+      },
+      {
+        "id": "va_matrix",
+        "cls": "D",
+        "org": "ClearDesk",
+        "dataset": "Home care VA opportunity matrix: task classifications, scores and ratings",
+        "url": "#va-matrix",
+        "yearly": "va_matrix",
+        "freq": "Reviewed yearly",
+        "geo": "U.S. agencies, offshore delivery",
+        "ind": "Home care office roles",
+        "limits": "ClearDesk’s judgment; agencies differ in size, payer mix, state and software.",
+        "period": "Current assessment",
+        "published": "Dec 18, 2026 (ClearDesk)"
+      }
+    ],
+    "outlook": [
+      {
+        "id": "market",
+        "title": "Home care market growth",
+        "head": "Medical home health spending is officially projected to keep growing faster than the economy; private forecasts vary widely by definition.",
+        "items": [
+          {
+            "text": "CMS projects home health spending to grow {Y.nhe_projections.avg_growth_pct|pct} a year on average, reaching {Y.nhe_projections.end_year_spending_billions|usdB} in {Y.nhe_projections.end_year}.",
+            "cls": "A",
+            "src": "CMS Office of the Actuary",
+            "url": "{Y.nhe_projections.url}",
+            "period": "{Y.nhe_projections.avg_growth_period}",
+            "published": "{Y.nhe_projections.edition}",
+            "assumptions": "CMS actuaries’ projection under the law in place at the time, using their economic and demographic assumptions; revised every June."
+          },
+          {
+            "text": "Private estimates of U.S. home healthcare market growth range from 7.4% to 10.0% a year (Fortune, Mordor, Grand View).",
+            "cls": "C",
+            "src": "Market research firms (free summaries)",
+            "url": "{Y.market_estimates.url}",
+            "period": "2025–2033 (varies)",
+            "published": "{Y.market_estimates.edition}",
+            "assumptions": "Proprietary methods and definitions, available only in paid reports."
+          },
+          {
+            "text": "Medicare rates: CMS finalized {Y.medicare_rule.aggregate_change_pct|spct} for {Y.medicare_rule.rule_year}; MedPAC recommended {Y.medpac.recommended_change_pct|spct} for {Y.medpac.recommendation_year}.",
+            "cls": "A",
+            "src": "CMS final rule; MedPAC",
+            "url": "{Y.medicare_rule.url}",
+            "period": "{Y.medicare_rule.rule_year}",
+            "published": "{Y.medicare_rule.edition}",
+            "assumptions": "Final rule is law for the year; MedPAC’s recommendation is advice to Congress."
+          }
+        ],
+        "means": [
+          "D",
+          "More patients and visits mean more intake, scheduling, billing and documentation work, while Medicare rate pressure pushes agencies to lower overhead per visit."
+        ]
+      },
+      {
+        "id": "aging",
+        "title": "Aging population",
+        "head": "The 65+ population keeps growing; older adults are projected to outnumber children by the mid-2030s.",
+        "items": [
+          {
+            "text": "Americans 65 and over: {L.census.share_65_plus_pct|pct} of the population.",
+            "cls": "A",
+            "src": "Census Bureau population estimates",
+            "url": "{L.census.source_url}",
+            "period": "Vintage {L.census.vintage}",
+            "published": "Census Vintage {L.census.vintage} release",
+            "assumptions": "Estimate, not a projection."
+          },
+          {
+            "text": "The 65+ share is projected to reach {Y.demand_research.share_65_2060_pct|pct} by 2060.",
+            "cls": "A",
+            "src": "{Y.demand_research.share_65_source}",
+            "url": "{Y.demand_research.share_65_url}",
+            "period": "To 2060",
+            "published": "Sep 2026",
+            "assumptions": "Census projection assumptions on births, deaths and migration."
+          },
+          {
+            "text": "Older adults ({Y.demand_research.milestone.older_millions} million) are projected to outnumber children ({Y.demand_research.milestone.children_millions} million) in {Y.demand_research.milestone.year}.",
+            "cls": "A",
+            "src": "{Y.demand_research.milestone.source}",
+            "url": "{Y.demand_research.milestone.url}",
+            "period": "2017–2060",
+            "published": "Revised Oct 8, 2019",
+            "assumptions": "Older projection series; assumptions set before 2017 and not updated for recent immigration or mortality changes."
+          }
+        ],
+        "means": [
+          "D",
+          "Demand for home care grows steadily; this is a long-term tailwind rather than a 3–5 year swing."
+        ]
+      },
+      {
+        "id": "workforce",
+        "title": "Caregiver workforce challenges",
+        "head": "Aide jobs are projected to grow fast, and shortages are reported by states and agencies.",
+        "items": [
+          {
+            "text": "Home health and personal care aide jobs are projected to grow {Y.bls_projections.growth_pct|pct}, with about {Y.bls_projections.openings_per_year|int} openings a year.",
+            "cls": "A",
+            "src": "BLS Employment Projections",
+            "url": "{Y.bls_projections.url}",
+            "period": "{Y.bls_projections.base_year}–{Y.bls_projections.end_year}",
+            "published": "{Y.bls_projections.edition}",
+            "assumptions": "BLS assumes a full-employment economy, no major shocks, and continuation of current trends. It projects jobs, not shortages."
+          },
+          {
+            "text": "The home care workforce grew from about 1.4 million (2014) to about 3.2 million (2024).",
+            "cls": "B",
+            "src": "PHI, Key Facts 2025 (as summarized by HomeCare magazine)",
+            "url": "https://www.homecaremag.com/news/report-highlights-challenges-issues-faced-direct-care-workers",
+            "period": "2014–2024",
+            "published": "Sep 2025",
+            "assumptions": "Historical count, not a forecast."
+          },
+          {
+            "text": "All responding states reported home care workforce shortages in 2026; 43 said shortages worsened.",
+            "cls": "C",
+            "src": "KFF, Payment Rates for Medicaid Home Care in 2026",
+            "url": "https://kff.org/medicaid/payment-rates-for-medicaid-home-care-in-2026/",
+            "period": "2026",
+            "published": "Nov 20, 2026",
+            "assumptions": "State officials’ reports, not a measured shortage."
+          },
+          {
+            "text": "61% of surveyed home care leaders named caregiver shortages their greatest challenge, up from 53% a year earlier.",
+            "cls": "C",
+            "src": "AxisCare 2027 Future of Home Care report",
+            "url": "https://homehealthcarenews.com/2026/12/2027-future-of-home-care-report-finds-caregiver-shortages-rising-as-agencies-prioritize-company-culture-and-ai/",
+            "period": "Survey October 2026",
+            "published": "Dec 8, 2026",
+            "assumptions": "Not a forecast: describes the agencies that answered."
+          }
+        ],
+        "means": [
+          "D",
+          "Recruiting, onboarding, scheduling and retention admin stay large, recurring workloads."
+        ]
+      },
+      {
+        "id": "labor",
+        "title": "Labor costs",
+        "head": "No official 3–5 year forecast of home care labor costs exists. The signals are rising pay pressure against flat or slow-growing payment rates.",
+        "items": [
+          {
+            "text": "Median aide pay: {L.oews.national.annual_median|usd} a year ({L.oews.national.hourly_median|usd2} an hour).",
+            "cls": "A",
+            "src": "BLS OEWS",
+            "url": "{L.oews.source_url}",
+            "period": "May {L.oews.year}",
+            "published": "BLS OEWS spring release",
+            "assumptions": "Current level, not a forecast."
+          },
+          {
+            "text": "Median Medicaid payment rate for personal care providers: $19 an hour in 2026, unchanged from 2025; 39 states raised rates, down from 48.",
+            "cls": "C",
+            "src": "KFF",
+            "url": "https://kff.org/medicaid/payment-rates-for-medicaid-home-care-in-2026/",
+            "period": "2026",
+            "published": "Nov 20, 2026",
+            "assumptions": "State survey."
+          },
+          {
+            "text": "60% of surveyed agency leaders point to rising costs for staff, supplies and services.",
+            "cls": "C",
+            "src": "AxisCare 2027 Future of Home Care report",
+            "url": "https://homehealthcarenews.com/2026/12/2027-future-of-home-care-report-finds-caregiver-shortages-rising-as-agencies-prioritize-company-culture-and-ai/",
+            "period": "Survey October 2026",
+            "published": "Dec 8, 2026",
+            "assumptions": "Not a forecast: describes the agencies that answered."
+          }
+        ],
+        "means": [
+          "E",
+          "We assume labor-cost pressure continues over 2027–2031 because pay pressure is reported while payer rates grow slowly. No published forecast confirms this."
+        ]
+      },
+      {
+        "id": "tech",
+        "title": "Technology adoption",
+        "head": "EVV is required for Medicaid visits, and agencies are investing in compliance, scheduling and billing systems.",
+        "items": [
+          {
+            "text": "States must use electronic visit verification for Medicaid personal care (from 2020) and home health (from 2023).",
+            "cls": "A",
+            "src": "Medicaid.gov",
+            "url": "https://www.medicaid.gov/medicaid/home-community-based-services/home-community-based-services-guidance-additional-resources/electronic-visit-verification",
+            "period": "In force",
+            "published": "Current",
+            "assumptions": "Law (21st Century Cures Act)."
+          },
+          {
+            "text": "63.9% of surveyed providers named EVV and compliance their top technology investment; 44.7% scheduling; 38.9% billing and payroll.",
+            "cls": "C",
+            "src": "HHAeXchange 2026 Provider Voices",
+            "url": "https://www.hhaexchange.com/2026-homecare-insights-provider-survey",
+            "period": "2026 survey",
+            "published": "Aug 2026",
+            "assumptions": "Not a forecast: describes the agencies that answered."
+          },
+          {
+            "text": "Global non-clinical homecare software market: estimated $5.8 billion in 2025, projected $18.8 billion by 2035 (12.5% a year).",
+            "cls": "C",
+            "src": "Grand View Research",
+            "url": "https://www.grandviewresearch.com/industry-analysis/non-clinica-homecare-software-market-report",
+            "period": "2025–2035",
+            "published": "2026",
+            "assumptions": "Proprietary methods and definitions, available only in paid reports."
+          }
+        ],
+        "means": [
+          "D",
+          "More work moves into software: data entry, exception handling and system upkeep, which are remote-capable tasks."
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "AI and automation",
+        "head": "Most agencies are exploring AI, few use it fully yet; scheduling and recruiting are where leaders expect the biggest effect.",
+        "items": [
+          {
+            "text": "57.1% of surveyed providers are engaging with AI in some way; 13.3% use it actively.",
+            "cls": "C",
+            "src": "HHAeXchange 2026 Provider Voices",
+            "url": "https://www.hhaexchange.com/2026-homecare-insights-provider-survey",
+            "period": "2026 survey",
+            "published": "Aug 2026",
+            "assumptions": "Not a forecast: describes the agencies that answered."
+          },
+          {
+            "text": "66% of surveyed leaders see AI-powered scheduling as a leading opportunity; 63% expect AI’s biggest five-year impact on caregiver workforce use and on recruiting.",
+            "cls": "C",
+            "src": "AxisCare 2027 Future of Home Care report",
+            "url": "https://homehealthcarenews.com/2026/12/2027-future-of-home-care-report-finds-caregiver-shortages-rising-as-agencies-prioritize-company-culture-and-ai/",
+            "period": "Next five years (respondents’ expectations)",
+            "published": "Dec 8, 2026",
+            "assumptions": "Expectations of survey respondents, not a measured forecast."
+          },
+          {
+            "text": "Office and administrative support jobs are projected to change by −4.0% across the U.S. economy.",
+            "cls": "A",
+            "src": "BLS Employment Projections (occupation 43-0000)",
+            "url": "https://www.bls.gov/emp/tables/emp-by-detailed-occupation.htm",
+            "period": "2025–2035",
+            "published": "Aug 27, 2026",
+            "assumptions": "BLS assumes a full-employment economy, no major shocks, and continuation of current trends. It projects jobs, not shortages."
+          }
+        ],
+        "means": [
+          "E",
+          "We assume AI will absorb some routine scheduling and data-entry steps but create exception-handling and system-operation work. VAs trained on the agency’s AI tools should hold up better than pure data-entry roles."
+        ]
+      },
+      {
+        "id": "admin",
+        "title": "Administrative workload",
+        "head": "Compliance and paperwork rank at the top of agency priorities, and new rules add reporting.",
+        "items": [
+          {
+            "text": "Compliance was providers’ top business priority in 2025 and 2026; cutting administrative work ranked second.",
+            "cls": "C",
+            "src": "HHAeXchange 2026 Provider Voices",
+            "url": "https://www.hhaexchange.com/2026-homecare-insights-provider-survey",
+            "period": "2025–2026",
+            "published": "Aug 2026",
+            "assumptions": "Not a forecast: describes the agencies that answered."
+          },
+          {
+            "text": "Medicaid Access Rule: states report from July 9, 2028, and from July 9, 2030 at least 80% of Medicaid payments for personal care, homemaker and home health aide services must go to worker pay (a revision was reported pending in July 2026).",
+            "cls": "A",
+            "src": "CMS-2442-F (summary by Public Consulting Group)",
+            "url": "https://publicconsultinggroup.com/insight/key-hcbs-provisions-in-the-medicaid-access-rule/",
+            "period": "2028–2030",
+            "published": "Final rule Apr 22, 2024",
+            "assumptions": "Applies only if the rule stands as written."
+          },
+          {
+            "text": "A major HIPAA Security Rule update was proposed on Jan 6, 2025; it was not final as of December 2026, with final action projected for July 2027.",
+            "cls": "A",
+            "src": "HHS proposed rule 90 FR 898 (status from compliance trackers)",
+            "url": "https://integrityhit.com/blog/hipaa-security-rule-update-status/",
+            "period": "Projected 2027",
+            "published": "Proposed Jan 6, 2025",
+            "assumptions": "Timing from the federal regulatory agenda, which often slips."
+          }
+        ],
+        "means": [
+          "D",
+          "Admin work per agency is unlikely to shrink; Medicaid-heavy agencies may face a hard cap on overhead."
+        ]
+      },
+      {
+        "id": "remote",
+        "title": "Remote workforce opportunities",
+        "head": "Much agency office work is screen-based, and HIPAA allows offshore support under a business associate agreement. No published data measures how many agencies use offshore VAs today.",
+        "items": [
+          {
+            "text": "Home health care services firms employ {L.workforce_occ.occupations.43-0000.621600.employment|int} office and administrative support workers.",
+            "cls": "A",
+            "src": "BLS OEWS",
+            "url": "https://www.bls.gov/oes/",
+            "period": "May {L.workforce_occ.year}",
+            "published": "BLS OEWS spring release",
+            "assumptions": "Current level, not a forecast."
+          },
+          {
+            "text": "HIPAA allows covered entities to use service providers outside the U.S. if they sign a business associate agreement and meet HIPAA requirements.",
+            "cls": "A",
+            "src": "HHS Office for Civil Rights",
+            "url": "https://www.hhs.gov/hipaa/for-professionals/faq/do-the-hipaa-rules-allow-a-covered-entity-or-business-associate-to-use-a-csp-that-stores-ephi-on-servers-outside-of-the-united-states/index.html",
+            "period": "Current rule",
+            "published": "Current",
+            "assumptions": "Some states and payer contracts are stricter (see the VA section)."
+          },
+          {
+            "text": "{VA.high} of 25 home care office positions rate High for offshore support; {VA.remotePct} of their listed tasks are fully remote.",
+            "cls": "D",
+            "src": "ClearDesk VA opportunity matrix",
+            "url": "#va-matrix",
+            "period": "Current assessment",
+            "published": "Dec 2026",
+            "assumptions": "ClearDesk task classifications and scores."
+          }
+        ],
+        "means": [
+          "E",
+          "We assume agency interest in offshore office support grows with cost pressure and caregiver shortages, but this is a hypothesis: no survey measures offshore VA adoption in home care."
+        ]
+      }
+    ],
+    "outlook_period": "2026–2031",
+    "next_due": "2027-06-30",
+    "next_edition": "Review after CMS NHE projections (June) and survey releases"
   },
   "release_calendar": [
     {

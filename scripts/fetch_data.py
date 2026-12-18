@@ -46,6 +46,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIVE_PATH = ROOT / "data" / "live_data.json"
 STATUS_PATH = ROOT / "data" / "status.json"
+HEALTH_PATH = ROOT / "data" / "source_health.json"   # per-source history, kept in the repository
+RUNLOG_PATH = ROOT / "data" / "update_log.json"      # one line per run, newest first
 CHANGES_PATH = ROOT / "data" / "changes.json"
 
 USER_AGENT = "ClearDesk-HomeCareStats/1.0 (+https://github.com)"
@@ -827,8 +829,38 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
     return notes or [f"{label}: updated"]
 
 
+def record_health(status: dict, run_at: str, health_path: Path = HEALTH_PATH, runlog_path: Path = RUNLOG_PATH,
+                  event: str = "") -> dict:
+    """Keep a per-source history (last success, last change, failures in a row) and a run log.
+    The page shows both; scripts/notify_failures.py opens a GitHub issue when a source keeps failing."""
+    health = json.loads(health_path.read_text()) if health_path.exists() else {}
+    for key, st in status.items():
+        h = health.setdefault(key, {"last_ok": None, "last_changed": None, "last_failed": None, "last_error": None, "fail_streak": 0})
+        if st.get("skipped"):
+            continue
+        if st["ok"]:
+            h["last_ok"] = st["checked_at"]
+            h["fail_streak"] = 0
+            if st.get("changed"):
+                h["last_changed"] = st["checked_at"]
+        else:
+            h["last_failed"] = st["checked_at"]
+            h["last_error"] = st["message"]
+            h["fail_streak"] = int(h.get("fail_streak") or 0) + 1
+    health_path.write_text(json.dumps(health, indent=2, sort_keys=True) + "\n")
+    log = json.loads(runlog_path.read_text()) if runlog_path.exists() else []
+    log.insert(0, {"run_at": run_at, "event": event,
+                   "checked": sorted(k for k, st in status.items() if not st.get("skipped")),
+                   "changed": sorted(k for k, st in status.items() if st.get("changed")),
+                   "failed": {k: st["message"] for k, st in status.items() if not st["ok"]},
+                   "skipped": len([1 for st in status.values() if st.get("skipped")])})
+    runlog_path.write_text(json.dumps(log[:120], indent=1) + "\n")
+    return health
+
+
 def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_PATH,
-        changes_path: Path = CHANGES_PATH, skip: set | None = None) -> dict:
+        changes_path: Path = CHANGES_PATH, skip: set | None = None,
+        health_path: Path | None = None, runlog_path: Path | None = None) -> dict:
     live = json.loads(live_path.read_text()) if live_path.exists() else {}
     status, notes = {}, []
     skip = skip or set()
@@ -856,7 +888,10 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
 
     live.pop("status", None)
     live_path.write_text(json.dumps(live, indent=2) + "\n")
-    status_path.write_text(json.dumps({"run_at": now_iso(), "sources": status}, indent=2) + "\n")
+    run_at = now_iso()
+    status_path.write_text(json.dumps({"run_at": run_at, "sources": status}, indent=2) + "\n")
+    if health_path and runlog_path:
+        record_health(status, run_at, health_path, runlog_path, os.environ.get("GITHUB_EVENT_NAME", ""))
     if notes:
         log = json.loads(changes_path.read_text()) if changes_path.exists() else []
         today = now_iso()[:10]
@@ -901,7 +936,7 @@ def main() -> int:
         "hc_qcew": fetch_hc_qcew,
         "workforce_occ": lambda: fetch_workforce_occ(key),
         **industry_fetchers(key),
-    }, skip=skip)
+    }, skip=skip, health_path=HEALTH_PATH, runlog_path=RUNLOG_PATH)
     # Fail the job only if every source failed, so the site still deploys otherwise.
     return 0 if any(s["ok"] for s in status.values()) else 1
 

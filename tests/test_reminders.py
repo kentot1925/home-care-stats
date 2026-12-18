@@ -63,3 +63,34 @@ class TestReminders(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHealthAndAlerts(unittest.TestCase):
+    def test_record_health_and_alert_threshold(self):
+        import tempfile, json as _j, sys as _s
+        from pathlib import Path as _P
+        _s.path.insert(0, str(_P(__file__).resolve().parent.parent / "scripts"))
+        import fetch_data, notify_failures
+        with tempfile.TemporaryDirectory() as d:
+            hp, rp = _P(d) / "h.json", _P(d) / "r.json"
+            bad = {"ces": {"ok": False, "checked_at": "2026-12-01T00:00:00Z", "changed": False, "message": "Kept previous data: timeout"},
+                   "oews": {"ok": True, "checked_at": None, "changed": False, "skipped": True, "message": "weekly"}}
+            fetch_data.record_health(bad, "2026-12-01T00:00:00Z", hp, rp)
+            h = _j.loads(hp.read_text())
+            self.assertEqual(h["ces"]["fail_streak"], 1)
+            self.assertEqual(notify_failures.plan(h, {})[0], [])          # one failure: no alert
+            fetch_data.record_health(bad, "2026-12-02T00:00:00Z", hp, rp)
+            h = _j.loads(hp.read_text())
+            opened, _ = notify_failures.plan(h, {})
+            self.assertEqual(len(opened), 1)                                # two in a row: alert
+            title = opened[0][0]
+            good = {"ces": {"ok": True, "checked_at": "2026-12-03T00:00:00Z", "changed": True, "message": "Updated"}}
+            fetch_data.record_health(good, "2026-12-03T00:00:00Z", hp, rp)
+            h = _j.loads(hp.read_text())
+            self.assertEqual(h["ces"]["fail_streak"], 0)
+            self.assertEqual(h["ces"]["last_changed"], "2026-12-03T00:00:00Z")
+            self.assertEqual(notify_failures.plan(h, {title: 7})[1][0][0], 7)  # recovered: close
+            log = _j.loads(rp.read_text())
+            self.assertEqual(len(log), 3)
+            self.assertEqual(log[0]["changed"], ["ces"])
+            self.assertIn("ces", log[1]["failed"])

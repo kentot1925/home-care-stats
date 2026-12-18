@@ -215,11 +215,44 @@ details.more > .note { margin-top: 6px !important; }
 .reg-acc details { border-bottom: 1px solid var(--line); padding: 8px 0; }
 .reg-acc summary { cursor: pointer; font-weight: 600; }
 .reg-acc p { margin: 6px 0 0; font-size: .92rem; }
+.ev { display: inline-block; font-size: .7rem; font-weight: 700; border-radius: 4px; padding: 1px 7px; white-space: nowrap; vertical-align: 1px; }
+.ev.A { background: #1f7a74; color: #fff; }
+.ev.B { background: #2f5fb3; color: #fff; }
+.ev.C { background: #7a4fb0; color: #fff; }
+.ev.D { border: 1.5px dashed #b06a00; color: #b06a00; }
+.ev.E { border: 1.5px dotted #b3264f; color: #b3264f; }
+@media (prefers-color-scheme: dark) { .ev.A { background: #5bb8b1; color: #0b1414; } .ev.B { background: #8fb2f0; color: #0b1020; } .ev.C { background: #c4a3ef; color: #160b22; } .ev.D { color: #e0a24a; border-color: #e0a24a; } .ev.E { color: #f29ab4; border-color: #f29ab4; } }
+.tag.data::before, .tag.proj::before, .tag.tcalc::before { content: "A · "; }
+.tag.est::before { content: "C · "; }
+.tag.view::before { content: "D · "; }
+.ev-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.ev-defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.ev-defs > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .88rem; background: var(--panel); }
+.ev-defs p { margin: 6px 0 0; }
+.ol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.ol-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 14px 16px; }
+.ol-card h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.ol-card .hd { margin: 0 0 10px; font-size: .92rem; }
+.ol-item { border-top: 1px solid var(--line); padding: 8px 0; font-size: .9rem; }
+.ol-item .meta { font-size: .78rem; color: var(--muted); margin-top: 3px; }
+.ol-item .meta a { color: inherit; }
+.ol-means { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: .88rem; }
+.unavail { color: var(--warn); font-weight: 600; }
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+.ex-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--panel); }
+.ex-card h3 { margin: 0 0 8px; font-size: 1rem; }
+.ex-card .qn { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; }
+.ex-card ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 7px; font-size: .92rem; }
+.ex-card li .ev { margin-right: 6px; }
+.mon-banner { border-radius: 8px; padding: 10px 14px; margin: 0 0 14px; font-size: .95rem; border: 1px solid var(--line); background: var(--panel); }
+.mon-banner.bad { border-color: var(--warn); }
+.st { font-weight: 600; white-space: nowrap; } .st.ok { color: var(--ok); } .st.warn { color: var(--warn); } .st.bad { color: var(--bad); } .st.muted { color: var(--muted); }
+.method-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 82ch; font-size: .94rem; }
 </style>
 </head>
 <body>
 <nav class="ind-switch" aria-label="Choose an industry"><div class="ind-inner"><span class="ind-label">Industry</span><a href="./" aria-current="page">Home care</a><a href="hvac/">HVAC</a><a href="real-estate/">Real estate</a></div>
-<div class="sec-nav" id="sec-nav" aria-label="Jump to section"><a href="#numbers">Numbers</a><a href="#overview">Overview</a><a href="#workforce">Workforce</a><a href="#states">By state</a><a href="#roles">Office roles</a><a href="#opportunities">VA opportunities</a><a href="#outlook">Outlook</a><a href="#medicare">Medicare</a><a href="#demographics">Demographics</a><a href="#faq">Questions</a><a href="#sources">Sources</a></div></nav>
+<div class="sec-nav" id="sec-nav" aria-label="Jump to section"><a href="#insights">Summary</a><a href="#numbers">Numbers</a><a href="#overview">Overview</a><a href="#workforce">Workforce</a><a href="#states">By state</a><a href="#roles">Office roles</a><a href="#opportunities">VA opportunities</a><a href="#outlook">Outlook</a><a href="#medicare">Medicare</a><a href="#demographics">Demographics</a><a href="#updates">Data status</a><a href="#faq">Questions</a><a href="#sources">Sources</a></div></nav>
 <a href="#top" class="to-top" id="to-top" aria-label="Back to top">↑ Top</a>
 <div class="wrap">
 
@@ -238,6 +271,13 @@ details.more > .note { margin-top: 6px !important; }
     <p id="status-help">Updates automatically every morning from BLS and the Census Bureau. No action needed.</p>
   </div>
 </header>
+
+<section id="insights">
+  <h2>Executive summary</h2>
+  <p class="intro">Six questions for ClearDesk leadership, answered from the evidence on this page. Each point is labelled with its evidence class; figures update with the data.</p>
+  <div class="ev-legend" id="ex-legend"></div>
+  <div class="ex-grid" id="ex-list"></div>
+</section>
 
 <section id="numbers">
   <h2>Home care by the numbers</h2>
@@ -308,8 +348,7 @@ details.more > .note { margin-top: 6px !important; }
 
   <div class="subsec">
     <h3 class="subhead">4. Outlook: the next three to five years</h3>
-    <p class="note fold" style="margin:0 0 10px;max-width:80ch">Developments already in law, regulation or official projections. The last column is our interpretation of what each may mean for agencies’ back offices, the work an offshore VA team can take on.</p>
-    <div class="table-wrap"><table class="def-table" id="ov-outlook-table"><thead><tr><th>Type</th><th>Development</th><th>When</th><th>Status and source</th><th>What it may mean <span class="tag view">Interpretation</span></th></tr></thead><tbody></tbody></table></div>
+    <p style="margin:0 0 10px">The outlook now has its own section, covering market growth, aging, the caregiver workforce, labor costs, technology, AI, administrative workload and remote work, with every forecast’s source, period and assumptions. <a href="#outlook">Go to the industry outlook →</a></p>
   </div>
 </section>
 
@@ -446,8 +485,13 @@ details.more > .note { margin-top: 6px !important; }
 </section>
 
 <section id="outlook">
-  <h2 id="outlook-title">Job outlook</h2>
-  <p class="intro">BLS projects employment ten years ahead and updates the projections every year.</p>
+  <h2>Industry outlook, <span id="ol-period"></span></h2>
+  <p class="intro">What the evidence says about the next three to five years. Every forecast shows its source, forecast period, publication date and assumptions. Where no published forecast exists, the page says so.</p>
+  <div class="ev-legend" id="ol-legend"></div>
+  <div class="ol-grid" id="ol-topics"></div>
+  <h3 class="subhead" style="margin-top:26px">Policy changes already in law, regulation or official projections</h3>
+    <div class="table-wrap"><table class="def-table" id="ov-outlook-table"><thead><tr><th>Type</th><th>Development</th><th>When</th><th>Status and source</th><th>What it may mean <span class="tag view">Interpretation</span></th></tr></thead><tbody></tbody></table></div>
+  <h3 class="subhead" style="margin-top:26px">Caregiver jobs to <span id="ol-ep-end"></span> <span class="ev A">A · Official</span></h3>
   <div class="grid" id="outlook-cards"></div>
 </section>
 
@@ -467,14 +511,17 @@ details.more > .note { margin-top: 6px !important; }
 </section>
 
 <section id="updates">
-  <h2>How this page stays current</h2>
-  <p class="intro">Three sources update automatically through their official APIs. The rest publish yearly reports with no API; their figures are updated by hand once a year in the file <code>config/yearly_data.json</code>.</p>
-  <div class="table-wrap">
-    <table class="cal-table" id="cal-table">
-      <thead><tr><th scope="col">Source</th><th scope="col">Covers</th><th scope="col">How it updates</th><th scope="col">Edition on this page</th><th scope="col">Status</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
+  <h2>Data status and update log</h2>
+  <p class="intro">Automatic sources are checked every morning. When a check fails, the page keeps the last successfully validated data and labels it here; nothing is estimated or filled in.</p>
+  <div class="mon-banner" id="mon-banner"></div>
+  <h3 class="subhead">Automatic sources</h3>
+  <div class="table-wrap"><table class="def-table" id="mon-auto"><thead><tr><th>Dataset</th><th>Data reference period</th><th>Latest data first appeared</th><th>Last successful check</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="subhead" style="margin-top:22px">Sources updated by hand</h3>
+  <p class="note" style="margin:0 0 8px">Yearly reports without an API. Their figures live in <code>config/yearly_data.json</code>; a GitHub reminder opens when a new edition is due.</p>
+  <div class="table-wrap"><table class="def-table" id="mon-manual"><thead><tr><th>Dataset</th><th>Edition on this page</th><th>Last verified</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+  <h3 class="subhead" style="margin-top:22px">Update log</h3>
+  <div class="table-wrap"><table class="def-table" id="mon-log"><thead><tr><th>Run</th><th>Trigger</th><th>Checked</th><th>New data</th><th>Problems</th></tr></thead><tbody></tbody></table></div>
+  <details class="more"><summary>How failures are handled</summary><p class="note">Each automatic source is validated before it replaces anything: an older edition, implausible values or a changed file layout are rejected and the previous data is kept. If a source fails on two checks in a row, a GitHub issue titled “Data refresh failing” opens and GitHub emails the repository owner; it closes itself when the source recovers. A source is marked “behind schedule” when its newest data is older than its usual publishing cycle allows.</p></details>
 </section>
 
 <section id="faq">
@@ -487,9 +534,22 @@ details.more > .note { margin-top: 6px !important; }
 </section>
 
 <section id="sources">
-  <h2>Sources and methods</h2>
-  <p class="intro">Every figure is copied exactly from the agency that publishes it. Nothing is estimated or filled in. The few derived numbers, such as year-over-year job change and the 65+ head count, are simple arithmetic on the published figures.</p>
-  <div class="sources" id="source-cards"></div>
+  <h2>Sources and methodology</h2>
+  <p class="intro">Every dataset behind this page, with its publisher, link, publication date, reference period, the date we last accessed it, how often it updates, what it covers and its limitations.</p>
+  <h3 class="subhead">Evidence classes</h3>
+  <div class="ev-defs" id="ev-defs"></div>
+  <h3 class="subhead" style="margin-top:22px">Data source register</h3>
+  <div class="ch-filter" id="reg-filter" role="group" aria-label="Filter sources by class"></div>
+  <div id="reg-list"></div>
+  <h3 class="subhead" style="margin-top:22px">Methodology</h3>
+  <ul class="method-list">
+    <li><b>Collection.</b> BLS, Census and CMS data with a machine-readable source are fetched automatically through official APIs or files. Yearly reports without one are copied by hand into <code>config/yearly_data.json</code> with their edition and the date we verified them.</li>
+    <li><b>Validation.</b> New data must be the same or a newer edition, pass range checks and match the expected layout; otherwise it is rejected and the last good data stays.</li>
+    <li><b>No invented figures.</b> Missing or failed data is shown as unavailable, never estimated. Derived numbers are simple arithmetic on published figures and are labelled.</li>
+    <li><b>Separate measures stay separate.</b> Medical home health and non-medical home care are never added together, and private market estimates are never mixed with official figures.</li>
+    <li><b>Classification.</b> Every figure or statement carries one of the five evidence classes above. ClearDesk assessments (D) and assumptions (E) are always labelled as such.</li>
+    <li><b>Traceability.</b> Each figure links to its original source; the register lists every dataset in one place.</li>
+  </ul>
   <p class="note">Download the data behind this page: <a href="data/bls_home_health_jobs_monthly.csv" download>monthly jobs (CSV)</a>, <a href="data/bls_nonmedical_home_care_jobs_monthly.csv" download>non-medical home care jobs (CSV)</a>, <a href="data/bls_aide_wages_by_state.csv" download>state wages (CSV)</a>, <a href="data/bls_office_roles_home_health.csv" download>office roles (CSV)</a>, <a href="data/live_data.json">automatic data (JSON)</a>, <a href="data/yearly_data.json">yearly data (JSON)</a>.</p>
 </section>
 
@@ -1110,7 +1170,6 @@ details.more > .note { margin-top: 6px !important; }
 
   // ---------- outlook
   (function () {
-    document.getElementById("outlook-title").textContent = "Job outlook to " + (bp.end_year || "");
     var g = document.getElementById("outlook-cards");
     var a = el("div", { cls: "card stat" }, [el("div", { cls: "vs" }, [el("span", { cls: "num sm", text: fmt(bp.jobs_base, "int") }), el("span", { cls: "w", text: "to" }), el("span", { cls: "num sm", text: fmt(bp.jobs_end, "int") })]),
       el("div", { cls: "label", text: "Aide jobs, " + bp.base_year + " to " + bp.end_year }), el("div", { cls: "src", text: fmt(bp.change, "sint") + " jobs" })]);
@@ -1155,52 +1214,193 @@ details.more > .note { margin-top: 6px !important; }
     );
   })();
 
-  // ---------- update table
+  // ---------- research framework: evidence classes, outlook, executive summary, monitoring, source register
+  var RS = Y.research || {}, CL = RS.classes || {}, HL = D.health || {}, RUNLOG = D.runlog || [];
+  var CLS_SHORT = { A: "Official", B: "Association", C: "Independent / market", D: "ClearDesk analysis", E: "ClearDesk assumption" };
+  function ev(c) { return el("span", { cls: "ev " + c, title: (CL[c] || {}).name || "", text: c + " · " + CLS_SHORT[c] }); }
+  function evLegend(box) { if (box) ["A", "B", "C", "D", "E"].forEach(function (c) { box.append(ev(c)); }); }
+  var VAS = (function () {
+    var roles = (Y.va_matrix || {}).roles || [], high = roles.filter(function (r) { return r.total >= 20; });
+    var t = 0, f = 0; high.forEach(function (r) { r.tasks.forEach(function (x) { t++; if (x.c === "F") f++; }); });
+    var occ = (L.workforce_occ || {}).occupations || {};
+    function hh(r) { var o = (occ[r.soc] || {})["621600"] || {}; return o.employment || 0; }
+    var ranked = roles.slice().sort(function (a, b) { return (b.total - a.total) || (hh(b) - hh(a)); });
+    return { high: high.length, total: roles.length, remotePct: t ? Math.round(f / t * 100) + "%" : null, ranked: ranked };
+  })();
+  // Resolve {Y.path|fmt}, {L.path|fmt}, {VA.key} from the data; anything missing is shown as unavailable.
+  function getPath(root, path) { return path.split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, root); }
+  function fill(str) {
+    var missing = false;
+    var out = String(str || "").replace(/\{(Y|L|VA)\.([^}|]+)(?:\|(\w+))?\}/g, function (_, r, path, f) {
+      var v = getPath(r === "Y" ? Y : r === "L" ? L : VAS, path);
+      if (v == null || v === "") { missing = true; return "[unavailable]"; }
+      return f ? (isNum(v) ? fmt(v, f) : (missing = true, "[unavailable]")) : String(v);
+    });
+    return { text: out, missing: missing };
+  }
+  function filled(str) { var r = fill(str); return r.missing ? el("span", null, [r.text.replace(/\[unavailable\]/g, "—"), " ", el("span", { cls: "unavail", text: "(data unavailable)" })]) : el("span", { text: r.text }); }
+
+  // outlook
   (function () {
-    var tb = document.querySelector("#cal-table tbody");
-    var autoMap = {
-      "BLS Current Employment Statistics": [["ces", "ces_elderly"], last ? "Through " + monthName(last.month) : ""],
-      "BLS Occupational Employment and Wage Statistics": [["oews", "roles"], oews.year ? "May " + oews.year : ""],
-      "Census Bureau population estimates": [["census"], census.vintage ? "Vintage " + census.vintage : ""] };
-    var today = new Date().toISOString().slice(0, 10);
-    function longDate(d) { return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); }
-    (Y.release_calendar || []).forEach(function (r) {
-      var edition, statusCell;
-      if (r.automatic) {
-        var a = autoMap[r.source] || [[], ""], sts = a[0].map(function (k) { return S[k]; }).filter(Boolean);
-        var bad = sts.filter(function (st) { return !st.ok; })[0], st = sts[0];
-        edition = a[1] || DASH;
-        if (bad) statusCell = bad.message;
-        else if (!st) statusCell = "Waiting for the first automatic check";
-        else if (st.skipped) statusCell = st.message;
-        else statusCell = "Checked " + dateTime(st.checked_at) + ": " + (sts.some(function (x) { return x.changed; }) ? "updated with new data" : "no new data");
-        statusCell = el("span", { text: statusCell });
-      } else {
-        var sec = Y[r.section] || {};
-        edition = sec.edition || DASH;
-        if (sec.next_due && sec.next_due <= today) statusCell = el("span", { cls: "overdue", text: "Due now: " + (sec.next_edition || "new edition") + " (expected by " + longDate(sec.next_due) + "). A reminder is open on GitHub." });
-        else statusCell = el("span", { text: sec.next_due ? "Next: " + (sec.next_edition || "new edition") + ", expected by " + longDate(sec.next_due) : "" });
-      }
-      tb.appendChild(el("tr", null, [el("td", { text: r.source }), el("td", { text: r.covers }),
-        el("td", null, [el("span", { cls: "pill" + (r.automatic ? " auto" : ""), text: r.automatic ? "Automatic" : "Yearly, by hand" }), " " + r.cadence]),
-        el("td", { text: edition }), el("td", null, [statusCell])]));
+    var box = document.getElementById("ol-topics"); if (!box) return;
+    document.getElementById("ol-period").textContent = RS.outlook_period || "";
+    document.getElementById("ol-ep-end").textContent = bp.end_year || "";
+    evLegend(document.getElementById("ol-legend"));
+    (RS.outlook || []).forEach(function (t) {
+      var card = el("div", { cls: "ol-card", id: "ol-" + t.id }, [el("h3", { text: t.title }), el("p", { cls: "hd", text: t.head })]);
+      t.items.forEach(function (it) {
+        var u = fill(it.url).text, src = fill(it.src).text;
+        card.append(el("div", { cls: "ol-item" }, [ev(it.cls), " ", filled(it.text),
+          el("div", { cls: "meta" }, [(u && u.indexOf("[") < 0) ? (u.charAt(0) === "#" ? el("a", { href: u, text: src }) : link(u, src)) : src,
+            " · Period: " + fill(it.period).text + " · Published: " + fill(it.published).text]),
+          el("div", { cls: "meta", text: "Assumptions: " + it.assumptions })]));
+      });
+      card.append(el("div", { cls: "ol-means" }, [ev(t.means[0]), " ", el("b", { text: "For ClearDesk: " }), t.means[1]]));
+      box.append(card);
     });
   })();
 
-  // ---------- sources
+  // executive summary
   (function () {
-    var g = document.getElementById("source-cards");
-    function card(title, desc, url, linkText) { g.appendChild(el("div", { cls: "card" }, [el("h3", { text: title }), el("p", { text: desc }), link(url, linkText)])); }
-    card("BLS Current Employment Statistics", "Monthly jobs in home health care services (NAICS 6216), series " + ((L.ces || {}).series_id || "CES6562160001") + ", from the BLS Public Data API.", (L.ces || {}).source_url, "View the series");
-    card("BLS Current Employment Statistics", "Monthly jobs in services for the elderly and persons with disabilities (NAICS 62412), series " + ((L.ces_elderly || {}).series_id || "CES6562412001") + ", from the BLS Public Data API.", (L.ces_elderly || {}).source_url || "https://data.bls.gov/timeseries/CES6562412001", "View the series");
-    card("BLS Occupational Employment and Wage Statistics", "Employment and wages for home health and personal care aides (SOC 31-1120), national and by state, from the BLS Public Data API.", oews.source_url, "View the BLS profile");
-    card("BLS OEWS, home health care services industry", "Employment and wages for office roles at home health care services firms (NAICS 6216), from the BLS Public Data API.", (L.roles || {}).source_url || "https://www.bls.gov/oes/current/naics4_621600.htm", "View the industry profile");
-    card("Census Bureau population estimates", census.method || "", census.source_url, "View the Census file");
-    card(bp.source || "BLS Employment Projections", "Ten-year job projections and openings. " + (bp.edition || ""), bp.url, "View the BLS profile");
-    card(nhe.source || "CMS National Health Expenditure Accounts", "Home health care spending. " + (nhe.edition || ""), nhe.url, "View CMS data");
-    card(proj.source || "CMS NHE projections", (proj.edition || ""), proj.url, "View the projections");
-    card(rule.source || "CMS Home Health PPS rule", (rule.edition || ""), rule.url, "View the final rule");
-    card("MedPAC", mp.source || "", mp.url, "View the report");
+    var box = document.getElementById("ex-list"); if (!box) return;
+    evLegend(document.getElementById("ex-legend"));
+    function P(c, kids) { return el("li", null, [ev(c)].concat(kids)); }
+    function T(s) { return filled(s); }
+    var top5 = VAS.ranked.slice(0, 5).map(function (r) { return r.title; }).join(", ");
+    var svc = ((Y.va_matrix || {}).services || []).slice(0, 4).map(function (s) { return s.name.toLowerCase(); }).join("; ");
+    var Q = [
+      ["What is changing in U.S. home care?", [
+        P("A", [T("Medical home health spending was {Y.nhe.spending_billions|usdB} in {Y.nhe.spending_year}; CMS projects {Y.nhe_projections.avg_growth_pct|pct} average yearly growth to {Y.nhe_projections.end_year_spending_billions|usdB} in {Y.nhe_projections.end_year}.")]),
+        P("A", [el("span", { text: "Home health care services employed " + fmt(jobsNow, "int") + " people in " + monthName(last && last.month) + " (" + fmt(yoyPct, "spct") + " over a year)." })]),
+        P("A", [T("Payment policy is tightening: Medicare {Y.medicare_rule.aggregate_change_pct|spct} for {Y.medicare_rule.rule_year} against MedPAC’s recommended {Y.medpac.recommended_change_pct|spct}; federal Medicaid reductions and the 80/20 pay rule (2030) are ahead.")])]],
+      ["What are the major industry challenges?", [
+        P("A", [T("Caregiver demand: BLS projects {Y.bls_projections.openings_per_year|int} aide openings a year through {Y.bls_projections.end_year}.")]),
+        P("C", [el("span", { text: "Shortages: all responding states report them (KFF, 2026); 61% of surveyed agency leaders call them the top challenge (AxisCare, Dec 2026)." })]),
+        P("C", [el("span", { text: "Costs vs. rates: the median Medicaid personal care rate held at $19 an hour in 2026 while 60% of surveyed leaders report rising staff and supply costs." })]),
+        P("C", [el("span", { text: "Compliance and paperwork rank as agencies’ top two priorities (HHAeXchange, 2026). Problems vary by agency size, payer mix and state." })])]],
+      ["Which operational responsibilities suit offshore VAs?", [
+        P("D", [el("span", { text: "Screen-based, rule-driven work: scheduling and call-out coverage, intake and referral processing, recruiting and onboarding admin, billing, AR and payroll preparation, and record audits." })]),
+        P("D", [T("Across the {VA.high} positions rated High, {VA.remotePct} of listed tasks are fully remote; the rest need agency supervision or stay on site.")]),
+        P("A", [el("span", { text: "Never offshore: clinical assessments (an RN must do them under 42 CFR 484.55), clinical decisions, I-9 document examination and hiring or pay decisions." })])]],
+      ["Which VA positions should ClearDesk prioritize?", [
+        P("D", [el("span", { text: "Top five by ClearDesk’s scoring: " + (top5 || "—") + "." })]),
+        P("D", [el("a", { href: "#va-matrix", text: "See the full VA opportunity matrix and scoring method →" })])]],
+      ["What skills should ClearDesk build?", [
+        P("D", [el("span", { text: "U.S. home care basics: medical vs non-medical care, Medicare, Medicaid and private pay, EVV." })]),
+        P("D", [el("span", { text: "HIPAA privacy and security under a business associate agreement; escalation rules for anything clinical." })]),
+        P("D", [el("span", { text: "Agency software (scheduling/EVV platforms, clearinghouses, payroll systems) and U.S. medical billing basics." })]),
+        P("D", [el("span", { text: "Advanced spoken English (CEFR C1) for phone-heavy roles: scheduling, intake, customer service, recruiting." })])]],
+      ["What business opportunities should ClearDesk explore?", [
+        P("D", [el("span", { text: "Packaged services: " + (svc || "—") + "." })]),
+        P("E", [el("span", { text: "After-hours and weekend call-out coverage across U.S. time zones, where an offshore team has a natural advantage." })]),
+        P("E", [el("span", { text: "Medicaid-heavy agencies facing the 80/20 rule may seek lower-cost administration; test this with prospects before investing." })]),
+        P("E", [el("span", { text: "AI-tool operation (running and checking scheduling and billing automation) as AI adoption grows. No published data yet measures this demand." })])]]
+    ];
+    Q.forEach(function (q, i) { box.append(el("div", { cls: "ex-card" }, [el("div", { cls: "qn", text: "QUESTION " + (i + 1) }), el("h3", { text: q[0] }), el("ul", null, q[1])])); });
+  })();
+
+  // monitoring
+  (function () {
+    var tb = document.querySelector("#mon-auto tbody"); if (!tb) return;
+    var REG = RS.registry || [], today = new Date(), todayIso = today.toISOString().slice(0, 10);
+    var NAME = { ces: "Home health jobs (BLS CES)", ces_elderly: "Non-medical home care jobs (BLS CES)", oews: "Aide pay and jobs (BLS OEWS)", roles: "Office-role pay (BLS OEWS)", workforce_occ: "Office pay by occupation (BLS OEWS)", census: "Population by age (Census)", nhe_t14: "Home health spending by payer (CMS)", hc_qcew: "Business counts (BLS QCEW)" };
+    function lastObs(k) { var o = (L[k] || {}).observations || []; return o.length ? o[o.length - 1] : null; }
+    function period(k) {
+      var d = L[k] || {};
+      if (k === "ces" || k === "ces_elderly") { var o = lastObs(k); return o ? monthName(o.month) + (o.preliminary ? " (preliminary)" : "") : null; }
+      if (k === "census") return d.reference_date ? d.reference_date + " (Vintage " + d.vintage + ")" : (d.vintage ? "Vintage " + d.vintage : null);
+      if (k === "nhe_t14") return d.latest_year ? "Calendar year " + d.latest_year : null;
+      if (k === "hc_qcew") return d.year ? d.year + " annual average" : null;
+      return d.year ? "May " + d.year : null;
+    }
+    function dueBy(k) { // latest date by which newer data would normally exist
+      var d = L[k] || {};
+      if (k === "ces" || k === "ces_elderly") { var o = lastObs(k); if (!o) return null; var p = o.month.split("-"); return new Date(Date.UTC(+p[0], +p[1], 1) + 75 * 864e5); }
+      if (k === "census" && d.vintage) return new Date(Date.UTC(d.vintage + 2, 6, 31));
+      if (k === "nhe_t14" && d.latest_year) return new Date(Date.UTC(d.latest_year + 2, 0, 31));
+      if (k === "hc_qcew" && d.year) return new Date(Date.UTC(d.year + 2, 9, 31));
+      if (d.year) return new Date(Date.UTC(d.year + 2, 5, 30));
+      return null;
+    }
+    function shortDate(iso) { return iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : DASH; }
+    var failing = [], behind = [];
+    REG.filter(function (r) { return r.live; }).forEach(function (r) {
+      var k = r.live, st = S[k] || {}, h = HL[k] || {}, d = L[k];
+      var lastOk = h.last_ok || (st.ok && !st.skipped ? st.checked_at : null);
+      var status;
+      if (!d) status = el("span", { cls: "st bad", text: "Unavailable: no data yet" });
+      else if (st.ok === false || (h.fail_streak || 0) > 0) { failing.push(NAME[k] || k); status = el("span", null, [el("span", { cls: "st bad", text: "Failing" }), " since " + shortDate(h.last_failed || st.checked_at) + "; showing last good data. " + (st.message || h.last_error || "")]); }
+      else if (dueBy(k) && dueBy(k) < today) { behind.push(NAME[k] || k); status = el("span", null, [el("span", { cls: "st warn", text: "Behind schedule" }), " newer data would normally be out by now"]); }
+      else if (st.skipped) status = el("span", null, [el("span", { cls: "st ok", text: "Current" }), " (yearly source, checked weekly)"]);
+      else status = el("span", { cls: "st ok", text: "Current" });
+      tb.append(el("tr", null, [el("td", null, [el("b", { text: NAME[k] || r.dataset }), " ", ev(r.cls)]), el("td", { text: period(k) || "Unavailable" }),
+        el("td", { text: d ? shortDate(d.retrieved_at) : DASH }), el("td", { text: lastOk ? dateTime(lastOk) : "Not recorded yet" }), el("td", null, [status])]));
+    });
+    var mb = document.querySelector("#mon-manual tbody");
+    REG.filter(function (r) { return r.yearly && (Y[r.yearly] || {}).next_due; }).forEach(function (r) {
+      var sec = Y[r.yearly], due = sec.next_due <= todayIso;
+      mb.append(el("tr", null, [el("td", null, [el("b", { text: r.org }), " ", ev(r.cls), el("div", { cls: "mix-l", style: "white-space:normal", text: r.dataset })]),
+        el("td", { text: sec.edition || DASH }), el("td", { text: sec.verified_on || DASH }),
+        el("td", null, [due ? el("span", { cls: "st warn", text: "Update due" }) : el("span", { cls: "st ok", text: "Current" }), " · " + (due ? "expected by " : "next edition expected by ") + sec.next_due + (sec.next_edition ? " (" + sec.next_edition + ")" : "")])]));
+    });
+    var run = (D.status || {}).run_at, bn = document.getElementById("mon-banner");
+    if (!run && !RUNLOG.length) bn.textContent = "No automatic check has been recorded in this build yet. Showing saved data.";
+    else {
+      bn.append(el("b", { text: "Last successful update: " + dateTime((RUNLOG.filter(function (x) { return x.checked.length && !Object.keys(x.failed).length; })[0] || {}).run_at || run) + ". " }));
+      if (failing.length) { bn.classList.add("bad"); bn.append("Failing now: " + failing.join(", ") + ". The page shows the last good data for " + (failing.length > 1 ? "these" : "this") + " source" + (failing.length > 1 ? "s" : "") + ". "); }
+      else bn.append("All automatic sources were reachable on the last check. ");
+      if (behind.length) bn.append("Behind schedule: " + behind.join(", ") + ".");
+    }
+    var lb = document.querySelector("#mon-log tbody");
+    if (!RUNLOG.length) lb.append(el("tr", null, [el("td", { colspan: 5, text: "The log starts with the next automatic run. Earlier data changes are listed under “What changed” at the top of the page." })]));
+    var TRIG = { schedule: "Daily schedule", push: "Page change", workflow_dispatch: "Manual" };
+    RUNLOG.slice(0, 20).forEach(function (x) {
+      var f = Object.keys(x.failed || {});
+      lb.append(el("tr", null, [el("td", { text: dateTime(x.run_at) }), el("td", { text: TRIG[x.event] || x.event || DASH }), el("td", { text: x.checked.length + " source" + (x.checked.length === 1 ? "" : "s") }),
+        el("td", { text: x.changed.length ? x.changed.map(function (k) { return NAME[k] || k; }).join(", ") : "None" }),
+        el("td", null, f.length ? [el("span", { cls: "st bad", text: f.map(function (k) { return NAME[k] || k; }).join(", ") })] : [el("span", { cls: "st ok", text: "None" })])]));
+    });
+  })();
+
+  // source register
+  (function () {
+    var defs = document.getElementById("ev-defs"); if (!defs) return;
+    ["A", "B", "C", "D", "E"].forEach(function (c) { defs.append(el("div", null, [ev(c), el("b", { text: " " + ((CL[c] || {}).name || "") }), el("p", { text: (CL[c] || {}).desc || "" })])); });
+    var list = document.getElementById("reg-list"), nodes = [];
+    function shortDate(iso) { return iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : null; }
+    (RS.registry || []).forEach(function (r) {
+      var sec = r.yearly ? (Y[r.yearly] || {}) : null, d = r.live ? L[r.live] : null, h = r.live ? (HL[r.live] || {}) : {};
+      var url = r.url || (sec && sec.url) || (d && d.source_url) || "";
+      var published = r.published || (sec && sec.edition) || (r.live ? (r.pub_note + (d && d.retrieved_at ? "; this edition first appeared here " + shortDate(d.retrieved_at) : "")) : null);
+      var per = r.period ? fill(r.period).text : null;
+      if (r.live) {
+        var o = d && d.observations && d.observations.length ? d.observations[d.observations.length - 1] : null;
+        per = !d ? null : o ? monthName(o.month) : d.reference_date ? d.reference_date : d.latest_year ? "Calendar year " + d.latest_year : d.year ? (r.live === "hc_qcew" ? d.year + " annual average" : "May " + d.year) : d.vintage ? "Vintage " + d.vintage : null;
+      }
+      var accessed = r.accessed || (sec && sec.verified_on) || (h.last_ok ? shortDate(h.last_ok) : (S[r.live] && S[r.live].checked_at ? shortDate(S[r.live].checked_at) : (d && d.retrieved_at ? shortDate(d.retrieved_at) : null)));
+      function v(x) { return x ? el("span", { text: x }) : el("span", { cls: "unavail", text: "Unavailable" }); }
+      var grid = el("dl", { cls: "ch-grid" }, [
+        el("dt", { text: "Source organization" }), el("dd", { text: r.org }),
+        el("dt", { text: "Dataset" }), el("dd", { text: r.dataset }),
+        el("dt", { text: "Original URL" }), el("dd", null, [url ? (url.charAt(0) === "#" ? el("a", { href: url, text: "On this page: VA opportunity matrix" }) : link(url, url)) : v(null)]),
+        el("dt", { text: "Publication date" }), el("dd", null, [v(published)]),
+        el("dt", { text: "Data reference period" }), el("dd", null, [v(per)]),
+        el("dt", { text: "Last accessed" }), el("dd", null, [v(accessed), r.live ? el("span", { cls: "mix-l", text: " (automatic check)" }) : null]),
+        el("dt", { text: "Update frequency" }), el("dd", { text: r.freq }),
+        el("dt", { text: "Geographic coverage" }), el("dd", { text: r.geo }),
+        el("dt", { text: "Industry coverage" }), el("dd", { text: r.ind }),
+        el("dt", { text: "Limitations" }), el("dd", { text: r.limits })]);
+      var node = el("details", { cls: "ch-item", "data-cat": r.cls, id: "src-" + r.id }, [
+        el("summary", null, [ev(r.cls), el("b", { text: r.org }), el("span", { cls: "seg", text: r.dataset + (per ? " · " + per : "") })]), grid]);
+      nodes.push(node); list.append(node);
+    });
+    var f = document.getElementById("reg-filter");
+    ["All", "A", "B", "C", "D"].forEach(function (c, i) {
+      var n = i ? nodes.filter(function (x) { return x.getAttribute("data-cat") === c; }).length : nodes.length;
+      var b = el("button", { type: "button", "aria-pressed": i ? "false" : "true", text: (i ? c + " · " + CLS_SHORT[c] : "All") + " (" + n + ")" });
+      b.addEventListener("click", function () { Array.prototype.forEach.call(f.children, function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); nodes.forEach(function (x) { x.hidden = !(c === "All" || x.getAttribute("data-cat") === c); }); });
+      f.append(b);
+    });
   })();
 
   document.getElementById("footer").textContent = "Page built " + dateTime(D.built_at) + ". Built for ClearDesk Business Insights from public data.";

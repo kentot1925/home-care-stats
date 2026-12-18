@@ -124,6 +124,27 @@ CSS_EXTRA = """
 """
 
 
+READING_JS = """
+(function () {
+  document.querySelectorAll("p.note.fold").forEach(function (p) {
+    var d = document.createElement("details"); d.className = "more";
+    var s = document.createElement("summary"); s.textContent = "About this data"; d.appendChild(s);
+    p.parentNode.insertBefore(d, p); d.appendChild(p);
+  });
+  var nav = document.getElementById("sec-nav"), links = nav ? nav.querySelectorAll("a") : [], tt = document.getElementById("to-top");
+  var secs = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+  function onScroll() {
+    var y = window.scrollY + 130, idx = -1;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    Array.prototype.forEach.call(links, function (a, i) { a.classList.toggle("on", i === idx); });
+    if (idx >= 0 && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = links[idx].offsetLeft - 20;
+    if (tt) tt.classList.toggle("show", window.scrollY > 900);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+})();
+"""
+
+
 def base_css() -> str:
     t = (ROOT / "templates" / "index.html").read_text()
     return t[t.index("<style>") + 7:t.index("</style>")] + CSS_EXTRA
@@ -355,7 +376,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
     workforce = f"""<section id="workforce">
   <h2>Workforce</h2>
   <p class="intro">{esc(T["jobs_intro"])}</p>
-  <div class="card"><h3>{esc(T["jobs_label"])}: jobs by month</h3>{wf_chart}<p class="note">Thousands of jobs, seasonally adjusted. The dashed end of the line is preliminary; BLS revises it over the next two months. Series <a href="{esc(main.get("source_url", CES_TABLE))}">{esc(jobs.get("main", ""))}</a>.</p></div>
+  <div class="card"><h3>{esc(T["jobs_label"])}: jobs by month</h3>{wf_chart}<p class="note fold">Thousands of jobs, seasonally adjusted. The dashed end of the line is preliminary; BLS revises it over the next two months. Series <a href="{esc(main.get("source_url", CES_TABLE))}">{esc(jobs.get("main", ""))}</a>.</p></div>
   {wf_cards}{sub_html}
   <div class="grid2" style="margin-top:14px">{emp_card}{pay_card}</div>
 </section>"""
@@ -374,7 +395,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
   <div class="table-wrap"><table class="state-table sortable" id="state-table">
     <thead><tr><th><button>State</button></th><th class="n"><button>Jobs</button></th><th class="n"><button>Concentration vs U.S.</button></th><th class="n"><button>Median annual wage</button></th><th class="n"><button>Mean annual wage</button></th></tr></thead>
     <tbody>{rows}</tbody></table></div>
-  <p class="note">May {states_d["year"]}, BLS Occupational Employment and Wage Statistics. {natline} \u201cConcentration vs U.S.\u201d is the BLS location quotient: this occupation's share of all jobs in the state divided by its share nationally; above 1.0 means a larger share than average. A dash means BLS did not publish the figure. Select a column heading to sort.</p>"""
+  <p class="note fold">May {states_d["year"]}, BLS Occupational Employment and Wage Statistics. {natline} \u201cConcentration vs U.S.\u201d is the BLS location quotient: this occupation's share of all jobs in the state divided by its share nationally; above 1.0 means a larger share than average. A dash means BLS did not publish the figure. Select a column heading to sort.</p>"""
     states = f'<section id="states"><h2>{esc(T["state_title"])}</h2><p class="intro">{esc(T["state_intro"])}</p>{st_html}</section>'
 
     # ---------- remote office roles and VA opportunities
@@ -397,8 +418,8 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
         roles_html = f"""<div class="table-tools"><a class="btn" href="data/office_roles.csv" download>Download CSV</a></div><div class="table-wrap"><table class="role-table sortable">
     <thead><tr><th><button>Job title and official description</button></th><th class="n"><button>Jobs</button></th><th class="n"><button>Median hourly</button></th><th class="n"><button>Average yearly pay</button></th></tr></thead>
     <tbody>{rows}</tbody></table></div>
-  <p class="note"><b>Which roles are shown:</b> only office roles that can be done fully remotely, scored 1.0 in the Dingel and Neiman work-from-home classification (Journal of Public Economics, 2020), built from the U.S. Department of Labor's O*NET survey of each job's working conditions. Left out because they can't be done fully remotely: {left_txt}.</p>
-  <p class="note">May {yr} estimates for {esc(roles_d.get("industry", ""))}, BLS Occupational Employment and Wage Statistics. Job titles and descriptions: 2018 Standard Occupational Classification (BLS), shortened in places. Wages are before benefits and other employer costs. Select a column heading to sort.</p>"""
+  <p class="note fold"><b>Which roles are shown:</b> only office roles that can be done fully remotely, scored 1.0 in the Dingel and Neiman work-from-home classification (Journal of Public Economics, 2020), built from the U.S. Department of Labor's O*NET survey of each job's working conditions. Left out because they can't be done fully remotely: {left_txt}.</p>
+  <p class="note fold">May {yr} estimates for {esc(roles_d.get("industry", ""))}, BLS Occupational Employment and Wage Statistics. Job titles and descriptions: 2018 Standard Occupational Classification (BLS), shortened in places. Wages are before benefits and other employer costs. Select a column heading to sort.</p>"""
 
         pay = [r for r in remote if r.get("annual_mean")]
         for r in pay:
@@ -498,7 +519,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
   <h2>Prices</h2>
   <p class="intro">BLS Producer Price Indexes measure the average change over time in the prices that businesses in this industry receive for their services. An index shows change over time, not a dollar price.</p>
   <div class="grid">{"".join(pc)}</div>
-  <div class="card" style="margin-top:14px"><h3>{esc(first["title"])}: price index by month</h3><div class="chart svgwrap">{chart}</div><p class="note">Not seasonally adjusted. The dashed end of the line is preliminary; BLS revises producer prices for four months.</p></div>
+  <div class="card" style="margin-top:14px"><h3>{esc(first["title"])}: price index by month</h3><div class="chart svgwrap">{chart}</div><p class="note fold">Not seasonally adjusted. The dashed end of the line is preliminary; BLS revises producer prices for four months.</p></div>
 </section>"""
 
     # ---------- updates calendar
@@ -577,10 +598,12 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
         faq.insert(1, ("Why are there different counts of agents on this page?", "The Occupational Outlook Handbook counts all brokers and agents, including the self-employed. Industry and state tables count only people on a payroll, so they show far fewer."))
     faq_html = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faq)
 
-    toc = [("numbers", "By the numbers"), ("size", "Industry size"), ("workforce", "Workforce"), ("states", "By state"),
-           ("roles", "Remote roles"), ("opportunities", "VA opportunities"), ("outlook", "Job outlook"), ("prices", "Prices"),
-           ("updates", "Updates"), ("faq", "Questions"), ("sources", "Sources")]
-    toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t in toc)
+    toc = [("numbers", "Numbers", numbers), ("size", "Industry size", size), ("workforce", "Workforce", workforce), ("states", "By state", states),
+           ("roles", "Remote roles", roles), ("opportunities", "VA opportunities", opp_html), ("outlook", "Outlook", outlook), ("prices", "Prices", prices),
+           ("updates", "Updates", updates), ("faq", "Questions", "x"), ("sources", "Sources", "x")]
+    toc_html = "".join(f'<a href="#{i}">{t}</a>' for i, t, html in toc if html)
+    switch = switch.replace("</div></nav>", f'</div><div class="sec-nav" id="sec-nav" aria-label="Jump to section">{toc_html}</div></nav>'
+                            '<a href="#top" class="to-top" id="to-top" aria-label="Back to top">\u2191 Top</a>')
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -601,7 +624,6 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
   <p class="summary">{" ".join(summ)}</p>
   {ch_html}
   <div class="statusbar"><span><span class="dot" style="background:var({'--ok' if not bad else '--warn'})"></span>{status_txt}</span><p>Updates automatically every morning from BLS. No action needed.</p></div>
-  <nav class="toc" aria-label="On this page">{toc_html}</nav>
 </header>
 {numbers}
 {size}
@@ -617,6 +639,7 @@ def page(ind: str, live: dict, yearly: dict, cfg: dict, status: dict, changes: l
 <footer>Built {esc(built_at[:10])}. ClearDesk Business Insights.</footer>
 </div>
 <script>{sort_script()}</script>
+<script>{READING_JS}</script>
 </body>
 </html>"""
 
