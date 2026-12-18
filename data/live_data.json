@@ -10510,5 +10510,358 @@
     },
     "retrieved_at": "2026-12-18T16:28:28Z",
     "method": "BLS QCEW open data files (private sector, annual averages)"
+  },
+  "workforce_occ": {
+    "year": 2025,
+    "industries": {
+      "000000": "All industries",
+      "621600": "Home health care services",
+      "624120": "Services for the elderly and persons with disabilities"
+    },
+    "occupations": {
+      "00-0000": {
+        "000000": {
+          "employment": 155495730.0,
+          "hourly_median": 24.51,
+          "annual_median": 50980.0
+        },
+        "621600": {
+          "employment": 1789480.0,
+          "hourly_median": 19.0,
+          "annual_median": 39510.0
+        },
+        "624120": {
+          "employment": 2690690.0,
+          "hourly_median": 17.13,
+          "annual_median": 35630.0
+        }
+      },
+      "43-0000": {
+        "000000": {
+          "employment": 17753430.0,
+          "hourly_median": 22.81,
+          "annual_median": 47450.0
+        },
+        "621600": {
+          "employment": 95750.0,
+          "hourly_median": 22.69,
+          "annual_median": 47200.0
+        },
+        "624120": {
+          "employment": 65000.0,
+          "hourly_median": 21.56,
+          "annual_median": 44840.0
+        }
+      },
+      "31-1120": {
+        "000000": {
+          "employment": 4305810.0,
+          "hourly_median": 17.21,
+          "annual_median": 35800.0
+        },
+        "621600": {
+          "employment": 1079060.0,
+          "hourly_median": 17.42,
+          "annual_median": 36230.0
+        },
+        "624120": {
+          "employment": 2274140.0,
+          "hourly_median": 16.73,
+          "annual_median": 34810.0
+        }
+      },
+      "43-6013": {
+        "000000": {
+          "employment": 961610.0,
+          "hourly_median": 22.08,
+          "annual_median": 45930.0
+        },
+        "621600": {
+          "employment": 22280.0,
+          "hourly_median": 22.52,
+          "annual_median": 46850.0
+        },
+        "624120": {
+          "employment": 4010.0,
+          "hourly_median": 19.91,
+          "annual_median": 41410.0
+        }
+      },
+      "43-4051": {
+        "000000": {
+          "employment": 2595750.0,
+          "hourly_median": 21.53,
+          "annual_median": 44770.0
+        },
+        "621600": {
+          "employment": 7180.0,
+          "hourly_median": 21.97,
+          "annual_median": 45700.0
+        },
+        "624120": {
+          "employment": 3360.0,
+          "hourly_median": 21.89,
+          "annual_median": 45520.0
+        }
+      },
+      "43-5032": {
+        "000000": {
+          "employment": 202810.0,
+          "hourly_median": 24.2,
+          "annual_median": 50340.0
+        },
+        "621600": {
+          "employment": 180.0,
+          "hourly_median": 22.86,
+          "annual_median": 47540.0
+        },
+        "624120": {
+          "employment": 500.0,
+          "hourly_median": 18.47,
+          "annual_median": 38430.0
+        }
+      },
+      "43-4161": {
+        "000000": {
+          "employment": 90220.0,
+          "hourly_median": 24.33,
+          "annual_median": 50610.0
+        },
+        "621600": {
+          "employment": 1460.0,
+          "hourly_median": 22.27,
+          "annual_median": 46320.0
+        },
+        "624120": {
+          "employment": 1430.0,
+          "hourly_median": 22.24,
+          "annual_median": 46250.0
+        }
+      },
+      "43-3021": {
+        "000000": {
+          "employment": 404060.0,
+          "hourly_median": 23.32,
+          "annual_median": 48500.0
+        },
+        "621600": {
+          "employment": 6620.0,
+          "hourly_median": 22.89,
+          "annual_median": 47610.0
+        },
+        "624120": {
+          "employment": 2840.0,
+          "hourly_median": 22.31,
+          "annual_median": 46410.0
+        }
+      },
+      "43-3031": {
+        "000000": {
+          "employment": 1373680.0,
+          "hourly_median": 24.36,
+          "annual_median": 50670.0
+        },
+        "621600": {
+          "employment": 4400.0,
+          "hourly_median": 24.07,
+          "annual_median": 50060.0
+        },
+        "624120": {
+          "employment": 5360.0,
+          "hourly_median": 24.0,
+          "annual_median": 49920.0
+        }
+      },
+      "43-6014": {
+        "000000": {
+          "employment": 1706790.0,
+          "hourly_median": 22.86,
+          "annual_median": 47540.0
+        },
+        "621600": {
+          "employment": 8860.0,
+          "hourly_median": 21.52,
+          "annual_median": 44760.0
+        },
+        "624120": {
+          "employment": 10840.0,
+          "hourly_median": 20.59,
+          "annual_median": 42820.0
+        }
+      },
+      "43-9061": {
+        "000000": {
+          "employment": 2464940.0,
+          "hourly_median": 21.64,
+          "annual_median": 45010.0
+        },
+        "621600": {
+          "employment": 19040.0,
+          "hourly_median": 21.44,
+          "annual_median": 44600.0
+        },
+        "624120": {
+          "employment": 15880.0,
+          "hourly_median": 19.0,
+          "annual_median": 39520.0
+        }
+      },
+      "43-4171": {
+        "000000": {
+          "employment": 910180.0,
+          "hourly_median": 18.27,
+          "annual_median": 38010.0
+        },
+        "621600": {
+          "employment": 3240.0,
+          "hourly_median": 19.12,
+          "annual_median": 39760.0
+        },
+        "624120": {
+          "employment": 3790.0,
+          "hourly_median": 17.74,
+          "annual_median": 36900.0
+        }
+      },
+      "43-1011": {
+        "000000": {
+          "employment": 1436680.0,
+          "hourly_median": 33.41,
+          "annual_median": 69500.0
+        },
+        "621600": {
+          "employment": 9690.0,
+          "hourly_median": 30.81,
+          "annual_median": 64090.0
+        },
+        "624120": {
+          "employment": 5420.0,
+          "hourly_median": 28.06,
+          "annual_median": 58360.0
+        }
+      },
+      "29-2072": {
+        "000000": {
+          "employment": 194720.0,
+          "hourly_median": 24.59,
+          "annual_median": 51140.0
+        },
+        "621600": {
+          "employment": 4780.0,
+          "hourly_median": 23.32,
+          "annual_median": 48510.0
+        },
+        "624120": {
+          "employment": 460.0,
+          "hourly_median": 22.93,
+          "annual_median": 47700.0
+        }
+      },
+      "13-1071": {
+        "000000": {
+          "employment": 912430.0,
+          "hourly_median": 36.51,
+          "annual_median": 75940.0
+        },
+        "621600": {
+          "employment": 9410.0,
+          "hourly_median": 28.04,
+          "annual_median": 58310.0
+        },
+        "624120": {
+          "employment": 8140.0,
+          "hourly_median": 28.02,
+          "annual_median": 58290.0
+        }
+      },
+      "43-4111": {
+        "000000": {
+          "employment": 148060.0,
+          "hourly_median": 22.08,
+          "annual_median": 45920.0
+        },
+        "621600": {
+          "employment": 2880.0,
+          "hourly_median": 23.98,
+          "annual_median": 49870.0
+        },
+        "624120": {
+          "employment": 1340.0,
+          "hourly_median": 23.68,
+          "annual_median": 49260.0
+        }
+      },
+      "43-9041": {
+        "000000": {
+          "employment": 214260.0,
+          "hourly_median": 23.67,
+          "annual_median": 49230.0
+        },
+        "621600": {
+          "employment": 120.0,
+          "hourly_median": 21.65,
+          "annual_median": 45020.0
+        },
+        "624120": {
+          "employment": 320.0,
+          "hourly_median": 21.87,
+          "annual_median": 45490.0
+        }
+      },
+      "43-3051": {
+        "000000": {
+          "employment": 153140.0,
+          "hourly_median": 28.01,
+          "annual_median": 58260.0
+        },
+        "621600": {
+          "employment": 1910.0,
+          "hourly_median": 23.1,
+          "annual_median": 48050.0
+        },
+        "624120": {
+          "employment": 1560.0,
+          "hourly_median": 24.17,
+          "annual_median": 50270.0
+        }
+      },
+      "13-1161": {
+        "000000": {
+          "employment": 899580.0,
+          "hourly_median": 37.87,
+          "annual_median": 78760.0
+        },
+        "621600": {
+          "employment": 4710.0,
+          "hourly_median": 36.68,
+          "annual_median": 76290.0
+        },
+        "624120": {
+          "employment": 1900.0,
+          "hourly_median": 28.97,
+          "annual_median": 60260.0
+        }
+      },
+      "27-3031": {
+        "000000": {
+          "employment": 283380.0,
+          "hourly_median": 35.94,
+          "annual_median": 74750.0
+        },
+        "621600": {
+          "employment": 1520.0,
+          "hourly_median": 37.56,
+          "annual_median": 78120.0
+        },
+        "624120": {
+          "employment": 980.0,
+          "hourly_median": 24.85,
+          "annual_median": 51680.0
+        }
+      }
+    },
+    "source_url": "https://www.bls.gov/oes/",
+    "retrieved_at": "2026-12-18T17:27:50Z",
+    "method": "BLS Public Data API, OEWS national and industry-specific estimates"
   }
 }
