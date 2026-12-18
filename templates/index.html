@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>U.S. Home Care Industry Statistics | ClearDesk Business Insights</title>
-<meta name="description" content="U.S. home care spending, workforce, wages by state, Medicare payment and demographics, from free official sources (BLS, CMS, MedPAC, Census), updated automatically.">
+<meta name="description" content="U.S. home care spending, workforce, wages by state, Medicare payment, outlook and VA opportunities, mainly from official sources (BLS, CMS, MedPAC, Census), with every figure labelled by evidence class and updated automatically.">
 <style>
 :root {
   --accent2: #b8691f;
@@ -259,7 +259,7 @@ details.more > .note { margin-top: 6px !important; }
 <header class="hero" id="top">
   <p class="crumbs">ClearDesk / Business Insights / Home care statistics</p>
   <h1>U.S. Home Care Industry Statistics</h1>
-  <p class="lede">Spending, workforce, wages by state, Medicare payment and demographics for the U.S. home care industry, from free official sources only: the Bureau of Labor Statistics, CMS, MedPAC and the Census Bureau.</p>
+  <p class="lede">Spending, workforce, wages by state, Medicare payment and demographics for the U.S. home care industry, mainly from official sources (the Bureau of Labor Statistics, CMS, MedPAC and the Census Bureau). Industry research, market forecasts and ClearDesk’s own analysis are included where useful and always labelled.</p>
   <p class="summary" id="summary"></p>
   <div class="changes" id="changes" hidden>
     <h3 id="changes-title">What changed</h3>
@@ -268,7 +268,7 @@ details.more > .note { margin-top: 6px !important; }
   </div>
   <div class="statusbar" id="statusbar">
     <span id="status-line"><span class="dot" id="status-dot"></span><span id="status-text">Loading data status…</span></span>
-    <p id="status-help">Updates automatically every morning from BLS and the Census Bureau. No action needed.</p>
+    <p id="status-help">Updates automatically every morning from BLS, CMS and the Census Bureau. No action needed. <a href="#updates">See data status</a></p>
   </div>
 </header>
 
@@ -526,11 +526,11 @@ details.more > .note { margin-top: 6px !important; }
 
 <section id="faq">
   <h2>Common questions</h2>
-  <details><summary>How do I get the latest numbers?</summary><p>You don’t need to do anything: the page checks BLS and the Census Bureau every day and rebuilds itself when they publish something new.</p></details>
+  <details><summary>How do I get the latest numbers?</summary><p>You don’t need to do anything: the page checks BLS, CMS and the Census Bureau every day and rebuilds itself when they publish something new.</p></details>
   <details><summary>Why are there two different counts of home care workers?</summary><p>The monthly count covers every job at home health care businesses, including nurses, therapists and office staff, but leaves out aides who work for non-medical care agencies or for families. The aide count covers that one occupation in every industry. They measure different things, so neither is wrong.</p></details>
-  <details><summary>What does this page leave out, and why?</summary><p>Anything without a free, official source: private market-size estimates, caregiver turnover rates and agency revenue benchmarks, which come from paid industry surveys.</p></details>
+  <details><summary>What does this page leave out, and why?</summary><p>Figures that are only available in paid reports, such as full market-research datasets and agency revenue benchmarks. Private market estimates and industry surveys appear only where a free public summary exists; they are labelled C and never mixed with official figures.</p></details>
   <details><summary>How do the yearly figures stay current?</summary><p>CMS, MedPAC and the BLS projections publish once a year as reports with no automatic feed. When one is due, GitHub opens a reminder on the repository and emails the owner. The reminder closes itself once the new figures are entered.</p></details>
-  <details><summary>What happens if a source is down?</summary><p>The page keeps the last good data for that source and says so in the status at the top and in the table above. It never replaces real figures with estimates.</p></details>
+  <details><summary>What happens if a source is down?</summary><p>The page keeps the last good data for that source and says so in the status at the top and in the Data status section. If a source fails twice in a row, a GitHub issue emails the owner. It never replaces real figures with estimates.</p></details>
 </section>
 
 <section id="sources">
@@ -991,7 +991,7 @@ details.more > .note { margin-top: 6px !important; }
     var jobs = list.reduce(function (t, r) { return t + (r.employment || 0); }, 0);
     var pay = list.reduce(function (t, r) { return t + (r.pay || 0); }, 0);
     var lead = document.getElementById("opp-lead");
-    lead.append("U.S. home health agencies employ ", el("b", { text: comma(jobs) }), " people in these seven office roles and pay them about ",
+    lead.append("U.S. home health agencies employ ", el("b", { text: comma(jobs) }), " people in these " + list.length + " office roles and pay them about ",
       el("b", { text: "$" + (pay / 1e9).toFixed(2) + " billion" }), " a year in wages (May " + y + "). ClearDesk’s task-by-task assessment below finds most of this work can be done remotely, while every position keeps some tasks with agency staff.");
 
     var bars = document.getElementById("opp-bars"), max = Math.max.apply(null, list.map(function (r) { return r.pay || 0; }));
@@ -1078,8 +1078,8 @@ details.more > .note { margin-top: 6px !important; }
         ["Training feasibility", "How quickly a VA can reach competence; informed by BLS’s typical training (short-term or moderate-term on-the-job) and whether payer or medical knowledge is needed."],
         ["Business value", "Link to documented agency pain points in industry surveys and research (recruiting, call-outs, referrals, billing) and the cost of the role in the U.S."]
       ].map(function (x) { return el("tr", null, [el("td", null, [el("b", { text: x[0] })]), el("td", { text: x[1] })]); }))]),
-      el("table", { cls: "task-tbl", style: "margin-top:10px" }, [el("thead", null, [el("tr", null, ["Position", "Remote", "Recurring", "Standardized", "Trainable", "Value", "Total"].map(function (h) { return el("th", { text: h }); }))]),
-        el("tbody", null, ranked.slice(0, 10).map(function (r) { return el("tr", null, [el("td", { text: r.title }), el("td", { text: r.scores.remote.toFixed(1) }), el("td", { text: String(r.scores.recurring) }), el("td", { text: String(r.scores.standard) }), el("td", { text: String(r.scores.training) }), el("td", { text: String(r.scores.value) }), el("td", null, [el("b", { text: r.total.toFixed(1) })])]); }))]),
+      el("div", { cls: "table-wrap", style: "margin-top:10px" }, [el("table", { cls: "task-tbl" }, [el("thead", null, [el("tr", null, ["Position", "Remote", "Recurring", "Standardized", "Trainable", "Value", "Total"].map(function (h) { return el("th", { text: h }); }))]),
+        el("tbody", null, ranked.slice(0, 10).map(function (r) { return el("tr", null, [el("td", { text: r.title }), el("td", { text: r.scores.remote.toFixed(1) }), el("td", { text: String(r.scores.recurring) }), el("td", { text: String(r.scores.standard) }), el("td", { text: String(r.scores.training) }), el("td", { text: String(r.scores.value) }), el("td", null, [el("b", { text: r.total.toFixed(1) })])]); }))])]),
       el("p", { text: "Rating: High is 20 or more, Medium 16 to 19.9, Low below 16. Ties are broken by BLS employment of the matching occupation in home health care services (published data). Weights are equal; agencies with different priorities could reasonably rank positions differently." }));
 
     var cb = document.querySelector("#vam-compare tbody"), rows = [];
