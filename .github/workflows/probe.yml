@@ -1,8 +1,0 @@
-name: Probe sources (temporary)
-on: workflow_dispatch
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: pip install openpyxl >/dev/null && python scripts/probe.py
