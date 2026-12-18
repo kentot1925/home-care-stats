@@ -23,7 +23,8 @@
     ],
     "next_edition": "2026 data",
     "next_due": "2027-12-20",
-    "note": "Figures from CMS Office of the Actuary, Health Affairs, Dec 16, 2026 (exhibits 1-2); 2023 and 2024 revised by CMS."
+    "note": "Figures from CMS Office of the Actuary, Health Affairs, Dec 16, 2026 (exhibits 1-2); 2023 and 2024 revised by CMS.",
+    "total_growth_pct": 7.6
   },
   "nhe_projections": {
     "source": "CMS Office of the Actuary, NHE projections (Health Affairs)",
@@ -209,6 +210,337 @@
     ],
     "next_edition": "2026–36 projections",
     "next_due": "2027-09-15"
+  },
+  "census_revenue": {
+    "source": "Census Bureau, Annual Integrated Economic Survey (AIES) and Service Annual Survey (SAS), via FRED",
+    "url": "https://fred.stlouisfed.org/series/AIES6216RCT00US",
+    "edition": "AIES 2024 data (FRED update Sep 10, 2026); SAS 62412 through 2022",
+    "verified_on": "2026-12-18",
+    "series": [
+      {
+        "key": "6216",
+        "label": "Home health care services (NAICS 6216), revenue of employer firms",
+        "kind": "medical",
+        "url": "https://fred.stlouisfed.org/series/AIES6216RCT00US",
+        "survey": "AIES (2023 on; earlier years from legacy surveys)",
+        "published": "Sep 10, 2026",
+        "values": [
+          [
+            2013,
+            68.286
+          ],
+          [
+            2014,
+            71.648
+          ],
+          [
+            2015,
+            75.83
+          ],
+          [
+            2016,
+            79.566
+          ],
+          [
+            2017,
+            84.499
+          ],
+          [
+            2018,
+            89.574
+          ],
+          [
+            2019,
+            97.538
+          ],
+          [
+            2020,
+            100.243
+          ],
+          [
+            2021,
+            105.341
+          ],
+          [
+            2022,
+            114.188
+          ],
+          [
+            2023,
+            122.635
+          ],
+          [
+            2024,
+            132.465
+          ]
+        ]
+      },
+      {
+        "key": "62412",
+        "label": "Services for the elderly and persons with disabilities (NAICS 62412), revenue of employer firms",
+        "kind": "non-medical",
+        "url": "https://fred.stlouisfed.org/series/REVEF62412ALLEST",
+        "survey": "Service Annual Survey (last FRED series year 2022)",
+        "published": "Jan 31, 2024",
+        "values": [
+          [
+            2012,
+            34.087
+          ],
+          [
+            2013,
+            35.441
+          ],
+          [
+            2014,
+            38.74
+          ],
+          [
+            2015,
+            40.983
+          ],
+          [
+            2016,
+            44.394
+          ],
+          [
+            2017,
+            48.793
+          ],
+          [
+            2018,
+            52.057
+          ],
+          [
+            2019,
+            55.028
+          ],
+          [
+            2020,
+            57.446
+          ],
+          [
+            2021,
+            60.568
+          ],
+          [
+            2022,
+            65.462
+          ]
+        ]
+      }
+    ],
+    "note": "Billions of dollars. Employer firms only. NAICS 62412 also includes adult day care, senior centers and services for people with disabilities, not only non-medical home care.",
+    "next_edition": "AIES 2025 data",
+    "next_due": "2027-09-30"
+  },
+  "market_estimates": {
+    "source": "Private market research firms (public report summaries)",
+    "url": "https://www.grandviewresearch.com/industry-analysis/us-home-healthcare-market-report",
+    "edition": "Summaries read Dec 18, 2026",
+    "verified_on": "2026-12-18",
+    "items": [
+      {
+        "firm": "Grand View Research",
+        "report": "U.S. Home Healthcare Market report, 2025–2033",
+        "covers": "Home healthcare equipment and services",
+        "base_year": 2024,
+        "base_billions": 162.35,
+        "forecast_year": 2033,
+        "forecast_billions": 381.4,
+        "cagr_pct": 10.0,
+        "cagr_period": "2025–2033",
+        "published": "Not stated on summary page",
+        "method": "Firm's estimate from company filings, interviews and paid databases; full method in paid report",
+        "url": "https://www.grandviewresearch.com/industry-analysis/us-home-healthcare-market-report"
+      },
+      {
+        "firm": "Fortune Business Insights",
+        "report": "U.S. Home Healthcare Services Market, 2025–2032",
+        "covers": "Home healthcare services",
+        "base_year": 2024,
+        "base_billions": 100.95,
+        "forecast_year": 2032,
+        "forecast_billions": 176.3,
+        "cagr_pct": 7.4,
+        "cagr_period": "2025–2032",
+        "published": "Last updated Dec 8, 2025",
+        "method": "Firm's estimate; full method in paid report",
+        "url": "https://www.fortunebusinessinsights.com/105568"
+      },
+      {
+        "firm": "Mordor Intelligence",
+        "report": "United States Home Healthcare Market, 2026–2031",
+        "covers": "Home healthcare (firm's definition)",
+        "base_year": 2025,
+        "base_billions": 120.68,
+        "forecast_year": 2031,
+        "forecast_billions": 200.73,
+        "cagr_pct": 8.85,
+        "cagr_period": "2026–2031",
+        "published": "Not stated on summary page",
+        "method": "Firm's proprietary estimation framework",
+        "url": "https://www.mordorintelligence.com/industry-reports/united-states-home-healthcare-market"
+      }
+    ],
+    "next_edition": "2027 report updates",
+    "next_due": "2027-12-15"
+  },
+  "demand_research": {
+    "source": "Census Bureau, AARP, KFF",
+    "url": "https://www.census.gov/library/stories/2026/09/an-aging-world.html",
+    "edition": "Latest releases as of Dec 18, 2026",
+    "verified_on": "2026-12-18",
+    "share_65_2060_pct": 23.4,
+    "share_65_2025_pct": 18.9,
+    "share_65_source": "Census Bureau, “An Aging World” story, Sep 2026",
+    "share_65_url": "https://www.census.gov/library/stories/2026/09/an-aging-world.html",
+    "milestone": {
+      "year": 2034,
+      "older_millions": 77.0,
+      "children_millions": 76.5,
+      "source": "Census Bureau 2017 National Population Projections (revised Oct 8, 2019)",
+      "url": "https://www.census.gov/newsroom/press-releases/2018/cb18-41-population-projections.html"
+    },
+    "aarp": {
+      "pct_home": 75,
+      "pct_community": 73,
+      "survey_year": 2024,
+      "published": "Dec 10, 2024",
+      "sample": "More than 3,000 adults 18+",
+      "url": "https://www.aarp.org/pri/topics/livable-communities/housing/2024-home-community-preferences/"
+    },
+    "kff_ltc": {
+      "year": 2023,
+      "medicaid_share": 61,
+      "home": 47,
+      "institutional": 14,
+      "base_year": 2000,
+      "base_medicaid_share": 52,
+      "base_home": 29,
+      "base_institutional": 23,
+      "published": "Sep 3, 2025",
+      "method": "KFF analysis of CMS National Health Expenditure data",
+      "url": "https://www.kff.org/medicaid/5-key-facts-about-medicaids-share-of-national-health-spending/"
+    },
+    "kff_hcbs_users_millions": 5.1,
+    "kff_hcbs_published": "Nov 20, 2025",
+    "kff_hcbs_url": "https://www.kff.org/medicaid/a-look-at-waiting-lists-for-medicaid-home-and-community-based-services-from-2016-to-2025/",
+    "kff_waiting": {
+      "total": 649905,
+      "year": 2026,
+      "method": "KFF survey of state Medicaid home care officials; counts waiting and interest lists",
+      "url": "https://www.kff.org/medicaid/state-indicator/number-of-people-waiting-for-hcbs-by-target-population-and-whether-states-screen-for-eligibility/"
+    },
+    "next_edition": "KFF 2027 Medicaid home care survey",
+    "next_due": "2027-11-30"
+  },
+  "structure_medpac": {
+    "source": "MedPAC July 2026 Data Book and December 11, 2026 meeting materials",
+    "url": "https://www.medpac.gov/wp-content/uploads/2026/12/Tab-I-HHA-update-Dec-2026.pdf",
+    "edition": "2024 counts (Data Book); 2025 preliminary (Dec 2026 meeting)",
+    "verified_on": "2026-12-18",
+    "hhas_2024": 12234,
+    "hhas_2023": 12057,
+    "hhas_2024_url": "https://www.medpac.gov/wp-content/uploads/2026/07/July2026_MedPAC_DataBook_Sec8_SEC.pdf",
+    "hhas_change_2025_excl_ca_pct": 0.9,
+    "ffs_user_share_2025_pct": 7.9,
+    "ffs_users_millions_2025": 2.7,
+    "ffs_payments_billions_2025": 16.5,
+    "draft_rec_pct": -7,
+    "draft_rec_year": 2028,
+    "next_edition": "MedPAC March 2027 report",
+    "next_due": "2027-03-20"
+  },
+  "outlook_policy": {
+    "source": "CMS, Medicaid.gov, Congressional Research Service, MedPAC, trade press",
+    "url": "https://www.medicaid.gov/medicaid/home-community-based-services/home-community-based-services-guidance-additional-resources/electronic-visit-verification",
+    "edition": "Status as of Dec 18, 2026",
+    "verified_on": "2026-12-18",
+    "items": [
+      {
+        "type": "Driver",
+        "title": "Spending is projected to keep growing",
+        "fact": "CMS projects home health spending to grow 8.1% a year on average from 2025 to 2034, reaching $367.8 billion in 2034.",
+        "when": "2025–2034",
+        "status": "Official projection (June 2026)",
+        "source": "CMS Office of the Actuary, Health Affairs",
+        "url": "https://www.healthaffairs.org/doi/abs/10.1377/hlthaff.2026.00642",
+        "means": "Volume growth means more intake, scheduling, billing and documentation work at agencies."
+      },
+      {
+        "type": "Driver",
+        "title": "Many more aides needed",
+        "fact": "BLS projects home health and personal care aide jobs to grow 18% from 2025 to 2035, with about 760,500 openings a year.",
+        "when": "2025–2035",
+        "status": "Official projection (Aug 2026)",
+        "source": "BLS Employment Projections",
+        "url": "https://www.bls.gov/ooh/healthcare/home-health-aides-and-personal-care-aides.htm",
+        "means": "Recruiting, onboarding and scheduling of caregivers is a large, continuous office workload."
+      },
+      {
+        "type": "Restraint",
+        "title": "Medicare payment pressure",
+        "fact": "CMS’s CY 2027 final rule raises Medicare home health payments 2.4% ($415 million). MedPAC recommended a 7% cut to the base rate for 2027 (March 2026) and is considering another 7% cut for 2028 (draft, December 2026).",
+        "when": "2027–2028",
+        "status": "Final rule (Nov 2026); MedPAC recommendation is advice to Congress, not law",
+        "source": "CMS CY 2027 HH PPS final rule; MedPAC",
+        "url": "https://www.medpac.gov/wp-content/uploads/2026/03/Mar26_Ch8_MedPAC_Report_To_Congress_SEC.pdf",
+        "means": "Agencies facing flat or lower rates look for lower overhead per visit."
+      },
+      {
+        "type": "Restraint",
+        "title": "Federal Medicaid funding reductions",
+        "fact": "CBO estimates the health coverage provisions of the 2025 reconciliation law (H.R. 1, signed July 4, 2025) reduce federal outlays by $907.5 billion over 10 years.",
+        "when": "2025–2034",
+        "status": "Law; provisions phase in over several years",
+        "source": "Congressional Research Service R48569, based on CBO",
+        "url": "https://www.congress.gov/crs-product/R48569",
+        "means": "Many Medicaid home care services, such as waiver programs, are optional for states, so tighter state budgets may put pressure on rates and enrollment."
+      },
+      {
+        "type": "Policy",
+        "title": "Medicaid 80/20 rule for home care pay",
+        "fact": "CMS’s 2024 Medicaid Access Rule requires at least 80% of Medicaid payments for homemaker, home health aide and personal care services to go to direct care worker pay, from July 9, 2030; states report the percentage from July 9, 2028. Trade press reported in July 2026 that CMS sent a proposal to revise or rescind the requirement to OMB.",
+        "when": "2028–2030",
+        "status": "Final rule; possible revision pending",
+        "source": "CMS-2442-F; Public Consulting Group summary; trade press",
+        "url": "https://publicconsultinggroup.com/insight/key-hcbs-provisions-in-the-medicaid-access-rule/",
+        "means": "If it stands, agencies must fit administration, overhead and profit into 20% of Medicaid revenue."
+      },
+      {
+        "type": "Technology",
+        "title": "Electronic visit verification (EVV)",
+        "fact": "The 21st Century Cures Act requires states to use EVV for Medicaid personal care services (from January 1, 2020) and home health services (from January 1, 2023), with one-year good-faith extensions allowed.",
+        "when": "In force",
+        "status": "Law",
+        "source": "Medicaid.gov",
+        "url": "https://www.medicaid.gov/medicaid/home-community-based-services/home-community-based-services-guidance-additional-resources/electronic-visit-verification",
+        "means": "Every visit generates digital records that must be checked, corrected and matched to claims."
+      },
+      {
+        "type": "Technology",
+        "title": "Pay tied to quality scores",
+        "fact": "The expanded Home Health Value-Based Purchasing Model covers all Medicare-certified agencies nationwide; it began January 1, 2022 and CMS adjusts payments based on quality starting in 2025.",
+        "when": "In force",
+        "status": "CMS model",
+        "source": "CMS Innovation Center",
+        "url": "https://www.cms.gov/priorities/innovation/innovation-models/expanded-home-health-value-based-purchasing-model",
+        "means": "Quality reporting, patient surveys and documentation accuracy directly affect revenue."
+      },
+      {
+        "type": "Driver",
+        "title": "Unmet demand for Medicaid home care",
+        "fact": "KFF counts 649,905 people on waiting or interest lists for Medicaid home care in its 2026 data.",
+        "when": "2026",
+        "status": "Survey data",
+        "source": "KFF",
+        "url": "https://www.kff.org/medicaid/state-indicator/number-of-people-waiting-for-hcbs-by-target-population-and-whether-states-screen-for-eligibility/",
+        "means": "Demand exceeds funded capacity; growth depends on state funding as much as on need."
+      }
+    ],
+    "next_edition": "Policy review",
+    "next_due": "2027-03-20"
   },
   "release_calendar": [
     {

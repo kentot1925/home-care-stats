@@ -34,6 +34,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import zipfile
 import os
 import sys
 import time
@@ -534,6 +535,94 @@ def fetch_ppi(series: list[tuple[str, str]], api_key: str | None, post=http_post
             "method": "BLS Public Data API (Producer Price Index, not seasonally adjusted)"}
 
 
+# ---------------------------------------------------------------- CMS NHE Table 14 (home health by payer)
+
+NHE_TABLES_URL = "https://www.cms.gov/files/zip/nhe-tables.zip"
+NHE_T14_NAME = "Table 14 Home Health Care Expenditures.xlsx"
+NHE_PAYERS = ["total", "out_of_pocket", "health_insurance", "private_insurance", "medicare", "medicaid",
+              "other_insurance", "other_third_party"]
+
+
+def _xlsx_rows(data: bytes) -> list[list]:
+    """Read the first sheet of an .xlsx file with the standard library only."""
+    import xml.etree.ElementTree as ET
+    ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    z = zipfile.ZipFile(io.BytesIO(data))
+    shared = []
+    if "xl/sharedStrings.xml" in z.namelist():
+        for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", ns):
+            shared.append("".join(t.text or "" for t in si.iter("{%s}t" % ns["m"])))
+    sheet = sorted(n for n in z.namelist() if n.startswith("xl/worksheets/sheet"))[0]
+    rows = []
+    for row in ET.fromstring(z.read(sheet)).iter("{%s}row" % ns["m"]):
+        vals = []
+        for c in row.findall("m:c", ns):
+            v = c.find("m:v", ns)
+            if v is None:
+                t = c.find("m:is/m:t", ns)
+                vals.append(t.text if t is not None else None)
+            elif c.get("t") == "s":
+                vals.append(shared[int(v.text)])
+            else:
+                vals.append(_num(v.text) if c.get("t") != "str" else v.text)
+        rows.append(vals)
+    return rows
+
+
+def parse_nhe_t14(data: bytes) -> dict:
+    rows = _xlsx_rows(data)
+    title = next((str(r[0]) for r in rows if r and r[0] and "Table 14" in str(r[0])), "")
+    section, levels, dist = None, {}, {}
+    for r in rows:
+        vals = [v for v in r if v not in (None, "", " ")]
+        if not vals:
+            continue
+        first = str(vals[0])
+        if first.startswith("Amount in Billions"):
+            section = "levels"; continue
+        if first.startswith("Average Annual Percent Change"):
+            section = "growth"; continue
+        if first.startswith("Percent Distribution"):
+            section = "dist"; continue
+        if section in ("levels", "dist") and isinstance(vals[0], (int, float)) and 1960 <= vals[0] <= 2100 and len(vals) >= 9:
+            row = dict(zip(NHE_PAYERS, [float(v) for v in vals[1:9]]))
+            (levels if section == "levels" else dist)[int(vals[0])] = row
+    if not levels:
+        raise SourceError("NHE Table 14: no spending rows found")
+    last = max(levels)
+    if not (50 <= levels[last]["total"] <= 2000):
+        raise SourceError(f"NHE Table 14: implausible {last} total {levels[last]['total']}")
+    if last in dist and abs(sum(dist[last][k] for k in ("out_of_pocket", "health_insurance", "other_third_party")) - 100) > 1.5:
+        raise SourceError("NHE Table 14: payer shares don't add to 100%")
+    return {"title": " ".join(title.split()), "latest_year": last,
+            "levels": [dict(year=y, **levels[y]) for y in sorted(levels)],
+            "distribution": [dict(year=y, **dist[y]) for y in sorted(dist) if y >= 1980]}
+
+
+def fetch_nhe_t14(get=http_get) -> dict:
+    z = zipfile.ZipFile(io.BytesIO(get(NHE_TABLES_URL)))
+    name = next((n for n in z.namelist() if n.split("/")[-1].startswith("Table 14")), None)
+    if not name:
+        raise SourceError("NHE tables file has no Table 14")
+    out = parse_nhe_t14(z.read(name))
+    return dict(out, source_url="https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
+                data_url=NHE_TABLES_URL, retrieved_at=now_iso(),
+                method="CMS Office of the Actuary, National Health Expenditure Accounts, Table 14 (downloaded automatically)")
+
+
+HC_QCEW = [("6216", "Home health care services (NAICS 6216)"),
+           ("62412", "Services for the elderly and persons with disabilities (NAICS 62412)")]
+
+
+def fetch_hc_qcew(get=http_get, today: datetime | None = None) -> dict:
+    out = {}
+    for code, title in HC_QCEW:
+        d = fetch_qcew(code, title, get=get, today=today)
+        out[code] = {"year": d["year"], "industry": title, "us": d["us"], "data_url": d["data_url"]}
+    return {"year": max(v["year"] for v in out.values()), "industries": out, "retrieved_at": now_iso(),
+            "method": "BLS QCEW open data files (private sector, annual averages)"}
+
+
 def industry_fetchers(key: str | None) -> dict:
     f = {}
     for ind, cfg in INDUSTRIES.items():
@@ -615,6 +704,8 @@ def _is_newer(new: dict, old: dict | None, key: str) -> bool:
         old_last = (old.get("observations") or [{}])[-1].get("month", "")
         new_last = (new.get("observations") or [{}])[-1].get("month", "")
         return new_last >= old_last
+    if key == "nhe_t14":
+        return int(new.get("latest_year") or 0) >= int(old.get("latest_year") or 0)
     if key in ("oews", "roles") or key.endswith(("_roles", "_states", "_qcew")):
         return int(new.get("year") or 0) >= int(old.get("year") or 0)
     if key == "census":
@@ -635,6 +726,7 @@ LABELS = {"ces": "Home health care jobs", "ces_elderly": "Non-medical home care 
           "hvac_jobs": "HVAC: plumbing, heating and A/C contractor jobs", "hvac_roles": "HVAC: office-role pay",
           "hvac_states": "HVAC: technicians by state", "re_jobs": "Real estate: jobs",
           "re_roles": "Real estate: office-role pay", "re_states": "Real estate: sales agents by state",
+          "nhe_t14": "Home health spending by payer (CMS)", "hc_qcew": "Home care business counts",
           "hvac_qcew": "HVAC: business counts and wages", "hvac_ppi": "HVAC: contractor prices",
           "re_qcew": "Real estate: business counts and wages", "re_ppi": "Real estate: service prices"}
 
@@ -655,6 +747,9 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
             return [f"{label}: {new['year']} annual averages added"]
         if key.endswith("_ppi"):
             return [f"{label}: series added"]
+        if key == "nhe_t14" and new.get("levels"):
+            r = new["levels"][-1]
+            return [f"{label}: {r['year']} data added; spending {r['total']:,.1f} billion dollars"]
         if (key in ("oews", "roles") or key.endswith(("_roles", "_states"))) and new.get("year"):
             return [f"{label}: May {new['year']} estimates added"]
         return [f"{label}: data added"]
@@ -677,6 +772,12 @@ def describe_changes(key: str, old: dict | None, new: dict) -> list[str]:
         for r in new.get("observations", []):
             if r["month"] not in o:
                 notes.append(f"{label}: {_month(r['month'])} added")
+    elif key == "nhe_t14":
+        if new.get("latest_year") != old.get("latest_year"):
+            r = new["levels"][-1]
+            notes.append(f"{label}: {r['year']} data added; spending {r['total']:,.1f} billion dollars")
+        else:
+            notes.append(f"{label}: CMS revised its figures")
     elif key.endswith("_qcew"):
         notes.append(f"{label}: {new.get('year')} annual averages" + (" replace " + str(old.get("year")) if new.get("year") != old.get("year") else " revised"))
     elif key in ("oews", "roles") or key.endswith(("_roles", "_states")):
@@ -736,7 +837,7 @@ def run(fetchers: dict, live_path: Path = LIVE_PATH, status_path: Path = STATUS_
 # Sources published once a year, checked once a week on the weekday given (0 = Monday).
 # They are spread over the week so no day goes over the BLS API's 25 daily
 # requests for users without a key.
-WEEKLY = {"oews": 0, "roles": 0, "census": 0,
+WEEKLY = {"oews": 0, "roles": 0, "census": 0, "nhe_t14": 0, "hc_qcew": 0,
           "hvac_roles": 1, "hvac_states": 1, "hvac_qcew": 1,
           "re_roles": 2, "re_states": 2, "re_qcew": 2}
 
@@ -762,6 +863,8 @@ def main() -> int:
         "oews": lambda: fetch_oews(key),
         "roles": lambda: fetch_roles(key),
         "census": fetch_census,
+        "nhe_t14": fetch_nhe_t14,
+        "hc_qcew": fetch_hc_qcew,
         **industry_fetchers(key),
     }, skip=skip)
     # Fail the job only if every source failed, so the site still deploys otherwise.

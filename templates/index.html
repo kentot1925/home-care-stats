@@ -128,6 +128,17 @@ td.save { font-weight: 600; }
 @media (prefers-color-scheme: dark) { .ind-switch a[aria-current="page"] { color: #0b1414; } }
 @media (max-width: 480px) { .ind-label { display: none; } .ind-inner { padding: 10px 14px; gap: 6px; } .ind-switch a { padding: 7px 12px; font-size: .9rem; } }
 @media print { .ind-switch { display: none; } }
+.subsec { margin: 26px 0 0; padding-top: 6px; }
+.subhead { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; margin: 0 0 12px; }
+.legend-tags { font-size: .82rem; color: var(--muted); max-width: 90ch; line-height: 2; margin: 0 0 6px; }
+.tag.proj { border: 1px solid var(--accent); color: var(--fg); }
+.tag.est { background: var(--accent2); color: #fff; }
+@media (prefers-color-scheme: dark) { .tag.est { color: #1b1206; } }
+.tag.tcalc { border: 1px solid var(--line); color: var(--muted); }
+.def-table { min-width: 900px; font-size: .86rem; }
+.def-table td { vertical-align: top; }
+.def-table .src2 { font-size: .8rem; color: var(--muted); }
+.card .src2 { font-size: .8rem; color: var(--muted); margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -149,7 +160,7 @@ td.save { font-weight: 600; }
     <p id="status-help">Updates automatically every morning from BLS and the Census Bureau. No action needed.</p>
   </div>
   <nav class="toc" aria-label="On this page">
-    <a href="#numbers">By the numbers</a><a href="#spending">Spending</a><a href="#workforce">Workforce</a>
+    <a href="#numbers">By the numbers</a><a href="#overview">Industry overview</a><a href="#workforce">Workforce</a>
     <a href="#states">By state</a><a href="#roles">Office roles</a><a href="#opportunities">VA opportunities</a><a href="#outlook">Job outlook</a><a href="#medicare">Medicare</a>
     <a href="#demographics">Demographics</a><a href="#updates">Updates</a><a href="#faq">Questions</a><a href="#sources">Sources</a>
   </nav>
@@ -161,18 +172,72 @@ td.save { font-weight: 600; }
   <div class="grid" id="headline-cards"></div>
 </section>
 
-<section id="spending">
-  <h2>Spending and growth</h2>
-  <p class="intro">CMS’s National Health Expenditure Accounts are the government’s official measure of health spending. Their “home health care” category counts services from freestanding home health agencies, paid by every payer: Medicare, Medicaid, private insurance and patients themselves.</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>Annual growth in home health spending</h3>
-      <div class="legend"><span><i></i>Actual</span><span><i style="opacity:.42"></i>Projected</span></div>
-      <div class="chart" id="growth-chart" style="min-height:240px"></div>
+<section id="overview">
+  <h2>Industry overview</h2>
+  <p class="intro">How big U.S. home care is, who needs it, who provides it and pays for it, and what is likely to change over the next three to five years. Every figure shows its source, reference period and publication date. Tags show what kind of figure it is.</p>
+  <p class="legend-tags"><span class="tag data">Published data</span> counted by a government agency &nbsp; <span class="tag proj">Official projection</span> a government forecast &nbsp; <span class="tag est">Private estimate</span> a market research firm’s estimate &nbsp; <span class="tag tcalc">Calculated</span> simple arithmetic on published figures &nbsp; <span class="tag view">Interpretation</span> what it may mean for agencies</p>
+
+  <div class="subsec" id="spending">
+    <h3 class="subhead">1. Market size and growth</h3>
+    <p class="note" style="margin:0 0 14px;max-width:80ch">Medical home health and non-medical home care are measured separately and are never added together here. <b>Medical home health</b> is skilled care at home (nursing, therapy, aides) from home health agencies (NAICS 6216). <b>Non-medical home care</b> is personal care, homemaking and companionship (part of NAICS 62412).</p>
+    <div class="grid" id="ov-size-cards"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Medical home health spending, all payers <span class="tag data">Published data</span> <span class="tag proj">Official projection</span></h3>
+        <div class="chart" id="ov-spend-chart" style="min-height:240px"></div>
+        <p class="note" id="ov-spend-note"></p>
+      </div>
+      <div class="card">
+        <h3>Annual growth in home health spending</h3>
+        <div class="legend"><span><i></i>Actual</span><span><i style="opacity:.42"></i>Projected</span></div>
+        <div class="chart" id="growth-chart" style="min-height:240px"></div>
+        <p class="note">CMS National Health Expenditure Accounts and NHE projections.</p>
+      </div>
     </div>
-    <div class="grid" id="spending-cards"></div>
+    <div class="card" style="margin-top:14px">
+      <h3>Business revenue, by industry <span class="tag data">Published data</span></h3>
+      <div class="legend" id="ov-rev-legend"></div>
+      <div class="chart" id="ov-rev-chart" style="min-height:220px"></div>
+      <p class="note" id="ov-rev-note"></p>
+    </div>
+    <h3 style="margin:22px 0 8px">Market size: which definition?</h3>
+    <p class="note" style="margin:0 0 10px;max-width:80ch">Published “market size” figures range widely because each measures something different. Use the definition that matches the question, and don’t add rows together.</p>
+    <div class="table-wrap"><table class="def-table" id="ov-def-table"><thead><tr><th>Measure</th><th>What it covers</th><th>Type</th><th class="n">Value</th><th>Growth</th><th>Period / published</th><th>Source and method</th></tr></thead><tbody></tbody></table></div>
   </div>
-  <div class="callout"><p><strong>Why this differs from market-size figures in industry reports.</strong> Private research firms publish their own home care “market size” estimates, often adding non-medical personal care and using their own definitions. Those reports are paid and their methods aren’t public, so this page uses the CMS measure instead.</p></div>
+
+  <div class="subsec">
+    <h3 class="subhead">2. Demand</h3>
+    <div class="grid" id="ov-demand-cards"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card" id="ov-ltc-card"></div>
+      <div class="card" id="ov-aip-card"></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <h3 class="subhead">3. Industry structure</h3>
+    <div class="grid" id="ov-structure-cards"></div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card">
+        <h3>Who pays for medical home health, <span id="ov-payer-year"></span> <span class="tag data">Published data</span></h3>
+        <div class="bars" id="ov-payer-bars"></div>
+        <p class="note" id="ov-payer-note"></p>
+      </div>
+      <div class="card">
+        <h3>How the payer mix has shifted <span class="tag data">Published data</span></h3>
+        <div class="legend" id="ov-mix-legend"></div>
+        <div class="chart" id="ov-mix-chart" style="min-height:220px"></div>
+        <p class="note">Share of home health agency spending by payer, CMS NHE Table 14.</p>
+      </div>
+    </div>
+    <div class="callout" id="ov-structure-insight"></div>
+  </div>
+
+  <div class="subsec">
+    <h3 class="subhead">4. Outlook: the next three to five years</h3>
+    <p class="note" style="margin:0 0 10px;max-width:80ch">Developments already in law, regulation or official projections. The last column is our interpretation of what each may mean for agencies’ back offices, the work an offshore VA team can take on.</p>
+    <div class="table-wrap"><table class="def-table" id="ov-outlook-table"><thead><tr><th>Type</th><th>Development</th><th>When</th><th>Status and source</th><th>What it may mean <span class="tag view">Interpretation</span></th></tr></thead><tbody></tbody></table></div>
+  </div>
 </section>
 
 <section id="workforce">
@@ -464,15 +529,137 @@ td.save { font-weight: 600; }
     );
   })();
 
-  // ---------- spending
+  // ---------- industry overview (built from config/yearly_data.json and automatic CMS/BLS data)
+  var OV = {
+    cr: Y.census_revenue || {}, me: Y.market_estimates || {}, dr: Y.demand_research || {},
+    sm: Y.structure_medpac || {}, op: Y.outlook_policy || {}, ind: Y.industries || {},
+    t14: (L.nhe_t14 && (L.nhe_t14.levels || []).length) ? L.nhe_t14 : null,
+    hq: (L.hc_qcew || {}).industries || {}
+  };
+  var TAGS = { data: "Published data", proj: "Official projection", est: "Private estimate", calc: "Calculated", view: "Interpretation" };
+  function tag(kind) { return el("span", { cls: "tag " + (kind === "calc" ? "tcalc" : kind), text: TAGS[kind] }); }
+  function ovCard(value, label, kind, src, small) {
+    var c = el("div", { cls: "card stat" }, [
+      el("div", { cls: "num" + (small ? " sm" : ""), text: value }),
+      el("div", { cls: "label", text: label }),
+      el("div", null, [tag(kind)]),
+      src ? el("div", { cls: "src", text: src }) : null
+    ]);
+    return c;
+  }
+  function cagr(a, b, years) { return (isNum(a) && isNum(b) && a > 0 && years > 0) ? (Math.pow(b / a, 1 / years) - 1) * 100 : null; }
+  // NHE spending levels: automatic CMS Table 14 when available, otherwise the hand-copied figures.
+  function spendLevels() {
+    if (OV.t14) return OV.t14.levels.map(function (r) { return { year: r.year, v: r.total }; });
+    return isNum(nhe.spending_billions) ? [{ year: nhe.spending_year, v: nhe.spending_billions }] : [];
+  }
+  function nheGrowthFor(year) {
+    var g = (nhe.growth || []).filter(function (r) { return r.year === year; })[0];
+    return g ? { v: g.pct, kind: "data" } : null;
+  }
+
   (function () {
-    var g = document.getElementById("spending-cards");
-    var c1 = statCard(fmt(nhe.spending_billions, "usdB"), "Spent in " + (nhe.spending_year || ""), null, true);
-    var lastG = (nhe.growth || []).slice(-1)[0];
-    c1.append(el("div", { cls: "src", text: lastG ? "Up " + F.pct(lastG.pct) + " on " + (lastG.year - 1) : "" }));
-    var c2 = statCard(fmt(proj.end_year_spending_billions, "usdB"), "Projected for " + (proj.end_year || ""), null, true);
-    c2.append(el("div", { cls: "src", text: isNum(proj.avg_growth_pct) ? "Average growth of " + F.pct(proj.avg_growth_pct) + " a year, " + (proj.avg_growth_period || "") : "" }));
-    g.append(c1, c2);
+    var lv = spendLevels(), last = lv[lv.length - 1], prev = lv.length > 1 ? lv[lv.length - 2] : null;
+    var nheSrc = "CMS National Health Expenditure Accounts" + (OV.t14 ? ", Table 14" : "") + ". " + (nhe.edition || "");
+    var g = document.getElementById("ov-size-cards");
+    if (last) {
+      g.append(ovCard(fmt(last.v, "usdB"), "Spent on medical home health care in " + last.year + ", all payers", "data", nheSrc));
+      var gr = nheGrowthFor(last.year) || (prev ? { v: (last.v / prev.v - 1) * 100, kind: "calc" } : null);
+      if (gr) g.append(ovCard(fmt(gr.v, "spct"), "Growth in " + last.year + " (all national health spending: " + fmt(nhe.total_growth_pct, "spct") + ")", gr.kind, "CMS National Health Expenditure Accounts", true));
+      var ten = lv.filter(function (r) { return r.year === last.year - 10; })[0];
+      if (ten) g.append(ovCard(fmt(cagr(ten.v, last.v, 10), "pct"), "Average yearly growth, " + ten.year + "–" + last.year + " (" + fmt(ten.v, "usdB") + " to " + fmt(last.v, "usdB") + ")", "calc", "Compound annual growth rate from CMS figures", true));
+    }
+    if (isNum(proj.end_year_spending_billions)) g.append(ovCard(fmt(proj.end_year_spending_billions, "usdB"), "Projected for " + proj.end_year + "; average growth " + fmt(proj.avg_growth_pct, "pct") + " a year, " + (proj.avg_growth_period || ""), "proj", (proj.source || "") + ". " + (proj.edition || ""), true));
+    document.getElementById("ov-spend-note").textContent = "Billions of dollars at freestanding home health agencies (skilled nursing, hospice and other services at home, NAICS 6216), paid by Medicare, Medicaid, private insurance, patients and others. Dashed line: CMS projection. " + nheSrc;
+
+    // revenue series legend and note
+    var lg = document.getElementById("ov-rev-legend"), notes = [];
+    (OV.cr.series || []).forEach(function (s, i) {
+      lg.append(el("span", null, [el("i", { cls: i ? "l2" : "" }), (s.kind === "medical" ? "Medical home health (NAICS 6216)" : "Non-medical home care and other services (NAICS 62412)")]));
+      var v = s.values || [], a = v[0], b = v[v.length - 1];
+      if (a && b) notes.push((s.kind === "medical" ? "NAICS 6216" : "NAICS 62412") + ": " + fmt(b[1], "usdB") + " in " + b[0] + "; " + fmt(cagr(a[1], b[1], b[0] - a[0]), "pct") + " a year since " + a[0] + " (calculated). " + s.survey + "; FRED updated " + s.published + ".");
+    });
+    document.getElementById("ov-rev-note").textContent = notes.join(" ") + " " + (OV.cr.note || "") + " The two lines are separate industries and are not added together.";
+
+    // definitions table
+    var tb = document.querySelector("#ov-def-table tbody");
+    function row(cells) { var tr = el("tr"); cells.forEach(function (c, i) { var td = el("td", { cls: i === 3 ? "n" : "" }); (Array.isArray(c) ? c : [c]).forEach(function (x) { td.append(typeof x === "string" ? document.createTextNode(x) : x); }); tr.append(td); }); tb.append(tr); }
+    if (last) row([el("b", { text: "CMS home health spending" }), "Medical home health: spending at freestanding home health agencies, all payers", tag("data"), fmt(last.v, "usdB"), (nheGrowthFor(last.year) ? fmt(nheGrowthFor(last.year).v, "spct") + " in " + last.year : DASH), last.year + "; " + (nhe.edition || ""), [link(nhe.url, "CMS NHE Accounts"), el("div", { cls: "src2", text: "Official estimate built mainly from Census revenue surveys." })]]);
+    (OV.cr.series || []).forEach(function (s) {
+      var v = s.values || [], a = v[0], b = v[v.length - 1]; if (!b) return;
+      row([el("b", { text: "Census revenue, NAICS " + s.key }), s.label, tag("data"), fmt(b[1], "usdB"), fmt(cagr(a[1], b[1], b[0] - a[0]), "pct") + "/yr " + a[0] + "–" + b[0] + " (calculated)", b[0] + "; FRED updated " + s.published, [link(s.url, "Census via FRED"), el("div", { cls: "src2", text: s.survey + ". Employer firms only." })]]);
+    });
+    if (isNum(proj.end_year_spending_billions)) row([el("b", { text: "CMS spending projection" }), "Same definition as CMS home health spending, projected", tag("proj"), fmt(proj.end_year_spending_billions, "usdB") + " in " + proj.end_year, fmt(proj.avg_growth_pct, "pct") + "/yr " + (proj.avg_growth_period || ""), proj.edition || "", [link(proj.url, "CMS Office of the Actuary"), el("div", { cls: "src2", text: "Actuarial projection based on current law." })]]);
+    (OV.me.items || []).forEach(function (m) {
+      row([el("b", { text: m.firm }), m.covers + " (" + m.report + ")", tag("est"), "$" + m.base_billions + " billion in " + m.base_year, m.cagr_pct + "%/yr " + m.cagr_period + " → $" + m.forecast_billions + " billion in " + m.forecast_year, m.published, [link(m.url, "Report summary"), el("div", { cls: "src2", text: m.method })]]);
+    });
+  })();
+
+  (function () {
+    var dr = OV.dr, g = document.getElementById("ov-demand-cards");
+    if (isNum(census.population_65_plus)) g.append(ovCard(fmt(census.population_65_plus / 1e6, "mil"), "Americans age 65 and over, " + (census.vintage || "") + " (" + fmt(census.share_65_plus_pct, "pct") + " of the population)", "data", "Census Bureau population estimates, Vintage " + (census.vintage || "")));
+    if (isNum(dr.share_65_2060_pct)) g.append(ovCard(fmt(dr.share_65_2060_pct, "pct"), "Projected share age 65+ in 2060, up from " + fmt(dr.share_65_2025_pct, "pct") + " in 2025", "proj", dr.share_65_source || "", true));
+    if (dr.milestone) g.append(ovCard(String(dr.milestone.year), "Older adults projected to outnumber children (" + dr.milestone.older_millions + " million vs " + dr.milestone.children_millions + " million)", "proj", dr.milestone.source, true));
+    if (isNum(dr.kff_hcbs_users_millions)) g.append(ovCard(fmt(dr.kff_hcbs_users_millions, "mil"), "Medicaid enrollees using home care (home- and community-based services)", "data", "KFF estimate from its 50-state survey, published " + dr.kff_hcbs_published, true));
+    if (dr.kff_waiting) g.append(ovCard(fmt(dr.kff_waiting.total, "int"), "People on waiting or interest lists for Medicaid home care, " + dr.kff_waiting.year, "data", "KFF. " + dr.kff_waiting.method, true));
+
+    var k = dr.kff_ltc, c = document.getElementById("ov-ltc-card");
+    if (k) {
+      c.append(el("h3", null, ["Medicaid long-term care has moved into the home ", tag("data")]));
+      var bars = el("div", { cls: "bars" });
+      [[k.base_year, k.base_home, k.base_institutional, k.base_medicaid_share], [k.year, k.home, k.institutional, k.medicaid_share]].forEach(function (r) {
+        bars.append(el("div", { cls: "bar-row" }, [el("span", { text: r[0] + ": home and community care" }), el("span", { cls: "bar-val", text: r[1] + "%" }), el("div", { cls: "track" }, [el("div", { cls: "fill", style: "width:" + (r[1] * 1.5) + "%" })])]));
+        bars.append(el("div", { cls: "bar-row" }, [el("span", { text: r[0] + ": institutional care (e.g. nursing homes)" }), el("span", { cls: "bar-val", text: r[2] + "%" }), el("div", { cls: "track" }, [el("div", { cls: "fill", style: "width:" + (r[2] * 1.5) + "%;opacity:.5" })])]));
+      });
+      c.append(bars, el("p", { cls: "note", text: "Share of all U.S. long-term care spending paid by Medicaid, split by setting. Medicaid paid " + k.base_medicaid_share + "% of long-term care spending in " + k.base_year + " and " + k.medicaid_share + "% in " + k.year + ". " + k.method + ", published " + k.published + "." }), el("p", { cls: "note" }, [link(k.url, "KFF: 5 key facts about Medicaid’s share of national health spending")]));
+    }
+    var a = dr.aarp, c2 = document.getElementById("ov-aip-card");
+    if (a) {
+      c2.append(el("h3", null, ["Most older adults want to age in place ", tag("data")]),
+        el("div", { cls: "vs" }, [el("span", { cls: "num", text: a.pct_home + "%" }), el("span", { cls: "w", text: "of adults 50+ want to stay in their current home as they age" })]),
+        el("div", { cls: "vs", style: "margin-top:8px" }, [el("span", { cls: "num sm", text: a.pct_community + "%" }), el("span", { cls: "w", text: "want to stay in their community" })]),
+        el("p", { cls: "note", text: "AARP " + a.survey_year + " Home and Community Preferences Survey, published " + a.published + ". " + a.sample + "." }),
+        el("p", { cls: "note" }, [link(a.url, "AARP survey results")]));
+    }
+  })();
+
+  (function () {
+    var sm = OV.sm, g = document.getElementById("ov-structure-cards");
+    if (isNum(sm.hhas_2024)) g.append(ovCard(fmt(sm.hhas_2024, "int"), "Medicare-certified home health agencies, 2024 (" + fmt(sm.hhas_2023, "int") + " in 2023). Up " + fmt(sm.hhas_change_2025_excl_ca_pct, "pct") + " in 2025 outside California (preliminary)", "data", "MedPAC July 2026 Data Book; Dec 2026 meeting", true));
+    [["6216", "Medical home health (NAICS 6216)"], ["62412", "Non-medical home care and other services (NAICS 62412)"]].forEach(function (p) {
+      var q = OV.hq[p[0]]; if (!q || !q.us) return;
+      var u = q.us, per = (isNum(u.employment) && isNum(u.establishments) && u.establishments) ? u.employment / u.establishments : null;
+      g.append(ovCard(fmt(u.establishments, "int"), p[1] + ": private establishments, " + q.year + " (" + fmt(u.estab_pct_chg, "spct") + " on " + (q.year - 1) + "); " + fmt(u.employment, "int") + " employees" + (per ? ", about " + per.toFixed(1) + " per establishment (calculated)" : "") + "; average pay " + fmt(u.avg_annual_pay, "usd"), "data", "BLS Quarterly Census of Employment and Wages", true));
+    });
+    var rows = (OV.ind.rows || []);
+    if (rows.length) g.append(ovCard(rows[0].share_pct + "% vs " + rows[1].share_pct + "%", "Home health and personal care aides working in " + rows[0].industry.toLowerCase() + " (the industry group that includes non-medical home care) vs " + rows[1].industry.toLowerCase(), "data", "BLS Occupational Outlook Handbook. " + (OV.ind.edition || ""), true));
+    if (isNum(sm.ffs_payments_billions_2025)) g.append(ovCard(fmt(sm.ffs_payments_billions_2025, "usdB"), "Paid by traditional (fee-for-service) Medicare for home health in 2025; " + fmt(sm.ffs_users_millions_2025, "mil") + " users, " + fmt(sm.ffs_user_share_2025_pct, "pct") + " of beneficiaries (preliminary)", "data", "MedPAC, December 2026 meeting", true));
+
+    // payer mix
+    var dist = OV.t14 ? (OV.t14.distribution || []) : [], lastD = dist[dist.length - 1];
+    var pb = document.getElementById("ov-payer-bars");
+    if (lastD) {
+      document.getElementById("ov-payer-year").textContent = lastD.year;
+      var P = [["medicare", "Medicare"], ["private_insurance", "Private health insurance"], ["medicaid", "Medicaid"], ["out_of_pocket", "Out of pocket (patients and families)"], ["other_third_party", "Other third-party payers"], ["other_insurance", "Other insurance programs (CHIP, DoD, VA)"]];
+      P.forEach(function (p) { pb.append(el("div", { cls: "bar-row" }, [el("span", { text: p[1] }), el("span", { cls: "bar-val", text: F.pct(lastD[p[0]]) }), el("div", { cls: "track" }, [el("div", { cls: "fill", style: "width:" + (lastD[p[0]] * 2.4) + "%" })])])); });
+      var pub = lastD.medicare + lastD.medicaid + lastD.other_insurance, priv = lastD.private_insurance + lastD.out_of_pocket;
+      document.getElementById("ov-payer-note").textContent = "Public programs (Medicare, Medicaid and other programs) paid " + F.pct(pub) + " and private sources (private insurance and out of pocket) " + F.pct(priv) + " (calculated from CMS shares; other third-party payers " + F.pct(lastD.other_third_party) + "). CMS NHE Table 14, medical home health only: non-medical home care is mostly in a different CMS category.";
+      var y09 = dist.filter(function (r) { return r.year === 2009; })[0];
+      if (y09) document.getElementById("ov-structure-insight").append(el("p", null, [el("strong", { text: "What it may mean " }), tag("view"), " Medicare’s share of home health spending fell from " + F.pct(y09.medicare) + " in 2009 to " + F.pct(lastD.medicare) + " in " + lastD.year + ", while private insurance rose from " + F.pct(y09.private_insurance) + " to " + F.pct(lastD.private_insurance) + " and out-of-pocket from " + F.pct(y09.out_of_pocket) + " to " + F.pct(lastD.out_of_pocket) + ". More payers per agency means more eligibility checks, authorizations, billing rules and patient invoicing, office work that can be done remotely."]));
+    } else { pb.append(el("p", { cls: "note", text: "Payer data not available yet." })); }
+  })();
+
+  (function () {
+    var tb = document.querySelector("#ov-outlook-table tbody");
+    (OV.op.items || []).forEach(function (it) {
+      tb.append(el("tr", null, [
+        el("td", null, [el("b", { text: it.type })]),
+        el("td", null, [el("b", { text: it.title }), el("div", { text: it.fact })]),
+        el("td", { text: it.when }),
+        el("td", null, [el("div", { text: it.status }), el("div", { cls: "src2" }, [link(it.url, it.source)])]),
+        el("td", { text: it.means })
+      ]));
+    });
   })();
 
   // ---------- SVG helpers
@@ -487,7 +674,8 @@ td.save { font-weight: 600; }
   function drawGrowth() {
     var box = document.getElementById("growth-chart"); box.textContent = "";
     var rows = (nhe.growth || []).map(function (r) { return { year: r.year, v: r.pct, p: false }; })
-      .concat((proj.growth || []).map(function (r) { return { year: r.year, v: r.pct, p: true }; }));
+      .concat((proj.growth || []).filter(function (r) { return !(nhe.growth || []).some(function (a) { return a.year >= r.year; }); })
+        .map(function (r) { return { year: r.year, v: r.pct, p: true }; }));
     if (!rows.length) { box.textContent = "No spending growth data."; return; }
     var W = Math.max(260, box.clientWidth || 480), H = 240, pad = 26, max = Math.max.apply(null, rows.map(function (r) { return r.v; })) * 1.18;
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": "Bar chart of annual growth in home health care spending, actual and projected" });
@@ -803,7 +991,55 @@ td.save { font-weight: 600; }
 
   document.getElementById("footer").textContent = "Page built " + dateTime(D.built_at) + ". Built for ClearDesk Business Insights from public data.";
 
-  function draw() { drawGrowth(); drawJobs(); }
+  // ---------- overview charts
+  function lineChart(box, series, opt) {
+    box.textContent = "";
+    var all = []; series.forEach(function (s) { s.points.forEach(function (p) { all.push(p); }); });
+    if (all.length < 2) { box.textContent = "Not available yet."; return; }
+    var W = Math.max(280, box.clientWidth || 520), H = opt.height || 240, left = 54, right = 12, top = 12, bottom = 26;
+    var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; });
+    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = opt.zero ? 0 : Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+    var pad = (y1 - y0) * .08 || 1; if (!opt.zero) y0 -= pad; y1 += pad;
+    function x(v) { return left + (W - left - right) * (v - x0) / ((x1 - x0) || 1); }
+    function y(v) { return H - bottom - (H - bottom - top) * (v - y0) / ((y1 - y0) || 1); }
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": opt.label });
+    niceTicks(y0, y1, 4).forEach(function (t) {
+      svg.appendChild(svgEl("line", { x1: left, x2: W - right, y1: y(t), y2: y(t), stroke: "var(--grid)" }));
+      var tx = svgEl("text", { x: left - 6, y: y(t) + 4, "text-anchor": "end" }); tx.textContent = opt.yfmt(t); svg.appendChild(tx);
+    });
+    var step = Math.max(1, Math.ceil((x1 - x0) / 6 / 5) * 5);
+    for (var v = Math.ceil(x0 / step) * step; v <= x1; v += step) {
+      var t = svgEl("text", { x: x(v), y: H - 8, "text-anchor": "middle" }); t.textContent = v; svg.appendChild(t);
+    }
+    series.forEach(function (s) {
+      var d = s.points.map(function (p, i) { return (i ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1); }).join("");
+      svg.appendChild(svgEl("path", { d: d, fill: "none", stroke: s.color, "stroke-width": 2.5, "stroke-dasharray": s.dashed ? "5 4" : "none" }));
+      var lp = s.points[s.points.length - 1];
+      if (s.endLabel) {
+        svg.appendChild(svgEl("circle", { cx: x(lp[0]), cy: y(lp[1]), r: 3.5, fill: s.color }));
+        var lt = svgEl("text", { x: x(lp[0]) - 6, y: y(lp[1]) - 8, "text-anchor": "end" }); lt.textContent = s.endLabel; lt.style.fill = "var(--fg)"; lt.style.fontWeight = 600; svg.appendChild(lt);
+      }
+    });
+    box.appendChild(svg);
+  }
+
+  function drawOverview() {
+    var lv = spendLevels().filter(function (r) { return r.year >= 2000; });
+    var ser = [{ points: lv.map(function (r) { return [r.year, r.v]; }), color: "var(--accent)", endLabel: lv.length ? "$" + lv[lv.length - 1].v.toFixed(1) + "B" : "" }];
+    if (lv.length && isNum(proj.end_year_spending_billions)) ser.push({ points: [[lv[lv.length - 1].year, lv[lv.length - 1].v], [proj.end_year, proj.end_year_spending_billions]], color: "var(--accent)", dashed: true, endLabel: "$" + proj.end_year_spending_billions.toFixed(1) + "B (" + proj.end_year + ", projected)" });
+    lineChart(document.getElementById("ov-spend-chart"), ser, { label: "Line chart of home health spending in billions of dollars, actual and projected", zero: true, yfmt: function (v) { return "$" + Math.round(v) + "B"; } });
+
+    var rs = (OV.cr.series || []).map(function (s, i) { var v = s.values || []; return { points: v, color: i ? "var(--accent2)" : "var(--accent)", endLabel: v.length ? "$" + v[v.length - 1][1].toFixed(1) + "B" : "" }; });
+    lineChart(document.getElementById("ov-rev-chart"), rs, { label: "Line chart of business revenue for NAICS 6216 and NAICS 62412, billions of dollars", zero: true, height: 220, yfmt: function (v) { return "$" + Math.round(v) + "B"; } });
+
+    var dist = OV.t14 ? (OV.t14.distribution || []).filter(function (r) { return r.year >= 2005; }) : [];
+    var lg = document.getElementById("ov-mix-legend"); lg.textContent = "";
+    var M = [["medicare", "Medicare", "var(--accent)"], ["medicaid", "Medicaid", "var(--accent-soft)"], ["private_insurance", "Private insurance", "var(--accent2)"], ["out_of_pocket", "Out of pocket", "var(--muted)"]];
+    M.forEach(function (m) { var i = el("i"); i.style.background = m[2]; lg.append(el("span", null, [i, m[1]])); });
+    lineChart(document.getElementById("ov-mix-chart"), M.map(function (m) { return { points: dist.map(function (r) { return [r.year, r[m[0]]]; }), color: m[2] }; }), { label: "Line chart of payer shares of home health spending", zero: true, height: 220, yfmt: function (v) { return Math.round(v) + "%"; } });
+  }
+
+  function draw() { drawGrowth(); drawJobs(); drawOverview(); }
   draw();
   var t; window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(draw, 150); });
 })();

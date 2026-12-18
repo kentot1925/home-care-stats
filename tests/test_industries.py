@@ -179,3 +179,29 @@ class SeparationTests(unittest.TestCase):
             self.assertNotIn("Specialty trade contractors", (out / "hvac" / "index.html").read_text())
             self.assertNotIn("for all jobs", (out / "hvac" / "index.html").read_text())
             self.assertNotIn("all jobs:", (out / "hvac" / "index.html").read_text())
+
+
+class HomeCareOverviewTests(unittest.TestCase):
+    FIX = Path(__file__).resolve().parent / "fixtures_t14.xlsx"
+
+    def test_nhe_table14(self):
+        d = fd.parse_nhe_t14(self.FIX.read_bytes())
+        self.assertEqual(d["latest_year"], 2025)
+        last = d["levels"][-1]
+        self.assertEqual((last["total"], last["medicare"], last["medicaid"]), (183.3, 60.1, 39.1))
+        self.assertEqual(d["distribution"][-1]["private_insurance"], 22.7)
+        self.assertTrue(all(r["year"] >= 1980 for r in d["distribution"]))
+
+    def test_nhe_table14_from_zip(self):
+        import io, zipfile
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("Table 14 Home Health Care Expenditures.xlsx", self.FIX.read_bytes())
+            z.writestr("Table 15 Other.xlsx", b"x")
+        d = fd.fetch_nhe_t14(get=lambda url: b.getvalue())
+        self.assertEqual(d["latest_year"], 2025)
+
+    def test_hc_qcew(self):
+        d = fd.fetch_hc_qcew(get=lambda url: QCEW_CSV.encode(), today=TODAY)
+        self.assertEqual(set(d["industries"]), {"6216", "62412"})
+        self.assertEqual(d["year"], 2025)
