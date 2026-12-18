@@ -3,22 +3,27 @@
   "nhe": {
     "source": "CMS National Health Expenditure Accounts",
     "url": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/historical",
-    "edition": "2024 data (released December 2025)",
-    "verified_on": "2026-11-30",
-    "spending_year": 2024,
-    "spending_billions": 169.4,
+    "edition": "2025 data (released December 16, 2026)",
+    "verified_on": "2026-12-18",
+    "spending_year": 2025,
+    "spending_billions": 183.3,
     "growth": [
       {
         "year": 2023,
-        "pct": 11.1
+        "pct": 9.0
       },
       {
         "year": 2024,
-        "pct": 10.2
+        "pct": 9.5
+      },
+      {
+        "year": 2025,
+        "pct": 11.1
       }
     ],
-    "next_edition": "2025 data",
-    "next_due": "2027-01-15"
+    "next_edition": "2026 data",
+    "next_due": "2027-12-20",
+    "note": "Figures from CMS Office of the Actuary, Health Affairs, Dec 16, 2026 (exhibits 1-2); 2023 and 2024 revised by CMS."
   },
   "nhe_projections": {
     "source": "CMS Office of the Actuary, NHE projections (Health Affairs)",
