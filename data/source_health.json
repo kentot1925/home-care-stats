@@ -1,0 +1,128 @@
+{
+  "census": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "ces": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": "2026-12-18T17:59:18Z"
+  },
+  "ces_elderly": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": "2026-12-18T17:59:18Z"
+  },
+  "hc_qcew": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "hvac_jobs": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": "2026-12-18T17:59:18Z"
+  },
+  "hvac_ppi": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": "2026-12-18T17:59:19Z"
+  },
+  "hvac_qcew": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "hvac_roles": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "hvac_states": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "nhe_t14": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "oews": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "re_jobs": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": "2026-12-18T17:59:19Z"
+  },
+  "re_ppi": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": "2026-12-18T17:59:19Z"
+  },
+  "re_qcew": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "re_roles": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "re_states": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "roles": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  },
+  "workforce_occ": {
+    "fail_streak": 0,
+    "last_changed": null,
+    "last_error": null,
+    "last_failed": null,
+    "last_ok": null
+  }
+}
