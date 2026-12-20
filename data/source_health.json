@@ -11,14 +11,14 @@
     "last_changed": null,
     "last_error": null,
     "last_failed": null,
-    "last_ok": "2026-12-19T01:15:35Z"
+    "last_ok": "2026-12-20T00:55:33Z"
   },
   "ces_elderly": {
     "fail_streak": 0,
     "last_changed": null,
     "last_error": null,
     "last_failed": null,
-    "last_ok": "2026-12-19T01:15:35Z"
+    "last_ok": "2026-12-20T00:55:33Z"
   },
   "hc_qcew": {
     "fail_streak": 0,
@@ -32,14 +32,14 @@
     "last_changed": null,
     "last_error": null,
     "last_failed": null,
-    "last_ok": "2026-12-19T01:15:35Z"
+    "last_ok": "2026-12-20T00:55:33Z"
   },
   "hvac_ppi": {
     "fail_streak": 0,
     "last_changed": null,
     "last_error": null,
     "last_failed": null,
-    "last_ok": "2026-12-19T01:15:35Z"
+    "last_ok": "2026-12-20T00:55:34Z"
   },
   "hvac_qcew": {
     "fail_streak": 0,
@@ -81,14 +81,14 @@
     "last_changed": null,
     "last_error": null,
     "last_failed": null,
-    "last_ok": "2026-12-19T01:15:36Z"
+    "last_ok": "2026-12-20T00:55:34Z"
   },
   "re_ppi": {
     "fail_streak": 0,
     "last_changed": null,
     "last_error": null,
     "last_failed": null,
-    "last_ok": "2026-12-19T01:15:36Z"
+    "last_ok": "2026-12-20T00:55:34Z"
   },
   "re_qcew": {
     "fail_streak": 0,
