@@ -1,5 +1,25 @@
 [
  {
+  "run_at": "2026-12-21T01:14:53Z",
+  "event": "schedule",
+  "checked": [
+   "census",
+   "ces",
+   "ces_elderly",
+   "hc_qcew",
+   "hvac_jobs",
+   "hvac_ppi",
+   "nhe_t14",
+   "oews",
+   "re_jobs",
+   "re_ppi",
+   "roles"
+  ],
+  "changed": [],
+  "failed": {},
+  "skipped": 7
+ },
+ {
   "run_at": "2026-12-20T00:55:34Z",
   "event": "schedule",
   "checked": [
