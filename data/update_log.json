@@ -1,5 +1,23 @@
 [
  {
+  "run_at": "2027-01-01T02:43:25Z",
+  "event": "schedule",
+  "checked": [
+   "ces",
+   "ces_elderly",
+   "hvac_jobs",
+   "hvac_ppi",
+   "re_jobs",
+   "re_ppi"
+  ],
+  "changed": [
+   "hvac_ppi",
+   "re_ppi"
+  ],
+  "failed": {},
+  "skipped": 12
+ },
+ {
   "run_at": "2026-12-31T02:38:55Z",
   "event": "schedule",
   "checked": [

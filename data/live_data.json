@@ -7183,66 +7183,6 @@
         "source_url": "https://data.bls.gov/timeseries/PCU23822X23822X",
         "observations": [
           {
-            "month": "2022-01",
-            "index": 152.089,
-            "preliminary": false
-          },
-          {
-            "month": "2022-02",
-            "index": 153.927,
-            "preliminary": false
-          },
-          {
-            "month": "2022-03",
-            "index": 154.833,
-            "preliminary": false
-          },
-          {
-            "month": "2022-04",
-            "index": 158.552,
-            "preliminary": false
-          },
-          {
-            "month": "2022-05",
-            "index": 159.419,
-            "preliminary": false
-          },
-          {
-            "month": "2022-06",
-            "index": 160.149,
-            "preliminary": false
-          },
-          {
-            "month": "2022-07",
-            "index": 165.135,
-            "preliminary": false
-          },
-          {
-            "month": "2022-08",
-            "index": 164.558,
-            "preliminary": false
-          },
-          {
-            "month": "2022-09",
-            "index": 164.696,
-            "preliminary": false
-          },
-          {
-            "month": "2022-10",
-            "index": 170.227,
-            "preliminary": false
-          },
-          {
-            "month": "2022-11",
-            "index": 170.524,
-            "preliminary": false
-          },
-          {
-            "month": "2022-12",
-            "index": 170.979,
-            "preliminary": false
-          },
-          {
             "month": "2023-01",
             "index": 172.536,
             "preliminary": false
@@ -7482,66 +7422,6 @@
     },
     "observations": [
       {
-        "month": "2022-01",
-        "index": 152.089,
-        "preliminary": false
-      },
-      {
-        "month": "2022-02",
-        "index": 153.927,
-        "preliminary": false
-      },
-      {
-        "month": "2022-03",
-        "index": 154.833,
-        "preliminary": false
-      },
-      {
-        "month": "2022-04",
-        "index": 158.552,
-        "preliminary": false
-      },
-      {
-        "month": "2022-05",
-        "index": 159.419,
-        "preliminary": false
-      },
-      {
-        "month": "2022-06",
-        "index": 160.149,
-        "preliminary": false
-      },
-      {
-        "month": "2022-07",
-        "index": 165.135,
-        "preliminary": false
-      },
-      {
-        "month": "2022-08",
-        "index": 164.558,
-        "preliminary": false
-      },
-      {
-        "month": "2022-09",
-        "index": 164.696,
-        "preliminary": false
-      },
-      {
-        "month": "2022-10",
-        "index": 170.227,
-        "preliminary": false
-      },
-      {
-        "month": "2022-11",
-        "index": 170.524,
-        "preliminary": false
-      },
-      {
-        "month": "2022-12",
-        "index": 170.979,
-        "preliminary": false
-      },
-      {
         "month": "2023-01",
         "index": 172.536,
         "preliminary": false
@@ -7777,7 +7657,7 @@
         "preliminary": true
       }
     ],
-    "retrieved_at": "2026-12-17T23:12:57Z",
+    "retrieved_at": "2027-01-01T02:43:25Z",
     "method": "BLS Public Data API (Producer Price Index, not seasonally adjusted)"
   },
   "re_qcew": {
@@ -8628,66 +8508,6 @@
         "source_url": "https://data.bls.gov/timeseries/PCU531210531210",
         "observations": [
           {
-            "month": "2022-01",
-            "index": 178.478,
-            "preliminary": false
-          },
-          {
-            "month": "2022-02",
-            "index": 179.574,
-            "preliminary": false
-          },
-          {
-            "month": "2022-03",
-            "index": 180.156,
-            "preliminary": false
-          },
-          {
-            "month": "2022-04",
-            "index": 179.481,
-            "preliminary": false
-          },
-          {
-            "month": "2022-05",
-            "index": 181.1,
-            "preliminary": false
-          },
-          {
-            "month": "2022-06",
-            "index": 182.871,
-            "preliminary": false
-          },
-          {
-            "month": "2022-07",
-            "index": 184.544,
-            "preliminary": false
-          },
-          {
-            "month": "2022-08",
-            "index": 186.36,
-            "preliminary": false
-          },
-          {
-            "month": "2022-09",
-            "index": 186.518,
-            "preliminary": false
-          },
-          {
-            "month": "2022-10",
-            "index": 185.86,
-            "preliminary": false
-          },
-          {
-            "month": "2022-11",
-            "index": 185.268,
-            "preliminary": false
-          },
-          {
-            "month": "2022-12",
-            "index": 185.027,
-            "preliminary": false
-          },
-          {
             "month": "2023-01",
             "index": 184.37,
             "preliminary": false
@@ -8928,66 +8748,6 @@
         "title": "Residential property managers",
         "source_url": "https://data.bls.gov/timeseries/PCU531311531311",
         "observations": [
-          {
-            "month": "2022-01",
-            "index": 137.381,
-            "preliminary": false
-          },
-          {
-            "month": "2022-02",
-            "index": 138.72,
-            "preliminary": false
-          },
-          {
-            "month": "2022-03",
-            "index": 138.98,
-            "preliminary": false
-          },
-          {
-            "month": "2022-04",
-            "index": 139.654,
-            "preliminary": false
-          },
-          {
-            "month": "2022-05",
-            "index": 138.304,
-            "preliminary": false
-          },
-          {
-            "month": "2022-06",
-            "index": 138.237,
-            "preliminary": false
-          },
-          {
-            "month": "2022-07",
-            "index": 138.734,
-            "preliminary": false
-          },
-          {
-            "month": "2022-08",
-            "index": 139.201,
-            "preliminary": false
-          },
-          {
-            "month": "2022-09",
-            "index": 138.955,
-            "preliminary": false
-          },
-          {
-            "month": "2022-10",
-            "index": 139.185,
-            "preliminary": false
-          },
-          {
-            "month": "2022-11",
-            "index": 139.998,
-            "preliminary": false
-          },
-          {
-            "month": "2022-12",
-            "index": 138.016,
-            "preliminary": false
-          },
           {
             "month": "2023-01",
             "index": 139.052,
@@ -9230,66 +8990,6 @@
         "source_url": "https://data.bls.gov/timeseries/PCU531120531120",
         "observations": [
           {
-            "month": "2022-01",
-            "index": 158.616,
-            "preliminary": false
-          },
-          {
-            "month": "2022-02",
-            "index": 155.208,
-            "preliminary": false
-          },
-          {
-            "month": "2022-03",
-            "index": 153.299,
-            "preliminary": false
-          },
-          {
-            "month": "2022-04",
-            "index": 158.623,
-            "preliminary": false
-          },
-          {
-            "month": "2022-05",
-            "index": 156.094,
-            "preliminary": false
-          },
-          {
-            "month": "2022-06",
-            "index": 153.897,
-            "preliminary": false
-          },
-          {
-            "month": "2022-07",
-            "index": 153.304,
-            "preliminary": false
-          },
-          {
-            "month": "2022-08",
-            "index": 161.868,
-            "preliminary": false
-          },
-          {
-            "month": "2022-09",
-            "index": 164.179,
-            "preliminary": false
-          },
-          {
-            "month": "2022-10",
-            "index": 161.031,
-            "preliminary": false
-          },
-          {
-            "month": "2022-11",
-            "index": 160.083,
-            "preliminary": false
-          },
-          {
-            "month": "2022-12",
-            "index": 161.993,
-            "preliminary": false
-          },
-          {
             "month": "2023-01",
             "index": 165.171,
             "preliminary": false
@@ -9529,66 +9229,6 @@
     },
     "observations": [
       {
-        "month": "2022-01",
-        "index": 178.478,
-        "preliminary": false
-      },
-      {
-        "month": "2022-02",
-        "index": 179.574,
-        "preliminary": false
-      },
-      {
-        "month": "2022-03",
-        "index": 180.156,
-        "preliminary": false
-      },
-      {
-        "month": "2022-04",
-        "index": 179.481,
-        "preliminary": false
-      },
-      {
-        "month": "2022-05",
-        "index": 181.1,
-        "preliminary": false
-      },
-      {
-        "month": "2022-06",
-        "index": 182.871,
-        "preliminary": false
-      },
-      {
-        "month": "2022-07",
-        "index": 184.544,
-        "preliminary": false
-      },
-      {
-        "month": "2022-08",
-        "index": 186.36,
-        "preliminary": false
-      },
-      {
-        "month": "2022-09",
-        "index": 186.518,
-        "preliminary": false
-      },
-      {
-        "month": "2022-10",
-        "index": 185.86,
-        "preliminary": false
-      },
-      {
-        "month": "2022-11",
-        "index": 185.268,
-        "preliminary": false
-      },
-      {
-        "month": "2022-12",
-        "index": 185.027,
-        "preliminary": false
-      },
-      {
         "month": "2023-01",
         "index": 184.37,
         "preliminary": false
@@ -9824,7 +9464,7 @@
         "preliminary": true
       }
     ],
-    "retrieved_at": "2026-12-17T23:16:06Z",
+    "retrieved_at": "2027-01-01T02:43:25Z",
     "method": "BLS Public Data API (Producer Price Index, not seasonally adjusted)"
   },
   "nhe_t14": {
